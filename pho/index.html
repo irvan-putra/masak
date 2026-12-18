@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pho: the customizable recipe box</title>
+    <link rel="stylesheet" href="../indomie/tangle/lib/TangleKit.css" />
+    <link rel="stylesheet" href="../style.css?v=1" />
+  </head>
+  <body>
+    <main id="recipe-box">
+      <p class="crumbs"><a href="../">&larr; All recipe boxes</a></p>
+      <header>
+        <p class="eyebrow">tangle edition &middot; drag the blue numbers</p>
+        <h1>Pho: the customizable recipe box</h1>
+        <p class="lede">
+          Vietnamese beef noodle soup: a clear broth simmered for hours with
+          charred onion, ginger and warm spices, poured boiling over rice
+          noodles and paper-thin raw beef, which cooks in the bowl. The broth is
+          the work; the bowls take five minutes. Drag any blue number left or
+          right, and the card rewrites itself. Read left to right: the cooking
+          threads run in parallel and merge as steps come together. On phones,
+          swipe the card sideways.
+        </p>
+      </header>
+
+      <section>
+        <h2 id="photos">
+          Photos<button
+            class="permalink"
+            type="button"
+            data-section="photos"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <div class="dish-photos">
+          <figure>
+            <img
+              src="../images/pho-1.jpg"
+              width="1000"
+              height="666"
+              alt="A white bowl of pho with rice noodles, slices of beef and a tangle of green herbs, chopsticks resting across the rim."
+            />
+            <figcaption>
+              Pho in Ho Chi Minh City.
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Pho_Vietnamese_noodle_soup_in_Ho_Chi_Minh_City,_Vietnam.jpg"
+                >Photo: Vyacheslav Argenberg</a
+              >,
+              <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a
+              >, via Wikimedia Commons. Resized for this page.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="../images/pho-2.jpg"
+              width="1000"
+              height="753"
+              alt="A dark bowl of pho with beef and onion slices, beside a small basket of mint, coriander, bean sprouts and lime wedges."
+            />
+            <figcaption>
+              With the herb basket that comes alongside: mint, coriander,
+              sprouts, lime.
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Beef_noodle_soup_(Ph%E1%BB%9F_b%C3%B2)_-_Pho_Hanoi_Authentic_2024-12-01.jpg"
+                >Photo: Andy Li</a
+              >, CC0, via Wikimedia Commons. Resized for this page.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="config">
+        <h2 id="configuration">
+          Configuration<button
+            class="permalink"
+            type="button"
+            data-section="configuration"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p class="sentence">
+          Cooking
+          <span
+            class="TKAdjustableNumber"
+            data-var="portions"
+            data-min="1"
+            data-max="6"
+            data-step="1"
+            data-format="%d"
+          ></span>
+          <span class="TKSingularPlural" data-var="portions"
+            ><span>portion</span><span>portions</span></span
+          >
+          of pho (<span data-var="bonesG" data-format="%d"></span>&nbsp;g beef
+          bones, <span data-var="waterL" data-format="%d"></span>&nbsp;litres of
+          water, <span data-var="noodleG" data-format="%d"></span>&nbsp;g dried
+          rice noodles). It takes a morning, and almost none of that is work.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="the-card">
+          The card<button
+            class="permalink"
+            type="button"
+            data-section="the-card"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <section
+          class="recipe-scroll"
+          tabindex="0"
+          aria-label="Horizontally scroll the recipe table on narrow screens"
+        >
+          <table class="card" aria-label="Pho parallel-thread recipe box">
+            <colgroup>
+              <col class="ingredient-column" />
+              <col class="action-column" />
+              <col class="action-column" />
+              <col class="mix-column" />
+              <col class="plate-column" />
+              <col class="serve-column" />
+            </colgroup>
+            <tbody>
+              <tr class="card-title">
+                <td colspan="6">
+                  Pho bo (<span data-var="portions" data-format="%d"></span>
+                  <span class="TKSingularPlural" data-var="portions"
+                    ><span>portion</span><span>portions</span></span
+                  >)
+                </td>
+              </tr>
+              <tr class="card-lede">
+                <td colspan="6">
+                  Two stages. The broth is the first: three hours of gentle
+                  simmering, most of it unattended. The bowls are the second:
+                  ten minutes at the end, all of it at the table. Start the
+                  broth early in the day.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-var="bonesG" data-format="%d"></span> g beef bones
+                  + <span data-var="brisketG" data-format="%d"></span> g brisket
+                </td>
+                <td>
+                  cover with cold water, bring to the boil 5 min, then tip it
+                  out and rinse the scum off the bones
+                </td>
+                <td>
+                  put back in a clean pot with
+                  <span data-var="waterL" data-format="%d"></span>&nbsp;litres
+                  of water and bring to a gentle simmer
+                </td>
+                <td rowspan="3">
+                  simmer gently 3 h, skimming the foam every 20 min or so; a
+                  hard boil churns the fat in and the broth turns cloudy
+                </td>
+                <td
+                  class="plate-cell TKDynamicRowspan"
+                  data-var="threadRows"
+                  rowspan="8"
+                >
+                  noodles in the bowl, beef laid on top, then pour the boiling
+                  broth over; it cooks the beef in front of you
+                </td>
+                <td
+                  class="serve-cell TKDynamicRowspan"
+                  data-var="threadRows"
+                  rowspan="8"
+                >
+                  eat at once, adding herbs, sprouts, lime and chili to taste as
+                  you go
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-var="onionG" data-format="%d"></span> g onion +
+                  <span data-var="gingerG" data-format="%d"></span> g ginger
+                </td>
+                <td>
+                  halve the onion and the ginger lengthways and char the cut
+                  sides in a dry pan until black in patches
+                </td>
+                <td>add to the pot; they sweeten and darken the broth</td>
+              </tr>
+              <tr>
+                <td>
+                  3 star anise + 1 cinnamon stick + 4 cloves + 1 tbsp coriander
+                  seeds
+                </td>
+                <td>
+                  toast in the dry pan until they smell warm, then tie them in
+                  cloth
+                </td>
+                <td>add to the pot and keep the bag in until the end</td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-var="fishTbsp" data-format="%d"></span> tbsp fish
+                  sauce + <span data-var="sugarG" data-format="%d"></span> g
+                  rock sugar + salt
+                </td>
+                <td>stir into the broth in the last 15 min</td>
+                <td colspan="2">
+                  taste: it should be savoury first, then a little sweet, and
+                  salty enough to carry the noodles
+                </td>
+              </tr>
+              <tr>
+                <td>the finished broth</td>
+                <td>strain through a fine sieve and discard the solids</td>
+                <td colspan="2">
+                  return it to the pot and keep it at a rolling boil until you
+                  serve; it must be boiling when it hits the bowl
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-var="noodleG" data-format="%d"></span> g dried rice
+                  noodles
+                </td>
+                <td>soak in warm water 20 min, until pliable but still firm</td>
+                <td colspan="2">
+                  boil 1 min, drain, and divide between the bowls while hot
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-var="sirloinG" data-format="%d"></span> g sirloin
+                </td>
+                <td>
+                  slice across the grain as thin as you can, about 2 mm; half an
+                  hour in the freezer makes this easier
+                </td>
+                <td colspan="2">
+                  lay it raw in overlapping slices on the noodles; the broth
+                  cooks it
+                </td>
+              </tr>
+              <tr>
+                <td>herbs, bean sprouts, lime, sliced chili, for the table</td>
+                <td>pick the herbs, quarter the lime</td>
+                <td colspan="2">
+                  put them on the table; everyone adds their own
+                </td>
+              </tr>
+              <tr class="card-foot">
+                <td colspan="6">
+                  Eat immediately. Critical path: the broth, three hours, and
+                  then the boil. The broth must be at a rolling boil when it is
+                  poured, because that is what cooks the beef; a lukewarm broth
+                  leaves it raw.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+
+      <section>
+        <h2 id="notes">
+          Notes<button
+            class="permalink"
+            type="button"
+            data-section="notes"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <dl class="output">
+          <dt>Estimated time</dt>
+          <dd>
+            ~3 h 30 min, of which about 25 min is hands-on. The rest is the pot
+            doing the work.
+          </dd>
+          <dt>Critical path</dt>
+          <dd>
+            The broth. Then the boil: the broth has to be boiling when it is
+            poured over the raw beef.
+          </dd>
+          <dt>Output</dt>
+          <dd>
+            <span data-var="portions" data-format="%d"></span>
+            <span class="TKSingularPlural" data-var="portions"
+              ><span>bowl</span><span>bowls</span></span
+            >. The broth freezes well, so make twice as much and keep half.
+          </dd>
+        </dl>
+        <aside aria-label="The broth" class="note">
+          <h3>The broth</h3>
+          <p>
+            Pho lives or dies on a clear broth, and clarity comes from two
+            things: blanching the bones and dumping that first water, and never
+            letting the pot boil hard. Skim the grey foam in the first half hour
+            and again whenever it gathers. If the broth ends up cloudy it still
+            tastes good, it just looks like a different soup.
+          </p>
+        </aside>
+        <aside aria-label="Buying it in Jakarta" class="note">
+          <h3>Buying it in Jakarta</h3>
+          <p>
+            Beef bones are tulang sapi at any pasar, and the butcher will saw
+            them into shorter lengths if you ask. Brisket is sandung lamur,
+            cheap and made for this. Star anise is bunga lawang, cinnamon is
+            kayu manis, cloves are cengkeh and coriander seeds are ketumbar: all
+            of them at the spice stalls, and all of them cheap here. Fresh flat
+            rice noodles are kwetiau basah at the market; dried pho noodles are
+            at the Asian supermarkets, and dried kwetiau works. Thai basil is
+            the one real gap. Kemangi, the local lemon basil, is the closest
+            thing and gives a different, sharper note; mint and coriander
+            together get closer. Fish sauce is kecap ikan and rock sugar is gula
+            batu.
+          </p>
+        </aside>
+        <aside aria-label="Raw beef and boiling broth" class="warning">
+          <h3>Raw beef and boiling broth</h3>
+          <p>
+            The beef goes into the bowl raw and is cooked by the broth. That
+            only works if the broth is at a full boil and the beef is sliced
+            paper-thin, so it turns grey all the way through in seconds. If you
+            are pregnant, or cooking for someone with a weakened immune system
+            or a young child, cook the beef in the broth in the pot first and
+            pour both over the noodles.
+          </p>
+        </aside>
+        <aside aria-label="Allergens" class="note">
+          <h3>Allergens</h3>
+          <p>
+            Fish, from the fish sauce. The noodles are rice, so the rest of the
+            bowl is gluten-free.
+          </p>
+        </aside>
+      </section>
+
+      <footer>
+        <p>
+          Food-safety advice follows
+          <a
+            href="https://www.emro.who.int/health-topics/food-safety/questions-and-answers.html"
+            >WHO</a
+          >. Quantities are a starting point, not a tested lab spec: taste,
+          adjust, and use your own judgement. Built with
+          <a href="https://github.com/worrydream/Tangle">Tangle</a> by Bret
+          Victor (MIT), vendored under <code>indomie/tangle/lib/</code>. Nothing
+          is cooked from this page.
+        </p>
+      </footer>
+    </main>
+
+    <script src="../indomie/tangle/lib/mootools.js"></script>
+    <script src="../indomie/tangle/lib/sprintf.js"></script>
+    <script src="../indomie/tangle/lib/BVTouchable.js"></script>
+    <script src="../indomie/tangle/lib/Tangle.js"></script>
+    <script src="../indomie/tangle/lib/TangleKit.js"></script>
+    <script src="../cook.js"></script>
+    <script>
+      var tangle = new Tangle(document.getElementById("recipe-box"), {
+        initialize: function () {
+          this.portions = 2;
+        },
+        update: function () {
+          this.bonesG = this.portions * 400;
+          this.brisketG = this.portions * 150;
+          this.waterL = Math.max(2, this.portions);
+          this.onionG = this.portions * 50;
+          this.gingerG = this.portions * 20;
+          this.fishTbsp = this.portions * 2;
+          this.sugarG = this.portions * 10;
+          this.noodleG = this.portions * 80;
+          this.sirloinG = this.portions * 80;
+          this.threadRows = 8;
+        },
+      });
+    </script>
+    <p
+      class="ai-disclosure"
+      style="
+        font:
+          12px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+        padding: 12px 16px;
+        margin: 20px auto;
+        max-width: 70ch;
+      "
+    >
+      Built with AI assistance (Instinct and others). Not everything has been
+      reviewed by Irvan.
+    </p>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>

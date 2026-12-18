@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tom yum: the customizable recipe box</title>
+    <link rel="stylesheet" href="../indomie/tangle/lib/TangleKit.css" />
+    <link rel="stylesheet" href="../style.css?v=1" />
+  </head>
+  <body>
+    <main id="recipe-box">
+      <p class="crumbs"><a href="../">&larr; All recipe boxes</a></p>
+      <header>
+        <p class="eyebrow">tangle edition &middot; drag the blue numbers</p>
+        <h1>Tom yum: the customizable recipe box</h1>
+        <p class="lede">
+          Thai hot-and-sour soup: a thin broth scented with lemongrass, galangal
+          and lime leaves, with prawns and mushrooms. It is fast, and it is
+          built to taste rather than to measure. Drag any blue number left or
+          right, or tap a blue flag to flip it, and the card rewrites itself.
+          Read left to right: the cooking threads run in parallel and merge as
+          steps come together. On phones, swipe the card sideways.
+        </p>
+      </header>
+
+      <section>
+        <h2 id="photos">
+          Photos<button
+            class="permalink"
+            type="button"
+            data-section="photos"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <div class="dish-photos">
+          <figure>
+            <img
+              src="../images/tom-yum-1.jpg"
+              width="1000"
+              height="562"
+              alt="A metal pot of tom yum goong: orange-red broth with prawns, straw mushrooms and a bunch of coriander on top."
+            />
+            <figcaption>
+              Tom yum goong in a hot pot, the way it arrives at the table.
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Tom_yam_kung_1.jpg"
+                >Photo: Vee Satayamas</a
+              >,
+              <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a
+              >, via Wikimedia Commons. Resized for this page.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="../images/tom-yum-2.jpg"
+              width="1000"
+              height="750"
+              alt="A blue bowl of tom yum with several prawns, cherry tomatoes and coriander leaves in a dark red broth."
+            />
+            <figcaption>
+              A single bowl, with the prawns left whole.
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Tom_yum_goong_at_Thai_Orchid_Villa_Kamppi.jpg"
+                >Photo: JIP</a
+              >,
+              <a href="https://creativecommons.org/licenses/by-sa/4.0"
+                >CC BY-SA 4.0</a
+              >, via Wikimedia Commons. Resized for this page.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="config">
+        <h2 id="configuration">
+          Configuration<button
+            class="permalink"
+            type="button"
+            data-section="configuration"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p class="sentence">
+          Cooking
+          <span
+            class="TKAdjustableNumber"
+            data-var="portions"
+            data-min="1"
+            data-max="6"
+            data-step="1"
+            data-format="%d"
+          ></span>
+          <span class="TKSingularPlural" data-var="portions"
+            ><span>portion</span><span>portions</span></span
+          >
+          of tom yum (<span data-var="prawnG" data-format="%d"></span>&nbsp;g
+          prawns, <span data-var="waterMl" data-format="%d"></span>&nbsp;ml
+          water),
+          <span
+            class="TKAdjustableNumber"
+            data-var="chilies"
+            data-min="0"
+            data-max="6"
+            data-step="1"
+            data-format="%d"
+          ></span>
+          chili per portion. Chili paste in oil (nam prik pao):
+          <span class="TKFlag" data-var="withPaste"></span>.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="the-card">
+          The card<button
+            class="permalink"
+            type="button"
+            data-section="the-card"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <section
+          class="recipe-scroll"
+          tabindex="0"
+          aria-label="Horizontally scroll the recipe table on narrow screens"
+        >
+          <table class="card" aria-label="Tom yum parallel-thread recipe box">
+            <colgroup>
+              <col class="ingredient-column" />
+              <col class="action-column" />
+              <col class="action-column" />
+              <col class="mix-column" />
+              <col class="plate-column" />
+              <col class="serve-column" />
+            </colgroup>
+            <tbody>
+              <tr class="card-title">
+                <td colspan="6">
+                  Tom yum goong
+                  <span class="TKIf" data-var="withPaste"
+                    >with chili paste </span
+                  >(<span data-var="portions" data-format="%d"></span>
+                  <span class="TKSingularPlural" data-var="portions"
+                    ><span>portion</span><span>portions</span></span
+                  >)
+                </td>
+              </tr>
+              <tr class="card-lede">
+                <td colspan="6">
+                  Put the water on to boil while you prepare the aromatics. Have
+                  everything cut and within reach before the pot starts: from
+                  the first prawn to the table is about four minutes.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-var="lemongrass" data-format="%d"></span> stalks
+                  lemongrass +
+                  <span data-var="galangal" data-format="%d"></span>
+                  slices galangal +
+                  <span data-var="leaves" data-format="%d"></span> lime leaves
+                </td>
+                <td>
+                  bruise the lemongrass with the back of a knife and cut it into
+                  lengths; slice the galangal; tear the leaves
+                </td>
+                <td>
+                  put them in a pot with
+                  <span data-var="waterMl" data-format="%d"></span>&nbsp;ml
+                  water and boil 5 min
+                </td>
+                <td rowspan="3">
+                  keep it at a gentle boil; the prawns are done the moment they
+                  curl, and they turn rubbery past that
+                </td>
+                <td
+                  class="plate-cell TKDynamicRowspan"
+                  data-var="threadRows"
+                  rowspan="5"
+                >
+                  ladle into bowls; the lemongrass, galangal and lime leaves are
+                  flavour, not food
+                </td>
+                <td
+                  class="serve-cell TKDynamicRowspan"
+                  data-var="threadRows"
+                  rowspan="5"
+                >
+                  serve at once, hot, as a starter or beside rice
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-var="mushroomG" data-format="%d"></span> g
+                  mushrooms
+                </td>
+                <td>
+                  tear or slice them; straw mushrooms are cut in half, oyster
+                  mushrooms into strips
+                </td>
+                <td>add to the pot and cook 3 min</td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-var="prawnG" data-format="%d"></span> g prawns
+                </td>
+                <td>peel them, leaving the tail shell on</td>
+                <td>
+                  add and cook 2 min, until they curl and turn pink all over
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-var="fishTbsp" data-format="%d"></span> tbsp fish
+                  sauce +
+                  <span data-var="limeTbsp" data-format="%d"></span> tbsp lime
+                  juice +
+                  <span data-var="chiliTotal" data-format="%d"></span> chili
+                </td>
+                <td>
+                  mix in a cup and crush the chili with the back of a spoon
+                </td>
+                <td colspan="2">
+                  take the pot off the heat and stir it in; taste, and add more
+                  lime or fish sauce until it is sharp and salty enough
+                </td>
+              </tr>
+              <tr class="TKIf" data-var="withPaste">
+                <td>
+                  <span data-var="pasteTbsp" data-format="%d"></span> tbsp chili
+                  paste in oil
+                </td>
+                <td>stir it into the hot broth</td>
+                <td colspan="2">
+                  it adds colour and a roasted, slightly sweet heat; the soup
+                  goes cloudy with it
+                </td>
+              </tr>
+              <tr>
+                <td>a few sprigs of coriander</td>
+                <td>tear them</td>
+                <td colspan="2">scatter on top in the bowls</td>
+              </tr>
+              <tr class="card-foot">
+                <td colspan="6">
+                  Eat at once. Critical path: the prawns, two minutes. The broth
+                  is built in ten minutes and holds; the prawns do not. Never
+                  serve them translucent in the middle.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+
+      <section>
+        <h2 id="notes">
+          Notes<button
+            class="permalink"
+            type="button"
+            data-section="notes"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <dl class="output">
+          <dt>Estimated time</dt>
+          <dd>~20 min end to end, most of it preparation.</dd>
+          <dt>Critical path</dt>
+          <dd>The prawns, 2 min. Everything else waits for them.</dd>
+          <dt>Output</dt>
+          <dd>
+            <span data-var="portions" data-format="%d"></span>
+            <span class="TKSingularPlural" data-var="portions"
+              ><span>bowl</span><span>bowls</span></span
+            >, hot. It does not keep: the prawns go tough and the herbs turn
+            bitter.
+          </dd>
+        </dl>
+        <aside aria-label="Buying it in Jakarta" class="note">
+          <h3>Buying it in Jakarta</h3>
+          <p>
+            Nothing here is hard to find. Serai, lengkuas, daun jeruk, cabai
+            rawit and jeruk nipis are at any pasar, and jeruk nipis is the right
+            lime for this, sharper than the imported ones. Fish sauce is kecap
+            ikan, in the sauce aisle of any supermarket. Fresh straw mushrooms
+            are rare; the tinned ones are fine, and oyster or button mushrooms
+            from the supermarket work just as well. Frozen prawns are cheaper
+            and peel easily under running water.
+          </p>
+        </aside>
+        <aside aria-label="Allergens" class="note">
+          <h3>Allergens</h3>
+          <p>
+            Shellfish and fish. Soy sauce or a mushroom seasoning can replace
+            the fish sauce for the salt, but the taste changes and it is no
+            longer tom yum.
+          </p>
+        </aside>
+        <aside aria-label="Heat" class="warning TKIf" data-var="hotWarning">
+          <h3>Very hot</h3>
+          <p>
+            Six bird's eye chilies per portion is a serious bowl. Crushing them
+            releases more heat than slicing. Taste the broth before you add the
+            last ones.
+          </p>
+        </aside>
+      </section>
+
+      <footer>
+        <p>
+          Food-safety advice follows
+          <a
+            href="https://www.emro.who.int/health-topics/food-safety/questions-and-answers.html"
+            >WHO</a
+          >. Quantities are a starting point, not a tested lab spec: taste,
+          adjust, and use your own judgement. Built with
+          <a href="https://github.com/worrydream/Tangle">Tangle</a> by Bret
+          Victor (MIT), vendored under <code>indomie/tangle/lib/</code>. Nothing
+          is cooked from this page.
+        </p>
+      </footer>
+    </main>
+
+    <script src="../indomie/tangle/lib/mootools.js"></script>
+    <script src="../indomie/tangle/lib/sprintf.js"></script>
+    <script src="../indomie/tangle/lib/BVTouchable.js"></script>
+    <script src="../indomie/tangle/lib/Tangle.js"></script>
+    <script src="../indomie/tangle/lib/TangleKit.js"></script>
+    <script src="../cook.js"></script>
+    <script>
+      var tangle = new Tangle(document.getElementById("recipe-box"), {
+        initialize: function () {
+          this.portions = 2;
+          this.chilies = 2;
+          this.withPaste = 1;
+        },
+        update: function () {
+          this.prawnG = this.portions * 120;
+          this.mushroomG = this.portions * 80;
+          this.waterMl = this.portions * 400;
+          this.lemongrass = Math.max(2, this.portions);
+          this.galangal = this.portions * 3;
+          this.leaves = this.portions * 4;
+          this.fishTbsp = this.portions;
+          this.limeTbsp = this.portions * 2;
+          this.chiliTotal = this.portions * this.chilies;
+          this.pasteTbsp = this.portions;
+          this.hotWarning = this.chilies >= 5 ? 1 : 0;
+          this.threadRows = 5 + this.withPaste;
+        },
+      });
+    </script>
+    <p
+      class="ai-disclosure"
+      style="
+        font:
+          12px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+        padding: 12px 16px;
+        margin: 20px auto;
+        max-width: 70ch;
+      "
+    >
+      Built with AI assistance (Instinct and others). Not everything has been
+      reviewed by Irvan.
+    </p>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>

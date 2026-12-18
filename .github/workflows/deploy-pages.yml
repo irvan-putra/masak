@@ -1,0 +1,42 @@
+name: Deploy masak to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: https://vanipy.com/masak/
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v6
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Stage the pages
+        run: |
+          mkdir -p public
+          cp -R ./*.html ./*.css ./*.js ./images ./indomie ./docs ./assets public/ 2>/dev/null || true
+          for d in aglio-e-olio harira minestrone nasi-goreng pho tom-yum tumis-kangkung vichyssoise chocolate-chart; do
+            cp -R "./$d" public/
+          done
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Indomie Mi Goreng: the customizable recipe box</title>
+    <link rel="stylesheet" href="tangle/lib/TangleKit.css" />
+    <link rel="stylesheet" href="style.css?v=2" />
+  </head>
+  <body>
+    <main id="recipe-box">
+      <header>
+        <p class="eyebrow">tangle edition &middot; drag the blue numbers</p>
+        <h1>Indomie Mi Goreng: the customizable recipe box</h1>
+        <p class="lede">
+          A recipe box you can retune. Drag any blue number left or right, or
+          tap a blue flag to flip it, and the whole card rewrites itself. Read
+          left to right: the cooking threads run in parallel and merge as steps
+          come together. On phones, swipe the card sideways to follow the
+          threads.
+        </p>
+      </header>
+
+      <section>
+        <h2 id="photos">
+          Photo<button
+            class="permalink"
+            type="button"
+            data-section="photos"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <div class="dish-photos">
+          <figure>
+            <img
+              src="images/indomie-mi-goreng.jpg"
+              width="1000"
+              height="750"
+              alt="A plate of cooked Indomie Mi Goreng noodles, orange-brown from the seasoning, with nothing added."
+            />
+            <figcaption>
+              Indomie Mi Goreng, the Rendang flavour, cooked plain with nothing
+              added.
+              <a
+                href="https://commons.wikimedia.org/wiki/File:2016_Indomie_Mi_Goreng_Rendang_NL_02.jpg"
+                >Photo: Takeaway</a
+              >,
+              <a href="https://creativecommons.org/licenses/by-sa/4.0"
+                >CC BY-SA 4.0</a
+              >, via Wikimedia Commons. Resized for this page.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="config">
+        <h2 id="configuration">
+          Configuration<button
+            class="permalink"
+            type="button"
+            data-section="configuration"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p class="sentence">
+          Cooking
+          <span
+            class="TKAdjustableNumber"
+            data-var="packs"
+            data-min="1"
+            data-max="6"
+            data-format="%d"
+          ></span>
+          <span class="TKSingularPlural" data-var="packs"
+            ><span>pack</span><span>packs</span></span
+          >
+          of Indomie Mi Goreng (<span
+            data-var="noodleGrams"
+            data-format="%d"
+          ></span
+          >&nbsp;g of noodles),
+          <span
+            class="TKAdjustableNumber"
+            data-var="waterPerPack"
+            data-min="250"
+            data-max="750"
+            data-step="50"
+            data-format="%d"
+          ></span
+          >&nbsp;ml of water per pack, pedas level
+          <span
+            class="TKAdjustableNumber"
+            data-var="pedas"
+            data-min="0"
+            data-max="5"
+            data-format="%d"
+          ></span>
+          (<span data-var="chiliText"></span>). Telur:
+          <span class="TKFlag" data-var="withEgg"></span
+          ><span class="TKIf" data-var="withEgg">
+            &times;<span
+              class="TKAdjustableNumber"
+              data-var="eggs"
+              data-min="1"
+              data-max="3"
+              data-format="%d"
+            ></span></span
+          >. Sosis: <span class="TKFlag" data-var="withSosis"></span
+          ><span class="TKIf" data-var="withSosis">
+            &times;<span
+              class="TKAdjustableNumber"
+              data-var="sosis"
+              data-min="1"
+              data-max="3"
+              data-format="%d"
+            ></span
+            >, sliced</span
+          >. Keep
+          <span
+            class="TKAdjustableNumber"
+            data-var="keepTbsp"
+            data-min="0"
+            data-max="3"
+            data-format="%d"
+          ></span
+          >&nbsp;tbsp of the boil water.
+        </p>
+        <p class="flags">
+          WITH_TELUR=<span data-var="flagTelur"></span>, WITH_SOSIS=<span
+            data-var="flagSosis"
+          ></span
+          >, LEVEL_PEDAS=<span data-var="pedas" data-format="%d"></span> (<span
+            data-var="pedasLabel"
+          ></span
+          >)
+        </p>
+      </section>
+
+      <section>
+        <h2 id="the-card">
+          The card<button
+            class="permalink"
+            type="button"
+            data-section="the-card"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <section
+          class="recipe-scroll"
+          tabindex="0"
+          aria-label="Horizontally scroll the recipe table on narrow screens"
+        >
+          <table
+            class="card"
+            aria-label="Indomie Mi Goreng parallel-thread recipe box"
+          >
+            <colgroup>
+              <col class="ingredient-column" />
+              <col class="action-column" />
+              <col class="action-column" />
+              <col class="mix-column" />
+              <col class="plate-column" />
+              <col class="serve-column" />
+            </colgroup>
+            <tbody>
+              <tr class="card-title">
+                <td colspan="6">
+                  Indomie Mi Goreng
+                  <span class="TKIf" data-var="anySide">with </span
+                  ><span class="TKIf" data-var="withEgg">telur</span
+                  ><span class="TKIf" data-var="both"> &amp; </span
+                  ><span class="TKIf" data-var="withSosis">sosis</span> (<span
+                    data-var="packs"
+                    data-format="%d"
+                  ></span>
+                  <span class="TKSingularPlural" data-var="packs"
+                    ><span>portion</span><span>portions</span></span
+                  >)
+                </td>
+              </tr>
+              <tr class="card-lede">
+                <td colspan="6">
+                  Boil <span data-var="totalWater" data-format="%d"></span> ml
+                  water in a pot.
+                  <span class="TKIf" data-var="anySide"
+                    >Put a frying pan on medium heat - parallel threads.</span
+                  ><span class="TKIf" data-var="noSide"
+                    >No side threads; single-threaded build.</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-var="packs" data-format="%d"></span>
+                  <span class="TKSingularPlural" data-var="packs"
+                    ><span>pack</span><span>packs</span></span
+                  >
+                  Indomie Mi Goreng (<span
+                    data-var="noodleGrams"
+                    data-format="%d"
+                  ></span>
+                  g)
+                </td>
+                <td>boil exactly 3:00 - timing-critical</td>
+                <td>
+                  drain, keep
+                  <span data-var="totalKeepTbsp" data-format="%d"></span> tbsp
+                  of the water
+                </td>
+                <td rowspan="3">
+                  into the bowl; toss 30 s until every strand is coated
+                </td>
+                <td
+                  class="plate-cell TKDynamicRowspan"
+                  data-var="threadRows"
+                  rowspan="6"
+                  colspan="1"
+                >
+                  plate; crown with <span data-var="plateToppings"></span>
+                </td>
+                <td
+                  class="serve-cell TKDynamicRowspan"
+                  data-var="threadRows"
+                  rowspan="6"
+                >
+                  serve hot - this build does not cache
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  seasoning oil + kecap manis sachets (<span
+                    data-var="packs"
+                    data-format="%d"
+                  ></span>
+                  <span class="TKSingularPlural" data-var="packs"
+                    ><span>set</span><span>sets</span></span
+                  >)
+                </td>
+                <td>empty into a large bowl</td>
+                <td rowspan="2">mix into a paste</td>
+              </tr>
+              <tr>
+                <td>
+                  bumbu + chili powder (<span data-var="chiliText"></span>)
+                </td>
+                <td>add to the bowl</td>
+              </tr>
+              <tr class="TKIf" data-var="withEgg">
+                <td>
+                  <span data-var="eggs" data-format="%d"></span> telur
+                  (egg)<span class="TKIf" data-var="multiPack">
+                    total across
+                    <span data-var="packs" data-format="%d"></span>
+                    portions</span
+                  >
+                </td>
+                <td>fry sunny-side up, ~2 min, yolk runny</td>
+                <td
+                  colspan="2"
+                  class="TKIf TKDynamicRowspan"
+                  data-var="parkedRows"
+                >
+                  park on a plate - rejoins at plating. Do not flip the egg:
+                  flipping is experimental.
+                </td>
+              </tr>
+              <tr class="TKIf" data-var="withSosis">
+                <td>
+                  <span data-var="sosis" data-format="%d"></span> sosis<span
+                    class="TKIf"
+                    data-var="multiPack"
+                  >
+                    total across
+                    <span data-var="packs" data-format="%d"></span>
+                    portions</span
+                  >, sliced
+                </td>
+                <td>fry 2 min until the edges crisp</td>
+                <td colspan="2" class="TKIf" data-var="onlySosis">
+                  park on a plate - rejoins at plating
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  fried shallots sachet (<span
+                    data-var="packs"
+                    data-format="%d"
+                  ></span>
+                  <span class="TKSingularPlural" data-var="packs"
+                    ><span>pack</span><span>packs</span></span
+                  >)
+                </td>
+                <td>do not cook</td>
+                <td colspan="2">sprinkle last, straight from the pack</td>
+              </tr>
+              <tr class="card-foot">
+                <td colspan="6">
+                  Eat hot<span class="TKIf" data-var="withEgg"
+                    >, yolk broken over the noodles</span
+                  >. Critical path: the 3:00 boil - past it the noodles ship
+                  soggy (no patch, remake). Pedas: 0 = no chili &middot;
+                  &frac12; pack = level 3 &middot; full pack = level 5
+                  (segfault).
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+
+      <section>
+        <h2 id="build-output">
+          Build output<button
+            class="permalink"
+            type="button"
+            data-section="build-output"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <dl class="output">
+          <dt>Estimated runtime</dt>
+          <dd>
+            ~<span data-var="runtime" data-format="%d"></span> min end to end
+          </dd>
+          <dt>Critical path</dt>
+          <dd>
+            Boil 3:00, drain, toss.<span class="TKIf" data-var="anySide">
+              Side threads: <span data-var="sideText"></span>.</span
+            >
+          </dd>
+          <dt>Total water</dt>
+          <dd>
+            <span data-var="totalWater" data-format="%d"></span> ml (<span
+              data-var="packs"
+              data-format="%d"
+            ></span>
+            &times; <span data-var="waterPerPack" data-format="%d"></span> ml)
+          </dd>
+          <dt>Output</dt>
+          <dd>
+            <span data-var="packs" data-format="%d"></span>
+            <span class="TKSingularPlural" data-var="packs"
+              ><span>serving</span><span>servings</span></span
+            >, hot. Not cacheable.
+          </dd>
+        </dl>
+
+        <aside
+          aria-label="Pedas warning"
+          class="warning TKIf"
+          data-var="pedasWarning"
+        >
+          <h3>Pedas warning</h3>
+          <p>
+            Level <span data-var="pedas" data-format="%d"></span> exceeds the
+            recommended envelope for most hardware. Keep teh manis within
+            reach.<span class="TKIf" data-var="segfault">
+              Level 5 is a full chili pack per pack: segfault territory.</span
+            >
+          </p>
+        </aside>
+        <aside
+          aria-label="Scaling note"
+          class="warning TKIf"
+          data-var="packWarning"
+        >
+          <h3>Scaling note</h3>
+          <p>
+            Scaling to <span data-var="packs" data-format="%d"></span> packs is
+            linear in noodles but not in happiness. Past four packs, reviewer
+            attention drops sharply.
+          </p>
+        </aside>
+      </section>
+
+      <footer>
+        <p>
+          Recipe facts match the 500&nbsp;ml recipe-box card in this repo; the
+          separate
+          <a href="instinct/"
+            >400&nbsp;ml engineering spec (Instinct edition)</a
+          >
+          remains available. Built with
+          <a href="https://github.com/worrydream/Tangle">Tangle</a> by Bret
+          Victor (MIT), vendored under <code>tangle/lib/</code>. Nothing is
+          cooked from this page either.
+        </p>
+      </footer>
+    </main>
+
+    <script src="tangle/lib/mootools.js"></script>
+    <script src="tangle/lib/sprintf.js"></script>
+    <script src="tangle/lib/BVTouchable.js"></script>
+    <script src="tangle/lib/Tangle.js"></script>
+    <script src="tangle/lib/TangleKit.js"></script>
+    <script>
+      // Clickable on/off flag that prints its state.
+      Tangle.classes.TKFlag = {
+        initialize: function (element, options, tangle, variable) {
+          element.addEvent("click", function () {
+            tangle.setValue(variable, tangle.getValue(variable) ? 0 : 1);
+          });
+        },
+        update: function (element, value) {
+          element.textContent = value ? "on" : "off";
+        },
+      };
+
+      // First child when value is exactly 1, second child otherwise.
+      Tangle.classes.TKSingularPlural = {
+        update: function (element, value) {
+          var showIndex = value === 1 ? 0 : 1;
+          element.getChildren().each(function (child, index) {
+            if (index === showIndex) {
+              child.style.removeProperty("display");
+            } else {
+              child.style.display = "none";
+            }
+          });
+        },
+      };
+
+      // Keep merged table cells in step with the active cooking threads.
+      Tangle.classes.TKDynamicRowspan = {
+        update: function (element, value) {
+          element.rowSpan = Math.max(1, Math.round(value));
+        },
+      };
+
+      var tangle = new Tangle(document.getElementById("recipe-box"), {
+        initialize: function () {
+          this.packs = 1;
+          this.waterPerPack = 500;
+          this.pedas = 3;
+          this.withEgg = 1;
+          this.eggs = 1;
+          this.withSosis = 1;
+          this.sosis = 1;
+          this.keepTbsp = 1;
+        },
+        update: function () {
+          this.noodleGrams = this.packs * 85;
+          this.totalWater = this.packs * this.waterPerPack;
+          this.anySide = this.withEgg || this.withSosis ? 1 : 0;
+          this.both = this.withEgg && this.withSosis ? 1 : 0;
+          this.noSide = this.anySide ? 0 : 1;
+          this.multiPot = this.totalWater > 1000 ? 1 : 0;
+          this.multiPack = this.packs > 1 ? 1 : 0;
+          this.runtime = 7 + (this.withEgg ? 2 : 0) + (this.withSosis ? 2 : 0);
+          this.pedasWarning = this.pedas >= 4 ? 1 : 0;
+          this.segfault = this.pedas >= 5 ? 1 : 0;
+          this.packWarning = this.packs >= 2 ? 1 : 0;
+          this.flagTelur = this.withEgg ? "true" : "false";
+          this.flagSosis = this.withSosis ? "true" : "false";
+          this.totalKeepTbsp = this.packs * this.keepTbsp;
+          this.threadRows = 4 + this.withEgg + this.withSosis;
+          this.parkedRows = this.withEgg + this.withSosis;
+          this.onlySosis = !this.withEgg && this.withSosis ? 1 : 0;
+
+          var toppings = [];
+          if (this.withEgg) {
+            toppings.push("the egg");
+          }
+          if (this.withSosis) {
+            toppings.push("sosis");
+          }
+          toppings.push("fried shallots");
+          this.plateToppings =
+            toppings.length === 1
+              ? toppings[0]
+              : toppings.slice(0, -1).join(", ") +
+                " and " +
+                toppings[toppings.length - 1];
+
+          var chiliFractions = [
+            "no chili",
+            "1/5 pack",
+            "2/5 pack",
+            "1/2 pack",
+            "4/5 pack",
+            "full pack",
+          ];
+          this.chiliText = chiliFractions[this.pedas] + " per pack";
+
+          var labels = [
+            "Stock build",
+            "Mild fork",
+            "Pedas",
+            "Pedas banget",
+            "Rawit overflow",
+            "Segfault",
+          ];
+          this.pedasLabel = labels[this.pedas].toLowerCase();
+
+          var sides = [];
+          if (this.withEgg) {
+            sides.push("egg fry");
+          }
+          if (this.withSosis) {
+            sides.push("sosis fry");
+          }
+          this.sideText = sides.join(" and ");
+        },
+      });
+    </script>
+    <p
+      class="ai-disclosure"
+      style="
+        font:
+          12px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+        padding: 12px 16px;
+        margin: 20px auto;
+        max-width: 70ch;
+      "
+    >
+      Built with AI assistance (Instinct and others). Not everything has been
+      reviewed by Irvan.
+    </p>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
