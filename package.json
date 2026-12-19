@@ -1,0 +1,15 @@
+{
+  "name": "masak",
+  "private": true,
+  "description": "Check tooling for the masak recipe boxes. The pages are plain HTML.",
+  "scripts": {
+    "pages": "python3 tools/page_checks.py",
+    "a11y": "node tools/a11y_check.js",
+    "types": "pyright",
+    "test": "coverage run --source=tools -m pytest -q && coverage report --fail-under=100",
+    "check": "sh tools/check.sh"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1"
+  }
+}

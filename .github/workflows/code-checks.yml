@@ -16,6 +16,8 @@ on:
       - "cook.js"
       - "style.css"
       - "requirements-dev.txt"
+      - "package.json"
+      - "package-lock.json"
       - "ruff.toml"
       - "pyrightconfig.json"
       - "pytest.ini"
@@ -39,5 +41,7 @@ jobs:
           python-version: "3.12"
       - name: Install the dev tools
         run: python3 -m pip install --quiet -r requirements-dev.txt
+      - name: Install the accessibility checker
+        run: npm ci
       - name: Lint, format, page checks, tests under coverage
         run: sh tools/check.sh
