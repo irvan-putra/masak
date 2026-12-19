@@ -15,6 +15,22 @@ The recipes are not kitchen-tested. Quantities are starting points; each page ca
 
 Tangle is vendored in `indomie/tangle/lib/` and keeps its own headers (Bret Victor, MIT, with mootools and sprintf). The shared widgets are in `cook.js`, the page stylesheet in `style.css`.
 
+## Checks
+
+One command runs every check, locally and in CI:
+
+```sh
+pip install -r requirements-dev.txt
+sh tools/check.sh
+```
+
+It lints and formats the checks with ruff, type-checks them with pyright,
+runs the page checks (a title and one `<h1>` per page, every relative link
+and fragment resolving, every section heading keeping its copy-permalink
+button, and a per-page size budget in `tools/size_budget.json`), then runs
+the checks' own tests under coverage and fails below **100%** of `tools/`.
+The Pages deploy is a separate workflow and does not wait on this one.
+
 ## Roadmap
 
 Open:

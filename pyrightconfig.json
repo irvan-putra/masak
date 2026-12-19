@@ -1,0 +1,9 @@
+{
+  "include": [
+    "tools",
+    "tests"
+  ],
+  "pythonVersion": "3.10",
+  "typeCheckingMode": "basic",
+  "reportMissingTypeStubs": false
+}

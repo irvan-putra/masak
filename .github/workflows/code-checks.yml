@@ -1,0 +1,43 @@
+name: Code checks
+
+# The page checks and their tests, in the order tools/check.sh runs them, so the local command
+# and this job cannot drift apart. Its own workflow rather than a step in the Pages deploy: a
+# page change should not wait behind a deploy, and a check failure should not look like a deploy
+# failure.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/**"
+      - "tests/**"
+      - "*.html"
+      - "*/index.html"
+      - "**/index.html"
+      - "cook.js"
+      - "style.css"
+      - "requirements-dev.txt"
+      - "ruff.toml"
+      - "pyrightconfig.json"
+      - "pytest.ini"
+      - "*.toml"
+      - "*.ini"
+      - "*.cfg"
+      - "*.md"
+      - ".github/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install the dev tools
+        run: python3 -m pip install --quiet -r requirements-dev.txt
+      - name: Lint, format, page checks, tests under coverage
+        run: sh tools/check.sh
