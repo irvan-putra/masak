@@ -437,15 +437,26 @@ h2 .permalink:focus-visible {
   fill: #3c4a3c;
 }
 
-/* The step scrubber: the steps past the one you are on recede, not disappear */
-.step-controls {
-  display: grid;
-  gap: 6px;
-  margin: 0 0 12px;
-}
-.step-caption {
+/* Every step is on the page at once, each with its own drawing */
+.pan-steps {
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pan-step {
+  margin: 0 0 16px;
+}
+.pan-step:last-child {
+  margin-bottom: 0;
+}
+.step-heading {
+  margin: 0 0 6px;
   font-size: 15px;
+  font-weight: 700;
+  color: var(--green);
+}
+.pan-step .drawing-box {
+  padding: 8px 8px 2px;
 }
 .TKRangeInput {
   width: 100%;

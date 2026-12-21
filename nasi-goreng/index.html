@@ -104,8 +104,7 @@
           class="recipe-scroll"
         >
           <table
-            class="card TKStepRows"
-            data-var="step"
+            class="card"
             aria-label="Nasi goreng parallel-thread recipe box"
           >
             <colgroup>
@@ -264,25 +263,6 @@
             #
           </button>
         </h2>
-        <div class="step-controls">
-          <p class="step-caption">
-            Step <span data-var="step" data-format="%d"></span> of
-            <span data-var="lastStep" data-format="%d"></span>:
-            <strong
-              class="TKLabel"
-              data-var="step"
-              data-labels="nothing in the pan|oil and the paste|rice in|kecap in|rice and kecap, egg on the side|plated"
-            ></strong>
-          </p>
-          <span
-            class="TKRange"
-            data-var="step"
-            data-min="0"
-            data-max="5"
-            data-step="1"
-            data-label="Step through the recipe"
-          ></span>
-        </div>
         <div class="view-controls">
           <span>View:</span>
           <span
@@ -300,55 +280,96 @@
               height="16"
               patternUnits="userSpaceOnUse"
             >
-                <ellipse cx="4" cy="5" rx="3.2" ry="1.1" transform="rotate(-18 4 5)" fill="#d5c69b" />
-                <ellipse cx="12" cy="11" rx="3" ry="1" transform="rotate(24 12 11)" fill="#dccfa8" />
-                <ellipse cx="6" cy="13" rx="2.6" ry="0.9" transform="rotate(-42 6 13)" fill="#cfbf92" />
+              <ellipse cx="4" cy="5" rx="3.2" ry="1.1" transform="rotate(-18 4 5)" fill="#d5c69b" />
+              <ellipse cx="12" cy="11" rx="3" ry="1" transform="rotate(24 12 11)" fill="#dccfa8" />
+              <ellipse cx="6" cy="13" rx="2.6" ry="0.9" transform="rotate(-42 6 13)" fill="#cfbf92" />
+            </pattern>
+            <pattern
+              id="aromatic-flecks"
+              width="26"
+              height="26"
+              patternUnits="userSpaceOnUse"
+            >
+              <ellipse cx="6" cy="7" rx="3.4" ry="2.2" fill="#c98f4a" />
+              <circle cx="19" cy="18" r="2.4" fill="#f6efd8" stroke="#b0a47c" stroke-width="0.6" />
+            </pattern>
+            <pattern
+              id="chili-flecks"
+              width="30"
+              height="30"
+              patternUnits="userSpaceOnUse"
+            >
+              <ellipse cx="9" cy="10" rx="4" ry="1.6" fill="#c0392b" transform="rotate(-20 9 10)" />
             </pattern>
           </defs>
         </svg>
-        <div class="drawing-box">
-          <div class="TKIf" data-var="sideView">
-          <svg
-            class="drawing pan-drawing"
-            viewBox="0 0 340 190"
-            role="img"
-            aria-labelledby="pan-title"
-            data-reads="step portions batchSize panPct panStepFill batches overPan riceIn oilIn pasteIn kecapIn sidePasteTop sideKecapTop"
-          >
-            <title id="pan-title">
-              The pan, filled to the level the page computes from the portions
-            </title>
-            <clipPath id="pan-inside">
-              <path d="M30 92 H310 L282 160 H58 Z" />
-            </clipPath>
-            <g clip-path="url(#pan-inside)">
-              <g class="TKIf" data-var="oilIn">
-                <rect class="pan-oil" x="0" y="152" width="340" height="8" />
+        <ol class="pan-steps">
+          <li class="pan-step">
+            <h3 class="step-heading">
+              Step 0 of <span data-var="lastStep" data-format="%d"></span>:
+              nothing in the pan
+            </h3>
+            <div class="drawing-box">
+              <div class="TKIf" data-var="sideView">
+            <svg
+              class="drawing pan-drawing"
+              viewBox="0 0 340 190"
+              role="img"
+              aria-labelledby="s0-title"
+              data-reads="panFill panPct portions batchSize batches overPan pasteTopEmpty riceTop"
+            >
+              <title id="s0-title">The pan at step 0, empty</title>
+              <clipPath id="s0-inside">
+                <path d="M30 92 H310 L282 160 H58 Z" />
+              </clipPath>
+              <g clip-path="url(#s0-inside)">
+
               </g>
-              <rect
-                class="pan-fill TKFillHeight"
-                data-var="panStepFill"
-                data-depth="50"
-                data-bottom="160"
-                x="0"
-                width="340"
-                y="160"
-                height="0"
-              />
-              <rect
-                class="pan-texture TKFillHeight" fill="url(#rice-grains)"
-                data-var="panStepFill"
-                data-depth="50"
-                data-bottom="160"
-                x="0"
-                width="340"
-                y="160"
-                height="0"
-              />
-              <g class="TKIf" data-var="pasteIn">
+              <rect class="pan-handle" x="308" y="86" width="28" height="10" rx="5" />
+              <path class="pan-rim" d="M30 92 H310" />
+              <path class="pan-wall" d="M30 92 L58 160 H282 L310 92" />
+
+            </svg>
+              </div>
+              <div class="TKIf" data-var="topView">
+            <svg
+              class="drawing pan-drawing pan-top"
+              viewBox="0 0 340 190"
+              role="img"
+              aria-labelledby="s0-title"
+              data-reads="view panFill panPct topFood topFull topNext overPan hasChili"
+            >
+              <title id="s0-title">The pan from above at step 0, empty</title>
+
+              <rect class="pan-handle" x="155" y="89" width="30" height="12" rx="6" />
+              <circle class="pan-rim-ring" cx="95" cy="95" r="62" />
+            </svg>
+              </div>
+            </div>
+          </li>
+          <li class="pan-step">
+            <h3 class="step-heading">
+              Step 1 of <span data-var="lastStep" data-format="%d"></span>:
+              oil and the paste
+            </h3>
+            <div class="drawing-box">
+              <div class="TKIf" data-var="sideView">
+            <svg
+              class="drawing pan-drawing"
+              viewBox="0 0 340 190"
+              role="img"
+              aria-labelledby="s1-title"
+              data-reads="panFill panPct portions batchSize batches overPan pasteTopEmpty riceTop"
+            >
+              <title id="s1-title">The pan at step 1, the oil and the paste</title>
+              <clipPath id="s1-inside">
+                <path d="M30 92 H310 L282 160 H58 Z" />
+              </clipPath>
+              <g clip-path="url(#s1-inside)">
+                <rect class="pan-oil" x="0" y="152" width="340" height="8" />
                 <rect
                   class="pan-paste TKSvgY"
-                  data-var="sidePasteTop"
+                  data-var="pasteTopEmpty"
                   data-attr="y"
                   x="0"
                   y="148"
@@ -356,62 +377,138 @@
                   height="12"
                 />
               </g>
-              <g class="TKIf" data-var="kecapIn">
-                <rect
-                  class="pan-kecap TKSvgY"
-                  data-var="sideKecapTop"
-                  data-attr="y"
-                  x="0"
-                  y="142"
-                  width="340"
-                  height="6"
-                />
-              </g>
-            </g>
-            <rect class="pan-handle" x="308" y="86" width="28" height="10" rx="5" />
-            <path class="pan-rim" d="M30 92 H310" />
-            <path class="pan-wall" d="M30 92 L58 160 H282 L310 92" />
-            <g class="TKIf" data-var="overPan">
-              <path class="pan-mound" d="M58 92 Q170 36 282 92 Z" />
-              <path
-                class="pan-texture"
-                fill="url(#rice-grains)"
-                d="M58 92 Q170 36 282 92 Z"
-              />
-              <text class="pan-label" x="170" y="28" text-anchor="middle">
-                <tspan
-                  class="TKSvgText"
-                  data-var="batches"
-                  data-format="%d"
-                ></tspan
-                >&#160;batches, over the rim
-              </text>
-            </g>
-            <g class="TKIf" data-var="riceIn">
-              <text class="pan-label" x="170" y="182" text-anchor="middle">
-                <tspan
-                  class="TKSvgText"
-                  data-var="panPct"
-                  data-format="%d"
-                ></tspan
-                >% of the pan
-              </text>
-            </g>
-          </svg>
-          </div>
-          <div class="TKIf" data-var="topView">
+              <rect class="pan-handle" x="308" y="86" width="28" height="10" rx="5" />
+              <path class="pan-rim" d="M30 92 H310" />
+              <path class="pan-wall" d="M30 92 L58 160 H282 L310 92" />
+
+            </svg>
+              </div>
+              <div class="TKIf" data-var="topView">
             <svg
               class="drawing pan-drawing pan-top"
               viewBox="0 0 340 190"
               role="img"
-              aria-labelledby="pan-top-title"
-              data-reads="view portions batchSize panPct panStepFill batches overPan topFood topNext riceIn pasteIn kecapIn hasChili shallots garlic chiliTotal"
+              aria-labelledby="s1-title"
+              data-reads="view panFill panPct topFood topFull topNext overPan hasChili"
             >
-            <title id="pan-top-title">
-                The pan from above, the food covering the share of its area the
-                page computes
-              </title>
-              <circle class="pan-fill TKSvgRadius" data-var="topFood" data-max-r="62" cx="95" cy="95" r="0" />
+              <title id="s1-title">The pan from above at step 1, the oil and the paste</title>
+              <circle class="pan-oil-wash" cx="95" cy="95" r="62" />
+              <circle
+                class="pan-texture TKSvgRadius"
+                data-var="topFull"
+                data-max-r="62"
+                fill="url(#aromatic-flecks)"
+                cx="95"
+                cy="95"
+                r="0"
+              />
+              <g class="TKIf" data-var="hasChili">
+                <circle
+                  class="pan-texture TKSvgRadius"
+                  data-var="topFull"
+                  data-max-r="62"
+                  fill="url(#chili-flecks)"
+                  cx="95"
+                  cy="95"
+                  r="0"
+                />
+              </g>
+              <rect class="pan-handle" x="155" y="89" width="30" height="12" rx="6" />
+              <circle class="pan-rim-ring" cx="95" cy="95" r="62" />
+            </svg>
+              </div>
+            </div>
+          </li>
+          <li class="pan-step">
+            <h3 class="step-heading">
+              Step 2 of <span data-var="lastStep" data-format="%d"></span>:
+              rice in
+            </h3>
+            <div class="drawing-box">
+              <div class="TKIf" data-var="sideView">
+            <svg
+              class="drawing pan-drawing"
+              viewBox="0 0 340 190"
+              role="img"
+              aria-labelledby="s2-title"
+              data-reads="panFill panPct portions batchSize batches overPan pasteTopEmpty riceTop"
+            >
+              <title id="s2-title">The pan at step 2, the rice in</title>
+              <clipPath id="s2-inside">
+                <path d="M30 92 H310 L282 160 H58 Z" />
+              </clipPath>
+              <g clip-path="url(#s2-inside)">
+                <rect class="pan-oil" x="0" y="152" width="340" height="8" />
+                <rect
+                  class="pan-paste TKSvgY"
+                  data-var="pasteTopEmpty"
+                  data-attr="y"
+                  x="0"
+                  y="148"
+                  width="340"
+                  height="12"
+                />
+                <rect
+                  class="pan-fill TKFillHeight"
+                  data-var="panFill"
+                  data-depth="50"
+                  data-bottom="160"
+                  x="0"
+                  width="340"
+                  y="160"
+                  height="0"
+                />
+                <rect
+                  class="pan-texture TKFillHeight"
+                  data-var="panFill"
+                  data-depth="50"
+                  data-bottom="160"
+                  x="0"
+                  width="340"
+                  y="160"
+                  height="0"
+                  fill="url(#rice-grains)"
+                />
+              </g>
+              <rect class="pan-handle" x="308" y="86" width="28" height="10" rx="5" />
+              <path class="pan-rim" d="M30 92 H310" />
+              <path class="pan-wall" d="M30 92 L58 160 H282 L310 92" />
+              <g class="TKIf" data-var="overPan">
+                <path class="pan-mound" d="M58 92 Q170 36 282 92 Z" />
+                <path
+                  class="pan-texture"
+                  fill="url(#rice-grains)"
+                  d="M58 92 Q170 36 282 92 Z"
+                />
+                <text class="pan-label" x="170" y="24" text-anchor="middle">
+                  <tspan class="TKSvgText" data-var="batches" data-format="%d"></tspan
+                  >&#160;batches, over the rim
+                </text>
+              </g>
+              <text class="pan-label" x="170" y="182" text-anchor="middle">
+                <tspan class="TKSvgText" data-var="panPct" data-format="%d"></tspan
+                >% of the pan
+              </text>
+            </svg>
+              </div>
+              <div class="TKIf" data-var="topView">
+            <svg
+              class="drawing pan-drawing pan-top"
+              viewBox="0 0 340 190"
+              role="img"
+              aria-labelledby="s2-title"
+              data-reads="view panFill panPct topFood topFull topNext overPan hasChili"
+            >
+              <title id="s2-title">The pan from above at step 2, the rice in</title>
+              <circle class="pan-oil-wash" cx="95" cy="95" r="62" />
+              <circle
+                class="pan-fill TKSvgRadius"
+                data-var="topFood"
+                data-max-r="62"
+                cx="95"
+                cy="95"
+                r="0"
+              />
               <circle
                 class="pan-texture TKSvgRadius"
                 data-var="topFood"
@@ -421,52 +518,26 @@
                 cy="95"
                 r="0"
               />
-              <g class="TKSvgScale" data-var="topScale" data-cx="95" data-cy="95">
-                <g class="TKIf" data-var="pasteIn">
-              <ellipse class="pan-shallot TKSvgCount" data-var="shallots" data-index="1" cx="146.9" cy="104.2" rx="5" ry="3.4" />
-              <ellipse class="pan-shallot TKSvgCount" data-var="shallots" data-index="2" cx="114.6" cy="122.9" rx="5" ry="3.4" />
-              <ellipse class="pan-shallot TKSvgCount" data-var="shallots" data-index="3" cx="86.9" cy="140.8" rx="5" ry="3.4" />
-              <ellipse class="pan-shallot TKSvgCount" data-var="shallots" data-index="4" cx="63.5" cy="117.0" rx="5" ry="3.4" />
-              <ellipse class="pan-shallot TKSvgCount" data-var="shallots" data-index="5" cx="41.3" cy="85.5" rx="5" ry="3.4" />
-              <ellipse class="pan-shallot TKSvgCount" data-var="shallots" data-index="6" cx="74.4" cy="65.5" rx="5" ry="3.4" />
-              <ellipse class="pan-shallot TKSvgCount" data-var="shallots" data-index="7" cx="102.8" cy="51.0" rx="5" ry="3.4" />
-              <ellipse class="pan-shallot TKSvgCount" data-var="shallots" data-index="8" cx="128.5" cy="71.5" rx="5" ry="3.4" />
-                </g>
-                <g class="TKIf" data-var="pasteIn">
-              <circle class="pan-garlic TKSvgCount" data-var="garlic" data-index="1" cx="117.1" cy="108.8" r="3.2" />
-              <circle class="pan-garlic TKSvgCount" data-var="garlic" data-index="2" cx="104.5" cy="136.1" r="3.2" />
-              <circle class="pan-garlic TKSvgCount" data-var="garlic" data-index="3" cx="83.2" cy="113.9" r="3.2" />
-              <circle class="pan-garlic TKSvgCount" data-var="garlic" data-index="4" cx="58.8" cy="103.4" r="3.2" />
-              <circle class="pan-garlic TKSvgCount" data-var="garlic" data-index="5" cx="70.8" cy="79.9" r="3.2" />
-              <circle class="pan-garlic TKSvgCount" data-var="garlic" data-index="6" cx="85.2" cy="52.7" r="3.2" />
-              <circle class="pan-garlic TKSvgCount" data-var="garlic" data-index="7" cx="108.1" cy="74.0" r="3.2" />
-              <circle class="pan-garlic TKSvgCount" data-var="garlic" data-index="8" cx="133.7" cy="86.1" r="3.2" />
-                </g>
-                <g class="TKIf" data-var="hasChili">
-              <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="1" cx="150.5" cy="100.8" rx="3.4" ry="1.4" />
-              <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="2" cx="128.8" cy="113.3" rx="3.4" ry="1.4" />
-              <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="3" cx="125.4" cy="132.6" rx="3.4" ry="1.4" />
-              <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="4" cx="107.0" cy="135.4" rx="3.4" ry="1.4" />
-              <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="5" cx="89.4" cy="148.0" rx="3.4" ry="1.4" />
-              <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="6" cx="77.8" cy="126.6" rx="3.4" ry="1.4" />
-              <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="7" cx="51.6" cy="130.1" rx="3.4" ry="1.4" />
-              <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="8" cx="58.1" cy="105.9" rx="3.4" ry="1.4" />
-              <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="9" cx="46.9" cy="89.9" rx="3.4" ry="1.4" />
-              <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="10" cx="57.9" cy="74.9" rx="3.4" ry="1.4" />
-              <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="11" cx="61.4" cy="53.6" rx="3.4" ry="1.4" />
-              <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="12" cx="84.8" cy="60.5" rx="3.4" ry="1.4" />
-              <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="13" cx="100.8" cy="39.5" rx="3.4" ry="1.4" />
-              <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="14" cx="113.3" cy="61.2" rx="3.4" ry="1.4" />
-              <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="15" cx="132.6" cy="64.6" rx="3.4" ry="1.4" />
-              <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="16" cx="135.4" cy="83.0" rx="3.4" ry="1.4" />
-                </g>
-                <g class="TKIf" data-var="kecapIn">
-                  <path class="pan-kecap-drizzle" d="M62 76 q12 -13 26 -7 q18 8 13 24 q-6 17 -25 15 q-15 -2 -17 -13" />
-                  <path class="pan-kecap-drizzle" d="M74 118 q14 8 28 2" />
-                </g>
+              <circle
+                class="pan-texture TKSvgRadius"
+                data-var="topFood"
+                data-max-r="62"
+                fill="url(#aromatic-flecks)"
+                cx="95"
+                cy="95"
+                r="0"
+              />
+              <g class="TKIf" data-var="hasChili">
+                <circle
+                  class="pan-texture TKSvgRadius"
+                  data-var="topFood"
+                  data-max-r="62"
+                  fill="url(#chili-flecks)"
+                  cx="95"
+                  cy="95"
+                  r="0"
+                />
               </g>
-<rect class="pan-handle" x="155" y="89" width="30" height="12" rx="6" />
-              <circle class="pan-rim-ring" cx="95" cy="95" r="62" />
               <g class="TKIf" data-var="overPan">
                 <circle
                   class="pan-next TKSvgRadius"
@@ -480,53 +551,406 @@
                   next batch
                 </text>
               </g>
-              <g class="TKIf" data-var="riceIn">
-                <text class="pan-label" x="95" y="182" text-anchor="middle">
-                  <tspan
-                    class="TKSvgText"
-                    data-var="panPct"
-                    data-format="%d"
-                  ></tspan
-                  >% of the pan
+              <text class="pan-label" x="95" y="182" text-anchor="middle">
+                <tspan class="TKSvgText" data-var="panPct" data-format="%d"></tspan
+                >% of the pan
+              </text>
+              <rect class="pan-handle" x="155" y="89" width="30" height="12" rx="6" />
+              <circle class="pan-rim-ring" cx="95" cy="95" r="62" />
+            </svg>
+              </div>
+            </div>
+          </li>
+          <li class="pan-step">
+            <h3 class="step-heading">
+              Step 3 of <span data-var="lastStep" data-format="%d"></span>:
+              kecap in
+            </h3>
+            <div class="drawing-box">
+              <div class="TKIf" data-var="sideView">
+            <svg
+              class="drawing pan-drawing"
+              viewBox="0 0 340 190"
+              role="img"
+              aria-labelledby="s3-title"
+              data-reads="panFill panPct portions batchSize batches overPan pasteTopEmpty riceTop"
+            >
+              <title id="s3-title">The pan at step 3, the kecap in</title>
+              <clipPath id="s3-inside">
+                <path d="M30 92 H310 L282 160 H58 Z" />
+              </clipPath>
+              <g clip-path="url(#s3-inside)">
+                <rect class="pan-oil" x="0" y="152" width="340" height="8" />
+                <rect
+                  class="pan-paste TKSvgY"
+                  data-var="pasteTopEmpty"
+                  data-attr="y"
+                  x="0"
+                  y="148"
+                  width="340"
+                  height="12"
+                />
+                <rect
+                  class="pan-fill TKFillHeight"
+                  data-var="panFill"
+                  data-depth="50"
+                  data-bottom="160"
+                  x="0"
+                  width="340"
+                  y="160"
+                  height="0"
+                />
+                <rect
+                  class="pan-texture TKFillHeight"
+                  data-var="panFill"
+                  data-depth="50"
+                  data-bottom="160"
+                  x="0"
+                  width="340"
+                  y="160"
+                  height="0"
+                  fill="url(#rice-grains)"
+                />
+                <rect
+                  class="pan-kecap TKSvgY"
+                  data-var="riceTop"
+                  data-attr="y"
+                  x="0"
+                  y="135"
+                  width="340"
+                  height="5"
+                />
+              </g>
+              <rect class="pan-handle" x="308" y="86" width="28" height="10" rx="5" />
+              <path class="pan-rim" d="M30 92 H310" />
+              <path class="pan-wall" d="M30 92 L58 160 H282 L310 92" />
+              <g class="TKIf" data-var="overPan">
+                <path class="pan-mound" d="M58 92 Q170 36 282 92 Z" />
+                <path
+                  class="pan-texture"
+                  fill="url(#rice-grains)"
+                  d="M58 92 Q170 36 282 92 Z"
+                />
+                <text class="pan-label" x="170" y="24" text-anchor="middle">
+                  <tspan class="TKSvgText" data-var="batches" data-format="%d"></tspan
+                  >&#160;batches, over the rim
                 </text>
               </g>
+              <text class="pan-label" x="170" y="182" text-anchor="middle">
+                <tspan class="TKSvgText" data-var="panPct" data-format="%d"></tspan
+                >% of the pan
+              </text>
             </svg>
-          </div>
-        </div>
+              </div>
+              <div class="TKIf" data-var="topView">
+            <svg
+              class="drawing pan-drawing pan-top"
+              viewBox="0 0 340 190"
+              role="img"
+              aria-labelledby="s3-title"
+              data-reads="view panFill panPct topFood topFull topNext overPan hasChili"
+            >
+              <title id="s3-title">The pan from above at step 3, the kecap in</title>
+              <circle class="pan-oil-wash" cx="95" cy="95" r="62" />
+              <circle
+                class="pan-fill TKSvgRadius"
+                data-var="topFood"
+                data-max-r="62"
+                cx="95"
+                cy="95"
+                r="0"
+              />
+              <circle
+                class="pan-texture TKSvgRadius"
+                data-var="topFood"
+                data-max-r="62"
+                fill="url(#rice-grains)"
+                cx="95"
+                cy="95"
+                r="0"
+              />
+              <circle
+                class="pan-texture TKSvgRadius"
+                data-var="topFood"
+                data-max-r="62"
+                fill="url(#aromatic-flecks)"
+                cx="95"
+                cy="95"
+                r="0"
+              />
+              <g class="TKIf" data-var="hasChili">
+                <circle
+                  class="pan-texture TKSvgRadius"
+                  data-var="topFood"
+                  data-max-r="62"
+                  fill="url(#chili-flecks)"
+                  cx="95"
+                  cy="95"
+                  r="0"
+                />
+              </g>
+              <path
+                class="pan-kecap-drizzle"
+                d="M70 86 q12 -13 26 -7 q18 8 13 24 q-6 17 -25 15 q-15 -2 -17 -13"
+              />
+              <path class="pan-kecap-drizzle" d="M78 122 q14 8 28 2" />
+              <g class="TKIf" data-var="overPan">
+                <circle
+                  class="pan-next TKSvgRadius"
+                  data-var="topNext"
+                  data-max-r="62"
+                  cx="255"
+                  cy="95"
+                  r="0"
+                />
+                <text class="pan-label" x="255" y="22" text-anchor="middle">
+                  next batch
+                </text>
+              </g>
+              <text class="pan-label" x="95" y="182" text-anchor="middle">
+                <tspan class="TKSvgText" data-var="panPct" data-format="%d"></tspan
+                >% of the pan
+              </text>
+              <rect class="pan-handle" x="155" y="89" width="30" height="12" rx="6" />
+              <circle class="pan-rim-ring" cx="95" cy="95" r="62" />
+            </svg>
+              </div>
+            </div>
+          </li>
+          <li class="pan-step">
+            <h3 class="step-heading">
+              Step 4 of <span data-var="lastStep" data-format="%d"></span>:
+              rice and kecap, egg on the side
+            </h3>
+            <div class="drawing-box">
+              <div class="TKIf" data-var="sideView">
+            <svg
+              class="drawing pan-drawing"
+              viewBox="0 0 340 190"
+              role="img"
+              aria-labelledby="s4-title"
+              data-reads="panFill panPct portions batchSize batches overPan pasteTopEmpty riceTop"
+            >
+              <title id="s4-title">The pan at step 4, unchanged</title>
+              <clipPath id="s4-inside">
+                <path d="M30 92 H310 L282 160 H58 Z" />
+              </clipPath>
+              <g clip-path="url(#s4-inside)">
+                <rect class="pan-oil" x="0" y="152" width="340" height="8" />
+                <rect
+                  class="pan-paste TKSvgY"
+                  data-var="pasteTopEmpty"
+                  data-attr="y"
+                  x="0"
+                  y="148"
+                  width="340"
+                  height="12"
+                />
+                <rect
+                  class="pan-fill TKFillHeight"
+                  data-var="panFill"
+                  data-depth="50"
+                  data-bottom="160"
+                  x="0"
+                  width="340"
+                  y="160"
+                  height="0"
+                />
+                <rect
+                  class="pan-texture TKFillHeight"
+                  data-var="panFill"
+                  data-depth="50"
+                  data-bottom="160"
+                  x="0"
+                  width="340"
+                  y="160"
+                  height="0"
+                  fill="url(#rice-grains)"
+                />
+                <rect
+                  class="pan-kecap TKSvgY"
+                  data-var="riceTop"
+                  data-attr="y"
+                  x="0"
+                  y="135"
+                  width="340"
+                  height="5"
+                />
+              </g>
+              <rect class="pan-handle" x="308" y="86" width="28" height="10" rx="5" />
+              <path class="pan-rim" d="M30 92 H310" />
+              <path class="pan-wall" d="M30 92 L58 160 H282 L310 92" />
+              <g class="TKIf" data-var="overPan">
+                <path class="pan-mound" d="M58 92 Q170 36 282 92 Z" />
+                <path
+                  class="pan-texture"
+                  fill="url(#rice-grains)"
+                  d="M58 92 Q170 36 282 92 Z"
+                />
+                <text class="pan-label" x="170" y="24" text-anchor="middle">
+                  <tspan class="TKSvgText" data-var="batches" data-format="%d"></tspan
+                  >&#160;batches, over the rim
+                </text>
+              </g>
+              <text class="pan-label" x="170" y="182" text-anchor="middle">
+                <tspan class="TKSvgText" data-var="panPct" data-format="%d"></tspan
+                >% of the pan
+              </text>
+            </svg>
+              </div>
+              <div class="TKIf" data-var="topView">
+            <svg
+              class="drawing pan-drawing pan-top"
+              viewBox="0 0 340 190"
+              role="img"
+              aria-labelledby="s4-title"
+              data-reads="view panFill panPct topFood topFull topNext overPan hasChili"
+            >
+              <title id="s4-title">The pan from above at step 4, unchanged</title>
+              <circle class="pan-oil-wash" cx="95" cy="95" r="62" />
+              <circle
+                class="pan-fill TKSvgRadius"
+                data-var="topFood"
+                data-max-r="62"
+                cx="95"
+                cy="95"
+                r="0"
+              />
+              <circle
+                class="pan-texture TKSvgRadius"
+                data-var="topFood"
+                data-max-r="62"
+                fill="url(#rice-grains)"
+                cx="95"
+                cy="95"
+                r="0"
+              />
+              <circle
+                class="pan-texture TKSvgRadius"
+                data-var="topFood"
+                data-max-r="62"
+                fill="url(#aromatic-flecks)"
+                cx="95"
+                cy="95"
+                r="0"
+              />
+              <g class="TKIf" data-var="hasChili">
+                <circle
+                  class="pan-texture TKSvgRadius"
+                  data-var="topFood"
+                  data-max-r="62"
+                  fill="url(#chili-flecks)"
+                  cx="95"
+                  cy="95"
+                  r="0"
+                />
+              </g>
+              <path
+                class="pan-kecap-drizzle"
+                d="M70 86 q12 -13 26 -7 q18 8 13 24 q-6 17 -25 15 q-15 -2 -17 -13"
+              />
+              <path class="pan-kecap-drizzle" d="M78 122 q14 8 28 2" />
+              <g class="TKIf" data-var="overPan">
+                <circle
+                  class="pan-next TKSvgRadius"
+                  data-var="topNext"
+                  data-max-r="62"
+                  cx="255"
+                  cy="95"
+                  r="0"
+                />
+                <text class="pan-label" x="255" y="22" text-anchor="middle">
+                  next batch
+                </text>
+              </g>
+              <text class="pan-label" x="95" y="182" text-anchor="middle">
+                <tspan class="TKSvgText" data-var="panPct" data-format="%d"></tspan
+                >% of the pan
+              </text>
+              <rect class="pan-handle" x="155" y="89" width="30" height="12" rx="6" />
+              <circle class="pan-rim-ring" cx="95" cy="95" r="62" />
+            </svg>
+              </div>
+            </div>
+          </li>
+          <li class="pan-step">
+            <h3 class="step-heading">
+              Step 5 of <span data-var="lastStep" data-format="%d"></span>:
+              plated
+            </h3>
+            <div class="drawing-box">
+              <div class="TKIf" data-var="sideView">
+            <svg
+              class="drawing pan-drawing"
+              viewBox="0 0 340 190"
+              role="img"
+              aria-labelledby="s5-title"
+              data-reads="panFill panPct portions batchSize batches overPan pasteTopEmpty riceTop"
+            >
+              <title id="s5-title">The pan at step 5, plated and empty</title>
+              <clipPath id="s5-inside">
+                <path d="M30 92 H310 L282 160 H58 Z" />
+              </clipPath>
+              <g clip-path="url(#s5-inside)">
+
+              </g>
+              <rect class="pan-handle" x="308" y="86" width="28" height="10" rx="5" />
+              <path class="pan-rim" d="M30 92 H310" />
+              <path class="pan-wall" d="M30 92 L58 160 H282 L310 92" />
+
+            </svg>
+              </div>
+              <div class="TKIf" data-var="topView">
+            <svg
+              class="drawing pan-drawing pan-top"
+              viewBox="0 0 340 190"
+              role="img"
+              aria-labelledby="s5-title"
+              data-reads="view panFill panPct topFood topFull topNext overPan hasChili"
+            >
+              <title id="s5-title">The pan from above at step 5, plated and empty</title>
+
+              <rect class="pan-handle" x="155" y="89" width="30" height="12" rx="6" />
+              <circle class="pan-rim-ring" cx="95" cy="95" r="62" />
+            </svg>
+              </div>
+            </div>
+          </li>
+        </ol>
         <ul class="pan-legend">
-          <li class="TKIf" data-var="oilIn">
+          <li>
             <svg class="legend-swatch pan-drawing pan-top" viewBox="0 0 18 12" aria-hidden="true" focusable="false">
               <rect class="pan-oil" x="1" y="4" width="16" height="4" rx="2" />
             </svg>
             <span data-var="oilTbsp" data-format="%d"></span> tbsp oil
           </li>
-          <li class="TKIf" data-var="pasteIn">
+          <li>
             <svg class="legend-swatch pan-drawing pan-top" viewBox="0 0 18 12" aria-hidden="true" focusable="false">
               <ellipse class="pan-shallot" cx="9" cy="6" rx="6" ry="4" />
             </svg>
             <span data-var="shallots" data-format="%d"></span> shallots, sliced
           </li>
-          <li class="TKIf" data-var="pasteIn">
+          <li>
             <svg class="legend-swatch pan-drawing pan-top" viewBox="0 0 18 12" aria-hidden="true" focusable="false">
               <circle class="pan-garlic" cx="9" cy="6" r="4.5" />
             </svg>
             <span data-var="garlic" data-format="%d"></span> garlic cloves, sliced
           </li>
-          <li class="TKIf" data-var="pasteIn">
+          <li>
             <span class="TKIf" data-var="hasChili">
             <svg class="legend-swatch pan-drawing pan-top" viewBox="0 0 18 12" aria-hidden="true" focusable="false">
               <ellipse class="pan-chili" cx="9" cy="6" rx="7" ry="2.4" />
             </svg>
               <span data-var="chiliTotal" data-format="%d"></span> sliced chili</span>
           </li>
-          <li class="TKIf" data-var="riceIn">
+          <li>
             <svg class="legend-swatch pan-drawing pan-top" viewBox="0 0 18 12" aria-hidden="true" focusable="false">
               <rect class="pan-fill" x="1" y="1" width="16" height="10" rx="2" />
               <rect class="pan-texture" x="1" y="1" width="16" height="10" rx="2" fill="url(#rice-grains)" />
             </svg>
             <span data-var="riceG" data-format="%d"></span> g cold cooked rice
           </li>
-          <li class="TKIf" data-var="kecapIn">
+          <li>
             <svg class="legend-swatch pan-drawing pan-top" viewBox="0 0 18 12" aria-hidden="true" focusable="false">
               <path class="pan-kecap-drizzle" d="M3 8 q3 -5 6 -3 q4 2 3 6" />
             </svg>
@@ -562,7 +986,7 @@
             #
           </button>
         </h2>
-        <table class="pan-states TKStepMark" data-var="step">
+        <table class="pan-states">
           <caption>
             What is in the pan after each step, at the portions and flags above
           </caption>
@@ -754,7 +1178,6 @@
           this.withEgg = 1;
           this.eggsEach = 1;
           this.withKerupuk = 0;
-          this.step = 0;
           this.heat = 3;
           this.view = 1;
         },
@@ -774,21 +1197,15 @@
           this.panPct = Math.round((this.portions / this.batchSize) * 100);
           this.overPan = this.portions > this.batchSize ? 1 : 0;
           this.lastStep = 5;
-          this.riceIn = this.step >= 2 && this.step <= 4 ? 1 : 0;
-          this.oilIn = this.step >= 1 && this.step <= 4 ? 1 : 0;
-          this.pasteIn = this.oilIn;
-          this.panStepFill = this.riceIn ? this.panFill : 0;
+          this.riceTop = 160 - this.panFill * 50;
+          this.pasteTopEmpty = 148;
+          this.topFull = 1;
           this.sideView = this.view === 1 ? 1 : 0;
           this.topView = this.view === 2 ? 1 : 0;
-          this.topFood = this.panStepFill;
-          this.topScale = Math.sqrt(this.panStepFill);
+          this.topFood = this.panFill;
           this.topNext = this.overPan
             ? Math.min(1, this.portions / this.batchSize - 1)
             : 0;
-          this.kecapIn = this.step >= 3 && this.step <= 4 ? 1 : 0;
-          this.sideRiceTop = 160 - this.panStepFill * 50;
-          this.sidePasteTop = this.sideRiceTop - 12;
-          this.sideKecapTop = this.sideRiceTop - 18;
           this.pedasWarning = this.chilies >= 4 ? 1 : 0;
           this.stirMin = [0, 6, 4, 3][this.heat];
           this.stirTotal = this.stirMin * this.batches;
