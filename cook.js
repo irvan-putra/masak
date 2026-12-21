@@ -155,3 +155,14 @@ Tangle.classes.TKChoice = {
     }
   },
 };
+
+// A disc whose radius follows an area share: the food seen from above covers this much
+// of the pan's area, so the radius is the square root of the share. data-max-r is the
+// pan's radius in user units.
+Tangle.classes.TKSvgRadius = {
+  update: function (element, value) {
+    var max = parseFloat(element.getAttribute("data-max-r"));
+    var share = Math.max(0, Math.min(1, value));
+    element.setAttribute("r", (Math.sqrt(share) * max).toFixed(1));
+  },
+};

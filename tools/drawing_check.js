@@ -70,6 +70,8 @@ const AUDIT = `(function () {
             "|" +
             (el.getAttribute("width") || "") +
             "|" +
+            (el.getAttribute("r") || "") +
+            "|" +
             (el.style && el.style.display ? el.style.display : ""),
         );
       });

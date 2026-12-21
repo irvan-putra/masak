@@ -520,3 +520,23 @@ h2 .permalink:focus-visible {
   background: #2850c8;
   color: #fff;
 }
+
+/* The pan from above: the pan is an outline, the food covers a share of its area */
+.pan-top .pan-rim-ring {
+  fill: none;
+  stroke: #3c4a3c;
+  stroke-width: 3;
+}
+.pan-top .pan-next {
+  fill: none;
+  stroke: #8a7f57;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.view-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 15px;
+}
