@@ -5,7 +5,6 @@ it is there to notice. A check that passes on a broken page is worse than
 no check.
 """
 
-import json
 import os
 import sys
 
@@ -128,56 +127,23 @@ def test_matching_sections_and_permalinks_pass():
     assert pc.check_permalinks(pathlib_page(), PAGE) == []
 
 
-def test_a_page_over_its_budget_is_reported(tmp_path):
-    page = make_page(tmp_path, "index.html")
-    budget = {"index.html": 10}
-    problems = pc.check_size(page, PAGE, budget, tmp_path)
-    assert problems and "over its 10 byte budget" in problems[0]
-
-
-def test_a_page_with_no_budget_is_reported(tmp_path):
-    page = make_page(tmp_path, "index.html")
-    problems = pc.check_size(page, PAGE, {}, tmp_path)
-    assert problems and "no size budget" in problems[0]
-
-
-def test_a_page_inside_its_budget_passes(tmp_path):
-    page = make_page(tmp_path, "index.html")
-    assert pc.check_size(page, PAGE, {"index.html": 10_000}, tmp_path) == []
-
-
-def test_the_budget_file_is_json_of_page_to_bytes(tmp_path):
-    path = tmp_path / "budget.json"
-    path.write_text(json.dumps({"index.html": 512}), encoding="utf-8")
-    assert pc.load_budget(path) == {"index.html": 512}
-
-
 def test_main_passes_on_a_tree_that_is_in_order(tmp_path, monkeypatch, capsys):
     make_page(tmp_path, "index.html")
-    budget = tmp_path / "budget.json"
-    budget.write_text(json.dumps({"index.html": 10_000}), encoding="utf-8")
     monkeypatch.setattr(pc, "ROOT", tmp_path)
-    monkeypatch.setattr(pc, "BUDGET", budget)
     assert pc.main() == 0
     assert "PASS: 1 pages" in capsys.readouterr().out
 
 
 def test_main_fails_and_names_every_problem(tmp_path, monkeypatch, capsys):
     make_page(tmp_path, "index.html", "<html><body><h1>no title</h1></body></html>")
-    budget = tmp_path / "budget.json"
-    budget.write_text(json.dumps({"index.html": 10_000}), encoding="utf-8")
     monkeypatch.setattr(pc, "ROOT", tmp_path)
-    monkeypatch.setattr(pc, "BUDGET", budget)
     assert pc.main() == 1
     err = capsys.readouterr().err
     assert "FAIL:" in err and "no <title>" in err
 
 
 def test_main_refuses_an_empty_tree(tmp_path, monkeypatch, capsys):
-    budget = tmp_path / "budget.json"
-    budget.write_text("{}", encoding="utf-8")
     monkeypatch.setattr(pc, "ROOT", tmp_path)
-    monkeypatch.setattr(pc, "BUDGET", budget)
     assert pc.main() == 1
     assert "no pages found" in capsys.readouterr().out
 

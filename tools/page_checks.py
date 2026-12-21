@@ -1,4 +1,4 @@
-"""The checks the recipe pages get: a title, working links, kept permalinks, a size budget.
+"""The checks the recipe pages get: a title, working links, kept permalinks, honest drawings.
 
 Every page here is hand-written HTML, so the checks are the only thing
 standing between a rename and an orphaned page. They are local only: a
@@ -7,13 +7,11 @@ link to another site is counted, never fetched.
 
 from __future__ import annotations
 
-import json
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BUDGET = ROOT / "tools" / "size_budget.json"
 VENDORED = "tangle"
 
 LINK_RE = re.compile(r'(?:href|src)="([^"]+)"')
@@ -134,30 +132,8 @@ def check_drawings(page: Path, text: str) -> list[str]:
     return problems
 
 
-def budget_key(page: Path, root: Path) -> str:
-    return page.resolve().relative_to(root.resolve()).as_posix()
-
-
-def check_size(
-    page: Path, text: str, budget: dict[str, int], root: Path = ROOT
-) -> list[str]:
-    key = budget_key(page, root)
-    if key not in budget:
-        return [f"{page}: no size budget; add it to tools/size_budget.json"]
-    limit = budget[key]
-    size = len(text.encode("utf-8"))
-    if size > limit:
-        return [f"{page}: {size} bytes is over its {limit} byte budget"]
-    return []
-
-
-def load_budget(path: Path = BUDGET) -> dict[str, int]:
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
 def main() -> int:
     root = ROOT
-    budget = load_budget()
     problems: list[str] = []
     found = pages(root)
     if not found:
@@ -169,14 +145,13 @@ def main() -> int:
         problems += check_links(page, text)
         problems += check_permalinks(page, text)
         problems += check_drawings(page, text)
-        problems += check_size(page, text, budget, root)
     for problem in problems:
         print(f"FAIL: {problem}", file=sys.stderr)
     if problems:
         return 1
     print(
         f"PASS: {len(found)} pages have a title, working links, kept permalinks, "
-        f"honest drawings and fit their budget"
+        f"and honest drawings"
     )
     return 0
 

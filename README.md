@@ -27,8 +27,8 @@ sh tools/check.sh
 It lints and formats the checks with ruff, type-checks them with pyright,
 runs the page checks (a title and one `<h1>` per page, every relative link
 and fragment resolving, every section heading keeping its copy-permalink
-button, every inline drawing declaring the variables it reads and printing no
-number of its own, and a per-page size budget in `tools/size_budget.json`),
+button, and every inline drawing declaring the variables it reads and printing
+no number of its own),
 runs the drawings in headless Chrome to check that every number in one is a
 value of the page and that the drawing moves when an input moves, opens every
 page at 411 by 891 and fails if anything on it is cut off (the cards fit the
