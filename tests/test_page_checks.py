@@ -192,3 +192,49 @@ def test_running_the_script_checks_this_repository(capsys):
         )
     assert stop.value.code == 0
     assert "pages have a title" in capsys.readouterr().out
+
+
+DRAWING = (
+    '<svg class="drawing" data-reads="panPct">'
+    "<text>"
+    '<tspan class="TKSvgText" data-var="panPct">50</tspan>% of the pan'
+    "</text>"
+    "</svg>"
+)
+
+
+def test_a_bound_drawing_passes():
+    assert pc.check_drawings(pathlib_page(), DRAWING) == []
+
+
+def test_a_drawing_must_be_marked_as_one():
+    problems = pc.check_drawings(
+        pathlib_page(), '<svg data-reads="a"><text>x</text></svg>'
+    )
+    assert problems and 'class="drawing"' in problems[0]
+
+
+def test_a_drawing_must_say_which_variables_it_reads():
+    problems = pc.check_drawings(
+        pathlib_page(), '<svg class="drawing"><text>x</text></svg>'
+    )
+    assert problems and "data-reads" in problems[0]
+
+
+def test_a_number_a_drawing_makes_up_is_reported():
+    problems = pc.check_drawings(
+        pathlib_page(),
+        '<svg class="drawing" data-reads="a"><text>2 batches</text></svg>',
+    )
+    assert problems and "does not compute" in problems[0]
+    assert "'2 batches'" in problems[0]
+
+
+def test_text_without_a_number_needs_no_binding():
+    assert (
+        pc.check_drawings(
+            pathlib_page(),
+            '<svg class="drawing" data-reads="a"><text>empty</text></svg>',
+        )
+        == []
+    )

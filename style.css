@@ -359,3 +359,54 @@ h2 .permalink:focus-visible {
 .dish-photos figcaption a:visited {
   color: var(--green);
 }
+
+/* Inline drawings: the picture is the data, drawn from the page's own variables */
+.drawing-box {
+  background: var(--cream);
+  border: 2px solid var(--green);
+  border-radius: 12px;
+  padding: 10px 12px 4px;
+}
+.drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pan-drawing .pan-body {
+  fill: #d9d3ba;
+}
+.pan-drawing .pan-oil {
+  fill: #e3b23c;
+}
+.pan-drawing .pan-fill {
+  fill: #fdfbf2;
+  stroke: #a89e78;
+  stroke-width: 1.5;
+}
+.pan-drawing .pan-mound {
+  fill: #ece3c6;
+  stroke: #a89e78;
+  stroke-width: 1.5;
+}
+.pan-drawing .pan-rim,
+.pan-drawing .pan-wall {
+  fill: none;
+  stroke: #3c4a3c;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pan-drawing .pan-label {
+  font:
+    14px "Helvetica Neue",
+    Arial,
+    sans-serif;
+  fill: var(--ink);
+}
+.pan-note {
+  font-size: 15px;
+  margin: 10px 0 0;
+}
+.pan-drawing .pan-handle {
+  fill: #3c4a3c;
+}

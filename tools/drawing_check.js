@@ -1,0 +1,294 @@
+#!/usr/bin/env node
+// The numbers inside an inline drawing, checked against the page that draws it.
+//
+// The rule the drawings exist under: a picture may not show a number the page does not
+// compute. A static check can see a digit typed into the markup; it cannot see a shape
+// that stopped following its variable, or a label that happens to match one value and
+// drifts from the rest. So this runs the page in the headless Chrome that is already on
+// the machine and asks the page itself, through Tangle:
+//
+//   - every number in the drawing is the current value of a variable the drawing declares
+//     it reads (data-reads on the <svg>), at the default state and at every input state
+//     this check drags to;
+//   - the drawing changes when an input changes, so a decorative picture that never
+//     redraws fails here rather than passing as a drawing.
+//
+//   node tools/drawing_check.js               every page
+//   node tools/drawing_check.js --page nasi-goreng/   one page
+// Exit code 1 on a finding, or when no page could be read at all.
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const { spawn } = require("child_process");
+
+const { pages, server } = require("./a11y_check.js");
+
+const ROOT = path.join(__dirname, "..");
+const CHROME = process.env.CHROME_PATH || "/usr/bin/google-chrome";
+
+// What each page is asked. It is a string because it is evaluated inside the browser, where
+// the page's own `tangle` and `document` are in scope.
+const AUDIT = `(function () {
+  var svgs = [].slice.call(document.querySelectorAll("svg.drawing"));
+  function readsOf(svg) {
+    return (svg.getAttribute("data-reads") || "").trim().split(/\\s+/).filter(Boolean);
+  }
+  function textOf(svg) {
+    var copy = svg.cloneNode(true);
+    [].slice.call(copy.querySelectorAll("title")).forEach(function (title) {
+      title.remove();
+    });
+    return (copy.textContent || "").replace(/\\s+/g, " ").trim();
+  }
+  function unknownNumbers() {
+    var unknown = [];
+    svgs.forEach(function (svg) {
+      var values = readsOf(svg).map(function (name) {
+        return Number(tangle.getValue(name));
+      });
+      var tokens = textOf(svg).match(/-?\\d+(?:\\.\\d+)?/g) || [];
+      tokens.forEach(function (token) {
+        if (values.indexOf(Number(token)) === -1) {
+          unknown.push(token + " (drawing reads: " + readsOf(svg).join(", ") + ")");
+        }
+      });
+    });
+    return unknown;
+  }
+  function geometry() {
+    var parts = [];
+    svgs.forEach(function (svg) {
+      [].slice.call(svg.querySelectorAll("[data-var]")).forEach(function (el) {
+        parts.push(
+          el.tagName +
+            "|" +
+            (el.textContent || "").trim() +
+            "|" +
+            (el.getAttribute("height") || "") +
+            "|" +
+            (el.getAttribute("y") || "") +
+            "|" +
+            (el.getAttribute("width") || ""),
+        );
+      });
+    });
+    return parts.join(";");
+  }
+  var base = { geometry: geometry(), numbers: unknownNumbers() };
+  var inputs = [].slice.call(
+    document.querySelectorAll(
+      ".TKAdjustableNumber[data-var], .TKFlag[data-var], .TKChoice[data-var], .TKRange[data-var]",
+    ),
+  );
+  var redrawn = [];
+  var badStates = [];
+  inputs.forEach(function (el) {
+    var name = el.getAttribute("data-var");
+    var current = Number(tangle.getValue(name));
+    var next;
+    if (el.classList.contains("TKFlag")) {
+      next = current ? 0 : 1;
+    } else {
+      var min = Number(el.getAttribute("data-min"));
+      var max = Number(el.getAttribute("data-max"));
+      if (!isFinite(min) || !isFinite(max) || min === max) {
+        return;
+      }
+      next = current === max ? min : max;
+    }
+    tangle.setValue(name, next);
+    if (geometry() !== base.geometry) {
+      redrawn.push(name);
+    }
+    var unknown = unknownNumbers();
+    if (unknown.length) {
+      badStates.push(name + "=" + next + ": " + unknown.join(", "));
+    }
+    tangle.setValue(name, current);
+  });
+  return {
+    drawings: svgs.map(function (svg) {
+      return { reads: readsOf(svg), text: textOf(svg) };
+    }),
+    numbers: base.numbers,
+    redrawn: redrawn,
+    badStates: badStates,
+  };
+})()`;
+
+/**
+ * Run the audit in every page, in one browser.
+ * @param {{file: string, url: string}[]} list
+ * @returns {Promise<{file: string, report: object|null, error: string|null}[]>}
+ */
+async function auditAll(list) {
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), "masak-drawings-"));
+  const static_ = server();
+  await new Promise((ready) =>
+    static_.listen(0, "127.0.0.1", () => ready(undefined)),
+  );
+  const origin = "http://127.0.0.1:" + static_.address().port;
+  const child = spawn(
+    CHROME,
+    [
+      "--headless=new",
+      "--disable-gpu",
+      "--no-sandbox",
+      "--remote-debugging-port=0",
+      "--user-data-dir=" + profile,
+      "about:blank",
+    ],
+    { stdio: ["ignore", "ignore", "pipe"] },
+  );
+  let buffer = "";
+  const url = await new Promise((resolve, reject) => {
+    child.on("error", reject);
+    child.stderr.on("data", (chunk) => {
+      buffer += chunk.toString();
+      const found = buffer.match(/DevTools listening on (ws:\/\/\S+)/);
+      if (found) resolve(found[1]);
+    });
+  });
+  const socket = new WebSocket(url);
+  const pending = new Map();
+  let loaded = null;
+  let id = 0;
+  socket.addEventListener("message", (event) => {
+    const message = JSON.parse(event.data);
+    if (message.id && pending.has(message.id)) {
+      pending.get(message.id)(message);
+      pending.delete(message.id);
+    }
+    if (message.method === "Page.loadEventFired" && loaded) {
+      const done = loaded;
+      loaded = null;
+      done();
+    }
+  });
+  const send = (method, params, sessionId) =>
+    new Promise((resolve) => {
+      const next = ++id;
+      pending.set(next, resolve);
+      socket.send(JSON.stringify({ id: next, method, params, sessionId }));
+    });
+  await new Promise((resolve) =>
+    socket.addEventListener("open", () => resolve(undefined)),
+  );
+  const target = await send("Target.createTarget", { url: "about:blank" });
+  const sessionId = (
+    await send("Target.attachToTarget", {
+      targetId: target.result.targetId,
+      flatten: true,
+    })
+  ).result.sessionId;
+  await send("Page.enable", {}, sessionId);
+  const results = [];
+  try {
+    for (const page of list) {
+      const navigated = new Promise((resolve) => {
+        loaded = () => resolve(undefined);
+      });
+      try {
+        await send("Page.navigate", { url: origin + page.url }, sessionId);
+        await navigated;
+        const answer = await send(
+          "Runtime.evaluate",
+          { expression: AUDIT, returnByValue: true },
+          sessionId,
+        );
+        const report = answer.result && answer.result.result;
+        if (!report || !report.value) {
+          throw new Error("the page answered with nothing");
+        }
+        results.push({ file: page.file, report: report.value, error: null });
+      } catch (error) {
+        results.push({ file: page.file, report: null, error: error.message });
+      }
+    }
+  } finally {
+    socket.close();
+    child.kill();
+    static_.close();
+    try {
+      fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
+    } catch {
+      // A leftover profile is not a finding.
+    }
+  }
+  return results;
+}
+
+/**
+ * Print what the audit found and set the exit code.
+ * @param {{file: string, report: object|null, error: string|null}[]} results
+ * @returns {number}
+ */
+function report(results) {
+  let drawings = 0;
+  let problems = 0;
+  const errors = results.filter((result) => result.error);
+  for (const error of errors) console.log(error.file + ": " + error.error);
+  for (const result of results) {
+    if (!result.report) continue;
+    const where = path.relative(ROOT, result.file);
+    const drawn = result.report.drawings.length;
+    drawings += drawn;
+    for (const drawing of result.report.drawings) {
+      if (!drawing.reads.length) {
+        problems += 1;
+        console.log(where + ": a drawing does not say which variables it reads");
+      }
+    }
+    for (const number of result.report.numbers) {
+      problems += 1;
+      console.log(where + ": a drawing shows " + number + ", which is no value of the page");
+    }
+    for (const state of result.report.badStates) {
+      problems += 1;
+      console.log(where + ": at " + state);
+    }
+    if (drawn && !result.report.redrawn.length) {
+      problems += 1;
+      console.log(where + ": a drawing never changes when an input changes");
+    }
+  }
+  if (errors.length) {
+    console.log(
+      results.length + " page(s) read, " + errors.length + " could not be read",
+    );
+    return 1;
+  }
+  console.log(
+    results.length +
+      " page(s) read, " +
+      drawings +
+      " drawing(s) checked, " +
+      problems +
+      " problem(s)",
+  );
+  return problems ? 1 : 0;
+}
+
+async function main(argv) {
+  const at = argv.indexOf("--page");
+  const all = pages();
+  const list =
+    at > -1
+      ? all.filter((page) =>
+          page.url.startsWith("/" + argv[at + 1].replace(/^\/+/, "")),
+        )
+      : all;
+  if (!list.length) {
+    console.log("drawings: no page matched");
+    return 1;
+  }
+  return report(await auditAll(list));
+}
+
+if (require.main === module) {
+  main(process.argv.slice(2)).then((code) => {
+    process.exitCode = code;
+  });
+}
+
+module.exports = { auditAll, report };

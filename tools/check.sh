@@ -22,6 +22,9 @@ python3 tools/page_checks.py
 echo "== accessibility (axe in headless Chrome)"
 node tools/a11y_check.js
 
+echo "== drawings (the picture is the data)"
+node tools/drawing_check.js
+
 echo "== pytest under coverage"
 coverage run --source=tools -m pytest -q
 coverage report --show-missing --fail-under=100

@@ -127,7 +127,9 @@
                   Use rice that was cooled quickly and kept in the fridge. Put a
                   wide pan or wok on medium-high heat.
                   <span class="TKIf" data-var="batching"
-                    >Cook in batches of at most 2 portions: a crowded pan steams
+                    >Cook in batches of at most
+                    <span data-var="batchSize" data-format="%d"></span> portions:
+                    a crowded pan steams
                     the rice instead of frying it.</span
                   >
                 </td>
@@ -215,6 +217,86 @@
             </tbody>
           </table>
         </section>
+      </section>
+
+      <section>
+        <h2 id="the-pan">
+          The pan<button
+            class="permalink"
+            type="button"
+            data-section="the-pan"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <div class="drawing-box">
+          <svg
+            class="drawing pan-drawing"
+            viewBox="0 0 340 190"
+            role="img"
+            aria-labelledby="pan-title"
+            data-reads="portions batchSize panPct panFill batches overPan"
+          >
+            <title id="pan-title">
+              The pan, filled to the level the page computes from the portions
+            </title>
+            <clipPath id="pan-inside">
+              <path d="M30 92 H310 L282 160 H58 Z" />
+            </clipPath>
+            <g clip-path="url(#pan-inside)">
+              <rect class="pan-body" x="0" y="0" width="340" height="190" />
+              <rect class="pan-oil" x="0" y="152" width="340" height="8" />
+              <rect
+                class="pan-fill TKFillHeight"
+                data-var="panFill"
+                data-depth="68"
+                data-bottom="160"
+                x="0"
+                width="340"
+                y="160"
+                height="0"
+              />
+            </g>
+            <rect class="pan-handle" x="308" y="86" width="28" height="10" rx="5" />
+            <path class="pan-rim" d="M30 92 H310" />
+            <path class="pan-wall" d="M30 92 L58 160 H282 L310 92" />
+            <g class="TKIf" data-var="overPan">
+              <path class="pan-mound" d="M58 92 Q170 36 282 92 Z" />
+              <text class="pan-label" x="170" y="28" text-anchor="middle">
+                <tspan
+                  class="TKSvgText"
+                  data-var="batches"
+                  data-format="%d"
+                ></tspan
+                >&#160;batches, over the rim
+              </text>
+            </g>
+            <text class="pan-label" x="170" y="182" text-anchor="middle">
+              <tspan
+                class="TKSvgText"
+                data-var="panPct"
+                data-format="%d"
+              ></tspan
+              >% of the pan
+            </text>
+          </svg>
+        </div>
+        <p class="pan-note">
+          The pan holds <span data-var="batchSize" data-format="%d"></span>
+          portions, which is what the card's batch limit says, and the drawing is
+          to that scale. At
+          <span data-var="portions" data-format="%d"></span>
+          <span class="TKSingularPlural" data-var="portions"
+            ><span>portion</span><span>portions</span></span
+          >
+          the rice fills <span data-var="panPct" data-format="%d"></span>% of
+          it<span class="TKIf" data-var="overPan"
+            >, so it goes in
+            <span data-var="batches" data-format="%d"></span> batches</span
+          >. The pan's shape is fixed; only the load is to scale.
+        </p>
       </section>
 
       <section>
@@ -330,6 +412,7 @@
           this.withKerupuk = 0;
         },
         update: function () {
+          this.batchSize = 2;
           this.riceG = this.portions * 250;
           this.shallots = this.portions * 2;
           this.garlic = this.portions * 2;
@@ -338,7 +421,11 @@
           this.eggsTotal = this.portions * this.eggsEach;
           this.chiliTotal = this.portions * this.chilies;
           this.hasChili = this.chilies > 0 ? 1 : 0;
-          this.batching = this.portions > 2 ? 1 : 0;
+          this.batching = this.portions > this.batchSize ? 1 : 0;
+          this.batches = Math.ceil(this.portions / this.batchSize);
+          this.panFill = Math.min(1, this.portions / this.batchSize);
+          this.panPct = Math.round((this.portions / this.batchSize) * 100);
+          this.overPan = this.portions > this.batchSize ? 1 : 0;
           this.pedasWarning = this.chilies >= 4 ? 1 : 0;
           this.runtime = 10 + (this.withEgg ? 3 : 0);
           this.threadRows = 3 + this.withEgg + this.withKerupuk;

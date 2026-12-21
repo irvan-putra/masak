@@ -27,7 +27,10 @@ sh tools/check.sh
 It lints and formats the checks with ruff, type-checks them with pyright,
 runs the page checks (a title and one `<h1>` per page, every relative link
 and fragment resolving, every section heading keeping its copy-permalink
-button, and a per-page size budget in `tools/size_budget.json`), then runs
+button, every inline drawing declaring the variables it reads and printing no
+number of its own, and a per-page size budget in `tools/size_budget.json`),
+runs the drawings in headless Chrome to check that every number in one is a
+value of the page and that the drawing moves when an input moves, then runs
 the checks' own tests under coverage and fails below **100%** of `tools/`.
 The Pages deploy is a separate workflow and does not wait on this one.
 
@@ -35,7 +38,7 @@ The Pages deploy is a separate workflow and does not wait on this one.
 
 Open:
 
-- Inline pictures that redraw with the box: a pan drawn to scale at N portions, the water line, the plate with the toppings the flags add, as inline SVG reading the same variables as the sentences. [#3](https://github.com/irvan-putra/masak/issues/3)
+- Inline pictures that redraw with the box: the pan is drawn on nasi goreng; the water line, the plate with the toppings the flags add and the other seven dishes still need their own drawing and their own scale. [#3](https://github.com/irvan-putra/masak/issues/3)
 - Scrub the steps: a drawing that shows the pan at step k and dims the steps not yet reached. [#4](https://github.com/irvan-putra/masak/issues/4)
 - Drag the heat: the instruction rewrites itself, not just the number. [#5](https://github.com/irvan-putra/masak/issues/5)
 - A chocolate bar entry, as a dish rather than a reference: the row concentrations come from the published model, and it needs its own photographs and one kitchen test first. [#1](https://github.com/irvan-putra/masak/issues/1)
