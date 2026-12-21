@@ -86,7 +86,8 @@
           class="recipe-scroll"
         >
           <table
-            class="card"
+            class="card TKStepRows"
+            data-var="step"
             aria-label="Tumis kangkung parallel-thread recipe box"
           >
             <colgroup>
@@ -115,7 +116,7 @@
                   a wok or wide pan on high heat just before you start.
                 </td>
               </tr>
-              <tr>
+              <tr data-step="2">
                 <td>
                   <span data-var="kangkungG" data-format="%d"></span> g kangkung
                 </td>
@@ -145,7 +146,7 @@
                   serve at once; it turns limp and watery if it waits
                 </td>
               </tr>
-              <tr>
+              <tr data-step="1">
                 <td>
                   <span data-var="shallots" data-format="%d"></span> shallots +
                   <span data-var="garlic" data-format="%d"></span> garlic cloves
@@ -156,7 +157,7 @@
                   hot oil 30 s, until fragrant
                 </td>
               </tr>
-              <tr>
+              <tr data-step="3">
                 <td>
                   <span data-var="sauceTotal" data-format="%d"></span> tbsp
                   oyster sauce +
@@ -174,7 +175,7 @@
                   >
                 </td>
               </tr>
-              <tr class="TKIf" data-var="withCrisp">
+              <tr class="TKIf" data-var="withCrisp" data-step="5">
                 <td>bawang goreng (store-bought fried shallots)</td>
                 <td>do not cook</td>
                 <td colspan="2">add at plating, so it stays crisp</td>
@@ -208,13 +209,32 @@
             #
           </button>
         </h2>
+        <div class="step-controls">
+          <p class="step-caption">
+            Step <span data-var="step" data-format="%d"></span> of
+            <span data-var="lastStep" data-format="%d"></span>:
+            <strong
+              class="TKLabel"
+              data-var="step"
+              data-labels="nothing in the wok|oil and the aromatics|the stems in|the leaves and the sauce|tossed through|plated"
+            ></strong>
+          </p>
+          <span
+            class="TKRange"
+            data-var="step"
+            data-min="0"
+            data-max="5"
+            data-step="1"
+            data-label="Step through the recipe"
+          ></span>
+        </div>
         <div class="drawing-box">
           <svg
             class="drawing pan-drawing"
             viewBox="0 0 340 190"
             role="img"
             aria-labelledby="wok-title"
-            data-reads="portions batchSize panPct panFill batches overPan"
+            data-reads="step portions batchSize panPct panStepFill batches overPan greensIn oilIn"
           >
             <title id="wok-title">
               The wok, filled to the level the page computes from the portions
@@ -223,10 +243,12 @@
               <path d="M30 92 H310 L282 160 H58 Z" />
             </clipPath>
             <g clip-path="url(#wok-inside)">
-              <rect class="pan-oil" x="0" y="152" width="340" height="8" />
+              <g class="TKIf" data-var="oilIn">
+                <rect class="pan-oil" x="0" y="152" width="340" height="8" />
+              </g>
               <rect
                 class="pan-fill TKFillHeight"
-                data-var="panFill"
+                data-var="panStepFill"
                 data-depth="68"
                 data-bottom="160"
                 x="0"
@@ -249,14 +271,16 @@
                 >&#160;batches, over the rim
               </text>
             </g>
-            <text class="pan-label" x="170" y="182" text-anchor="middle">
-              <tspan
-                class="TKSvgText"
-                data-var="panPct"
-                data-format="%d"
-              ></tspan
-              >% of the wok
-            </text>
+            <g class="TKIf" data-var="greensIn">
+              <text class="pan-label" x="170" y="182" text-anchor="middle">
+                <tspan
+                  class="TKSvgText"
+                  data-var="panPct"
+                  data-format="%d"
+                ></tspan
+                >% of the wok
+              </text>
+            </g>
           </svg>
         </div>
         <p class="pan-note">
@@ -272,7 +296,80 @@
           it<span class="TKIf" data-var="overPan"
             >, so they go in
             <span data-var="batches" data-format="%d"></span> batches</span
-          >. The wok's shape is fixed; only the load is to scale.
+          >. The wok's shape is fixed; only the load is to scale, and the step
+          changes what is in it, not its size.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="what-is-in-the-wok">
+          What is in the wok<button
+            class="permalink"
+            type="button"
+            data-section="what-is-in-the-wok"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <table class="pan-states TKStepMark" data-var="step">
+          <caption>
+            What is in the wok after each step, at the portions and flags above
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Step</th>
+              <th scope="col">In the wok</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-step="0">
+              <th scope="row">0</th>
+              <td>nothing yet</td>
+            </tr>
+            <tr data-step="1">
+              <th scope="row">1</th>
+              <td>
+                <span data-var="oilTbsp" data-format="%d"></span> tbsp hot oil,
+                <span data-var="shallots" data-format="%d"></span> shallots,
+                <span data-var="garlic" data-format="%d"></span> garlic cloves
+                and <span data-var="chiliTotal" data-format="%d"></span> chilies
+              </td>
+            </tr>
+            <tr data-step="2">
+              <th scope="row">2</th>
+              <td>
+                the aromatics, plus the stems of
+                <span data-var="kangkungG" data-format="%d"></span> g of kangkung
+              </td>
+            </tr>
+            <tr data-step="3">
+              <th scope="row">3</th>
+              <td>
+                the stems and the leaves, plus
+                <span data-var="sauceTotal" data-format="%d"></span> tbsp oyster
+                sauce and
+                <span data-var="waterTbsp" data-format="%d"></span> tbsp water
+              </td>
+            </tr>
+            <tr data-step="4">
+              <th scope="row">4</th>
+              <td>the same, tossed through until the stems are tender</td>
+            </tr>
+            <tr data-step="5">
+              <th scope="row">5</th>
+              <td>
+                empty: plated<span class="TKIf" data-var="withCrisp"
+                  >, with the bawang goreng scattered on</span
+                >
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="pan-note">
+          The step is not kept in the URL, and there is no animation: it is a
+          state you can hold and look at.
         </p>
       </section>
 
@@ -366,6 +463,7 @@
           this.chilies = 1;
           this.sauce = 1;
           this.withCrisp = 0;
+          this.step = 0;
         },
         update: function () {
           this.kangkungG = this.portions * 200;
@@ -382,6 +480,10 @@
           this.panFill = Math.min(1, this.portions / this.batchSize);
           this.panPct = Math.round((this.portions / this.batchSize) * 100);
           this.overPan = this.portions > this.batchSize ? 1 : 0;
+          this.lastStep = 5;
+          this.greensIn = this.step >= 2 && this.step <= 4 ? 1 : 0;
+          this.oilIn = this.step >= 1 && this.step <= 4 ? 1 : 0;
+          this.panStepFill = this.greensIn ? this.panFill : 0;
           this.pedasWarning = this.chilies >= 4 ? 1 : 0;
           this.runtime = 12;
           this.threadRows = 3 + this.withCrisp;
