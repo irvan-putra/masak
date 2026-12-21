@@ -401,20 +401,17 @@ h2 .permalink:focus-visible {
   width: 100%;
   height: auto;
 }
-.pan-drawing .pan-body {
-  fill: #d9d3ba;
-}
 .pan-drawing .pan-oil {
   fill: #e3b23c;
 }
 .pan-drawing .pan-fill {
-  fill: #fdfbf2;
-  stroke: #a89e78;
+  fill: #e9dfbe;
+  stroke: #8a7f57;
   stroke-width: 1.5;
 }
 .pan-drawing .pan-mound {
-  fill: #ece3c6;
-  stroke: #a89e78;
+  fill: #e9dfbe;
+  stroke: #8a7f57;
   stroke-width: 1.5;
 }
 .pan-drawing .pan-rim,
