@@ -198,6 +198,68 @@ const AUDIT = `(function () {
     });
     return bad;
   }
+  // A tool is held from outside the vessel. If its handle ends inside the rim the drawing reads
+  // as a spatula dropped in the pan, so the far end of every handle has to reach past the rim.
+  function handleOut() {
+    var bad = [];
+    function dist(ax, ay, bx, by) {
+      return Math.sqrt((ax - bx) * (ax - bx) + (ay - by) * (ay - by));
+    }
+    [].slice.call(document.querySelectorAll("svg.drawing")).forEach(function (svg) {
+      var handles = svg.querySelectorAll(".mix-handle");
+      if (!handles.length) return;
+      var vb = (svg.getAttribute("viewBox") || "").trim().split(/\\s+/).map(Number);
+      var sr = svg.getBoundingClientRect();
+      if (vb.length !== 4 || !vb[2] || !sr.width) return;
+      var scale = sr.width / vb[2];
+      function toUser(r) {
+        return {
+          left: vb[0] + (r.left - sr.left) / scale,
+          right: vb[0] + (r.right - sr.left) / scale,
+          top: vb[1] + (r.top - sr.top) / scale,
+          bottom: vb[1] + (r.bottom - sr.top) / scale,
+        };
+      }
+      var ring = svg.querySelector(".pan-rim-ring");
+      var rim = svg.querySelector(".pan-rim");
+      var svgCTM = svg.getScreenCTM();
+      [].slice.call(handles).forEach(function (handle) {
+        // The far end of the handle, mapped through whatever transform the tool carries, so a
+        // rotated or animated tool is measured where it actually is.
+        var ctm = handle.getScreenCTM();
+        if (!ctm || !svgCTM) return;
+        var x = Number(handle.getAttribute("x")) + Number(handle.getAttribute("width")) / 2;
+        var y = Number(handle.getAttribute("y"));
+        var screenPoint = new DOMPoint(x, y).matrixTransform(ctm);
+        var end = screenPoint.matrixTransform(svgCTM.inverse());
+        if (ring) {
+          var cx = Number(ring.getAttribute("cx"));
+          var cy = Number(ring.getAttribute("cy"));
+          var r = Number(ring.getAttribute("r"));
+          var far = dist(cx, cy, end.x, end.y);
+          if (far < r + 2) {
+            bad.push(
+              "the tool's handle ends inside the rim: " +
+                Math.round(far) +
+                " units from the middle, rim is " +
+                r,
+            );
+          }
+        } else if (rim) {
+          var edge = toUser(rim.getBoundingClientRect()).top;
+          if (end.y > edge - 2) {
+            bad.push(
+              "the tool's handle does not clear the rim: handle ends at " +
+                Math.round(end.y) +
+                ", rim at " +
+                Math.round(edge),
+            );
+          }
+        }
+      });
+    });
+    return bad;
+  }
   var base = { geometry: geometry(), numbers: unknownNumbers() };
   var inputs = [].slice.call(
     document.querySelectorAll(
@@ -237,6 +299,7 @@ const AUDIT = `(function () {
     numbers: base.numbers,
     offPlate: offPlate(),
     cropped: cropped(),
+    handleOut: handleOut(),
     redrawn: redrawn,
     badStates: badStates,
   };
@@ -368,6 +431,10 @@ function report(results) {
     for (const number of result.report.numbers) {
       problems += 1;
       console.log(where + ": a drawing shows " + number + ", which is no value of the page");
+    }
+    for (const held of result.report.handleOut || []) {
+      problems += 1;
+      console.log(where + ": " + held);
     }
     for (const edge of result.report.cropped || []) {
       problems += 1;
