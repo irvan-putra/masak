@@ -1004,3 +1004,27 @@ h2 .permalink:focus-visible {
 .step-note strong {
   color: #2f3a2f;
 }
+
+/* A raw egg is glossy and its yolk is bright; a set one is opaque and matte */
+.egg-raw .pan-egg-white {
+  fill: #fffdf5;
+  stroke: #d8cfae;
+}
+.egg-raw .pan-egg-yolk {
+  fill: #f7b733;
+}
+.egg-set .pan-egg-white {
+  fill: #fdfbf2;
+  stroke: #cfc5a2;
+}
+.egg-set .pan-egg-yolk {
+  fill: #e8a92a;
+}
+
+/* The words that say which method a sequence is, and where the two part */
+.method-note {
+  margin: 0 0 1rem;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: #4a4a42;
+}
