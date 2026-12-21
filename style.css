@@ -1028,3 +1028,19 @@ h2 .permalink:focus-visible {
   line-height: 1.55;
   color: #4a4a42;
 }
+
+/* The egg stirred through the rice: hand-placed streaks, none of them a tile */
+.egg-through path {
+  fill: none;
+  stroke: #f0b429;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+}
+.egg-through path:nth-child(2n) {
+  stroke: #e8c766;
+  stroke-width: 2.6;
+}
+.egg-through path:nth-child(3n) {
+  stroke: #fdfbf2;
+  stroke-width: 2.4;
+}
