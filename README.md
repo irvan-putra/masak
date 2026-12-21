@@ -35,8 +35,10 @@ The Pages deploy is a separate workflow and does not wait on this one.
 
 Open:
 
+- Inline pictures that redraw with the box: a pan drawn to scale at N portions, the water line, the plate with the toppings the flags add, as inline SVG reading the same variables as the sentences. [#3](https://github.com/irvan-putra/masak/issues/3)
+- Scrub the steps: a drawing that shows the pan at step k and dims the steps not yet reached. [#4](https://github.com/irvan-putra/masak/issues/4)
+- Drag the heat: the instruction rewrites itself, not just the number. [#5](https://github.com/irvan-putra/masak/issues/5)
 - A chocolate bar entry, as a dish rather than a reference: the row concentrations come from the published model, and it needs its own photographs and one kitchen test first. [#1](https://github.com/irvan-putra/masak/issues/1)
-- Checks of our own: links between the pages, HTML validation, and the section permalinks every page carries. The only workflow today is the Pages deploy. [#2](https://github.com/irvan-putra/masak/issues/2)
 
 ## Licence
 
