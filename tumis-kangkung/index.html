@@ -478,7 +478,7 @@
               </g>
               <text class="pan-label" x="170" y="182" text-anchor="middle">
                 <tspan class="TKSvgText" data-var="pctTwo" data-format="%d"></tspan
-                >% of the wok
+                >% of the floor
               </text>
             </svg>
               </div>
@@ -635,7 +635,7 @@
               </g>
               <text class="pan-label" x="170" y="182" text-anchor="middle">
                 <tspan class="TKSvgText" data-var="pctThree" data-format="%d"></tspan
-                >% of the wok
+                >% of the floor
               </text>
             </svg>
               </div>
@@ -814,7 +814,7 @@
               </g>
               <text class="pan-label" x="170" y="182" text-anchor="middle">
                 <tspan class="TKSvgText" data-var="pctFour" data-format="%d"></tspan
-                >% of the wok
+                >% of the floor
               </text>
             </svg>
               </div>
@@ -1047,8 +1047,10 @@
           <span class="TKSingularPlural" data-var="portions"
             ><span>portion</span><span>portions</span></span
           >
-          the greens fill <span data-var="panPct" data-format="%d"></span>% of
-          it<span class="TKIf" data-var="overPan"
+          the greens are <span data-var="panPct" data-format="%d"></span>% of
+          the wok by volume, which covers about
+          <span data-var="floorPct" data-format="%d"></span>% of the floor
+          from above, and<span class="TKIf" data-var="overPan"
             >, so they go in
             <span data-var="batches" data-format="%d"></span> batches</span
           >. The wok's shape is fixed; only the load is to scale, and the step
@@ -1312,6 +1314,7 @@
           this.riceTopThree = 160 - Math.pow(this.fillThree, 1 / 3) * 50;
           this.riceTopFour = this.riceTopThree;
           this.riceTopFive = 160;
+          this.floorPct = Math.round(this.fillThree * 100);
           this.topFood = this.panFill;
           this.topNext = this.overPan
             ? Math.min(1, this.portions / this.batchSize - 1)

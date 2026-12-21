@@ -963,6 +963,7 @@ h2 .permalink:focus-visible {
 }
 
 /* The pan from above: the pan is an outline, the food covers a share of its area */
+
 .pan-top .pan-rim-ring {
   fill: none;
   stroke: #3c4a3c;
