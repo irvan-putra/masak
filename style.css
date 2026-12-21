@@ -552,18 +552,16 @@ h2 .permalink:focus-visible {
   font-size: 14px;
   color: #3d4a3a;
 }
-.pan-legend li::before {
-  content: "";
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-right: 6px;
-  border-radius: 50%;
-  background: #8a7f57;
-  vertical-align: middle;
+.pan-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
-.pan-legend li:first-child::before {
-  background: #b5651d;
+.legend-swatch {
+  flex: none;
+  width: 20px;
+  height: 13px;
+  overflow: visible;
 }
 
 /* A choice of words, one pressed button per option */

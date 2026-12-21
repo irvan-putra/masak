@@ -292,6 +292,20 @@
             data-label="View"
           ></span>
         </div>
+        <svg class="swatch-defs" width="0" height="0" aria-hidden="true" focusable="false">
+          <defs>
+            <pattern
+              id="rice-grains"
+              width="16"
+              height="16"
+              patternUnits="userSpaceOnUse"
+            >
+                <ellipse cx="4" cy="5" rx="3.2" ry="1.1" transform="rotate(-18 4 5)" fill="#d5c69b" />
+                <ellipse cx="12" cy="11" rx="3" ry="1" transform="rotate(24 12 11)" fill="#dccfa8" />
+                <ellipse cx="6" cy="13" rx="2.6" ry="0.9" transform="rotate(-42 6 13)" fill="#cfbf92" />
+            </pattern>
+          </defs>
+        </svg>
         <div class="drawing-box">
           <div class="TKIf" data-var="sideView">
           <svg
@@ -301,18 +315,6 @@
             aria-labelledby="pan-title"
             data-reads="step portions batchSize panPct panStepFill batches overPan riceIn oilIn pasteIn kecapIn sidePasteTop sideKecapTop"
           >
-                        <defs>
-              <pattern
-                id="rice-grains-side"
-                width="16"
-                height="16"
-                patternUnits="userSpaceOnUse"
-              >
-                <ellipse cx="4" cy="5" rx="3.2" ry="1.1" transform="rotate(-18 4 5)" fill="#d5c69b" />
-                <ellipse cx="12" cy="11" rx="3" ry="1" transform="rotate(24 12 11)" fill="#dccfa8" />
-                <ellipse cx="6" cy="13" rx="2.6" ry="0.9" transform="rotate(-42 6 13)" fill="#cfbf92" />
-              </pattern>
-            </defs>
             <title id="pan-title">
               The pan, filled to the level the page computes from the portions
             </title>
@@ -334,7 +336,7 @@
                 height="0"
               />
               <rect
-                class="pan-texture TKFillHeight" fill="url(#rice-grains-side)"
+                class="pan-texture TKFillHeight" fill="url(#rice-grains)"
                 data-var="panStepFill"
                 data-depth="50"
                 data-bottom="160"
@@ -373,7 +375,7 @@
               <path class="pan-mound" d="M58 92 Q170 36 282 92 Z" />
               <path
                 class="pan-texture"
-                fill="url(#rice-grains-side)"
+                fill="url(#rice-grains)"
                 d="M58 92 Q170 36 282 92 Z"
               />
               <text class="pan-label" x="170" y="28" text-anchor="middle">
@@ -405,18 +407,6 @@
               aria-labelledby="pan-top-title"
               data-reads="view portions batchSize panPct panStepFill batches overPan topFood topNext riceIn pasteIn kecapIn hasChili shallots garlic chiliTotal"
             >
-              <defs>
-              <pattern
-                id="rice-grains"
-                width="16"
-                height="16"
-                patternUnits="userSpaceOnUse"
-              >
-                <ellipse cx="4" cy="5" rx="3.2" ry="1.1" transform="rotate(-18 4 5)" fill="#d5c69b" />
-                <ellipse cx="12" cy="11" rx="3" ry="1" transform="rotate(24 12 11)" fill="#dccfa8" />
-                <ellipse cx="6" cy="13" rx="2.6" ry="0.9" transform="rotate(-42 6 13)" fill="#cfbf92" />
-              </pattern>
-            </defs>
             <title id="pan-top-title">
                 The pan from above, the food covering the share of its area the
                 page computes
@@ -505,25 +495,42 @@
         </div>
         <ul class="pan-legend">
           <li class="TKIf" data-var="oilIn">
+            <svg class="legend-swatch pan-drawing pan-top" viewBox="0 0 18 12" aria-hidden="true" focusable="false">
+              <rect class="pan-oil" x="1" y="4" width="16" height="4" rx="2" />
+            </svg>
             <span data-var="oilTbsp" data-format="%d"></span> tbsp oil
           </li>
           <li class="TKIf" data-var="pasteIn">
-            <span data-var="shallots" data-format="%d"></span> shallots and
-            <span data-var="garlic" data-format="%d"></span> garlic cloves,
-            sliced
+            <svg class="legend-swatch pan-drawing pan-top" viewBox="0 0 18 12" aria-hidden="true" focusable="false">
+              <ellipse class="pan-shallot" cx="9" cy="6" rx="6" ry="4" />
+            </svg>
+            <span data-var="shallots" data-format="%d"></span> shallots, sliced
           </li>
           <li class="TKIf" data-var="pasteIn">
-            <span class="TKIf" data-var="hasChili"
-              ><span data-var="chiliTotal" data-format="%d"></span> sliced
-              chili</span
-            >
+            <svg class="legend-swatch pan-drawing pan-top" viewBox="0 0 18 12" aria-hidden="true" focusable="false">
+              <circle class="pan-garlic" cx="9" cy="6" r="4.5" />
+            </svg>
+            <span data-var="garlic" data-format="%d"></span> garlic cloves, sliced
+          </li>
+          <li class="TKIf" data-var="pasteIn">
+            <span class="TKIf" data-var="hasChili">
+            <svg class="legend-swatch pan-drawing pan-top" viewBox="0 0 18 12" aria-hidden="true" focusable="false">
+              <ellipse class="pan-chili" cx="9" cy="6" rx="7" ry="2.4" />
+            </svg>
+              <span data-var="chiliTotal" data-format="%d"></span> sliced chili</span>
           </li>
           <li class="TKIf" data-var="riceIn">
+            <svg class="legend-swatch pan-drawing pan-top" viewBox="0 0 18 12" aria-hidden="true" focusable="false">
+              <rect class="pan-fill" x="1" y="1" width="16" height="10" rx="2" />
+              <rect class="pan-texture" x="1" y="1" width="16" height="10" rx="2" fill="url(#rice-grains)" />
+            </svg>
             <span data-var="riceG" data-format="%d"></span> g cold cooked rice
           </li>
           <li class="TKIf" data-var="kecapIn">
-            <span data-var="kecapTotal" data-format="%d"></span> tbsp kecap
-            manis
+            <svg class="legend-swatch pan-drawing pan-top" viewBox="0 0 18 12" aria-hidden="true" focusable="false">
+              <path class="pan-kecap-drizzle" d="M3 8 q3 -5 6 -3 q4 2 3 6" />
+            </svg>
+            <span data-var="kecapTotal" data-format="%d"></span> tbsp kecap manis
           </li>
         </ul>
         <p class="pan-note">

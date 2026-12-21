@@ -111,6 +111,10 @@ def check_drawings(page: Path, text: str) -> list[str]:
         opening = SVG_OPEN_RE.match(drawing)
         assert opening is not None
         tag = opening.group(0)
+        if 'aria-hidden="true"' in tag:
+            # A decorative mark, such as a legend swatch, makes no claim of its own:
+            # it shows the same shape and colour the drawing uses and carries no number.
+            continue
         classes = CLASS_ATTR_RE.search(tag)
         if not classes or "drawing" not in classes.group(1).split():
             problems.append(f'{page}: <svg> is not marked class="drawing"')
