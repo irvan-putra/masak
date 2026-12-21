@@ -66,7 +66,14 @@
             data-format="%d"
           ></span
           >&nbsp;tbsp oyster sauce per portion. Bawang goreng:
-          <span class="TKFlag" data-var="withCrisp"></span>.
+          <span class="TKFlag" data-var="withCrisp"></span>. Heat:
+          <span
+            class="TKChoice"
+            data-var="heat"
+            data-labels="medium-low|medium|high"
+            data-label="Heat"
+          ></span
+          >.
         </p>
       </section>
 
@@ -112,8 +119,15 @@
               </tr>
               <tr class="card-lede">
                 <td colspan="6">
-                  Do all the cutting first: the pan time is about 5 minutes. Put
-                  a wok or wide pan on high heat just before you start.
+                  Do all the cutting first: the pan time is about
+                  <span data-var="panMin" data-format="%d"></span> minutes. Put a
+                  wok or wide pan on
+                  <span
+                    class="TKLabel"
+                    data-var="heat"
+                    data-labels="|medium-low|medium|high"
+                  ></span>
+                  heat just before you start.
                 </td>
               </tr>
               <tr data-step="2">
@@ -124,10 +138,35 @@
                   wash in 3 changes of water to remove grit; cut into 5 cm
                   lengths, stems apart from leaves
                 </td>
-                <td>stems first, 2 min; then the leaves, 1 min</td>
+                <td>
+                  stems first,
+                  <span data-var="stemsMin" data-format="%d"></span> min; then
+                  the leaves,
+                  <span data-var="leavesMin" data-format="%d"></span> min
+                </td>
                 <td rowspan="3">
-                  toss on high heat about 2 min more, until the stems are tender
-                  and everything is steaming hot
+                  toss on
+                  <span
+                    class="TKLabel"
+                    data-var="heat"
+                    data-labels="|medium-low|medium|high"
+                  ></span>
+                  heat about
+                  <span data-var="tossMin" data-format="%d"></span> min more<span
+                    class="TKIf"
+                    data-var="batching"
+                    >, a batch at a time:
+                    <span data-var="batches" data-format="%d"></span> batches,
+                    <span data-var="panTotal" data-format="%d"></span> min in
+                    all</span
+                  >,
+                  <span class="TKIf" data-var="stirConstantly"
+                    >keeping it moving and not walking away</span
+                  ><span class="TKIf" data-var="stirOften"
+                    >tossing it every half minute</span
+                  ><span class="TKIf" data-var="stirSlowly"
+                    >tossing it now and then</span
+                  >, until the stems are tender and everything is steaming hot
                 </td>
                 <td
                   class="plate-cell TKDynamicRowspan"
@@ -182,9 +221,14 @@
               </tr>
               <tr class="card-foot">
                 <td colspan="6">
-                  Eat hot. Critical path: high heat, and cooking it through. A
-                  weak flame stews the greens in their own water. Never eat
-                  kangkung raw or half-cooked.
+                  Eat hot. Critical path:
+                  <span
+                    class="TKLabel"
+                    data-var="heat"
+                    data-labels="|medium-low|medium|high"
+                  ></span>
+                  heat, and cooking it through. A weak flame stews the greens in
+                  their own water. Never eat kangkung raw or half-cooked.
                   <span class="TKIf" data-var="batching"
                     >Cook in batches of at most
                     <span data-var="batchSize" data-format="%d"></span>
@@ -393,7 +437,17 @@
           </dd>
           <dt>Critical path</dt>
           <dd>
-            High heat, about 5 min in the pan. Cook through; do not undercook.
+            <span
+              class="TKLabel"
+              data-var="heat"
+              data-labels="|medium-low|medium|high"
+            ></span>
+            heat, about
+            <span data-var="panTotal" data-format="%d"></span> min in the pan<span
+              class="TKIf"
+              data-var="batching"
+              >, in <span data-var="batches" data-format="%d"></span> batches</span
+            >. Cook through; do not undercook.
           </dd>
           <dt>Output</dt>
           <dd>
@@ -418,6 +472,15 @@
           <p>
             Oyster sauce contains shellfish and usually soy and wheat. For a
             vegetarian version, use a mushroom-based sauce.
+          </p>
+        </aside>
+        <aside aria-label="Heat" class="note">
+          <h3>Heat</h3>
+          <p>
+            These recipes are not kitchen-tested, and a heat setting is exactly
+            what a test would settle. The times and the tossing are starting
+            points: on a low flame the greens give up their water and stew, and
+            on a fierce one the aromatics catch before the stems go in.
           </p>
         </aside>
         <aside
@@ -464,6 +527,7 @@
           this.sauce = 1;
           this.withCrisp = 0;
           this.step = 0;
+          this.heat = 3;
         },
         update: function () {
           this.kangkungG = this.portions * 200;
@@ -485,7 +549,15 @@
           this.oilIn = this.step >= 1 && this.step <= 4 ? 1 : 0;
           this.panStepFill = this.greensIn ? this.panFill : 0;
           this.pedasWarning = this.chilies >= 4 ? 1 : 0;
-          this.runtime = 12;
+          this.stemsMin = [0, 4, 3, 2][this.heat];
+          this.leavesMin = [0, 2, 1, 1][this.heat];
+          this.tossMin = [0, 3, 2, 2][this.heat];
+          this.panMin = this.stemsMin + this.leavesMin + this.tossMin;
+          this.panTotal = this.panMin * this.batches;
+          this.stirConstantly = this.heat >= 3 ? 1 : 0;
+          this.stirOften = this.heat === 2 ? 1 : 0;
+          this.stirSlowly = this.heat <= 1 ? 1 : 0;
+          this.runtime = 7 + this.panTotal;
           this.threadRows = 3 + this.withCrisp;
         },
       });
