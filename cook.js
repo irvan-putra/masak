@@ -92,8 +92,10 @@ Tangle.classes.TKLabel = {
 
 Tangle.classes.TKStepRows = {
   update: function (element, value) {
+    // At step 0 the reader has not started, so the card opens as the whole recipe rather
+    // than greyed out; past it, the steps not reached recede.
     element.querySelectorAll("[data-step]").forEach(function (row) {
-      if (parseFloat(row.getAttribute("data-step")) > value) {
+      if (value > 0 && parseFloat(row.getAttribute("data-step")) > value) {
         row.classList.add("not-yet");
       } else {
         row.classList.remove("not-yet");
