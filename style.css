@@ -1140,10 +1140,12 @@ h2 .permalink:focus-visible {
 /* Pasta is strands, never a block: the nest is a few drawn strands */
 .pasta-nest path {
   fill: none;
-  stroke: #e3c069;
-  stroke-width: 3;
+  /* darker and wider than the strands in the pattern, so a strand laid over the heap reads
+     as one strand and not as more texture */
+  stroke: #c99a35;
+  stroke-width: 3.2;
   stroke-linecap: round;
 }
 .pasta-nest path:nth-child(2n) {
-  stroke: #d8b25a;
+  stroke: #d9a83c;
 }

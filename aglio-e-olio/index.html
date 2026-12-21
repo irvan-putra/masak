@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Spaghetti aglio e olio: the customizable recipe box</title>
     <link rel="stylesheet" href="../indomie/tangle/lib/TangleKit.css" />
-    <link rel="stylesheet" href="../style.css?v=fa22f76735" />
+    <link rel="stylesheet" href="../style.css?v=d8bf15f0c2" />
   </head>
   <body>
     <main id="recipe-box">
@@ -209,17 +209,8 @@
             #
           </button>
         </h2>
-        <div class="view-controls">
-          <span>View:</span>
-          <span
-            class="TKChoice"
-            data-var="panView"
-            data-labels="side|top"
-            data-label="View"
-          ></span>
-        </div>
         <div class="drawing-box">
-          <div class="TKIf" data-var="panSide">
+          <div>
             <svg
               class="drawing pan-drawing"
               viewBox="0 0 340 190"
@@ -278,7 +269,7 @@
               </text>
             </svg>
           </div>
-          <div class="TKIf" data-var="panTop">
+          <div>
             <svg
               class="drawing pan-drawing pan-top"
               viewBox="0 0 340 190"
@@ -368,15 +359,6 @@
             #
           </button>
         </h2>
-        <div class="view-controls">
-          <span>View:</span>
-          <span
-            class="TKChoice"
-            data-var="view"
-            data-labels="side|top"
-            data-label="View"
-          ></span>
-        </div>
         <svg class="swatch-defs" width="0" height="0" aria-hidden="true" focusable="false">
           <defs>
             <pattern
@@ -403,7 +385,7 @@
           </defs>
         </svg>
         <div class="drawing-box">
-          <div class="TKIf" data-var="sideView">
+          <div>
             <svg
               class="drawing pot-drawing"
               viewBox="0 0 340 190"
@@ -456,7 +438,7 @@
               </text>
             </svg>
           </div>
-          <div class="TKIf" data-var="topView">
+          <div>
             <svg
               class="drawing pot-drawing pot-top"
               viewBox="0 0 340 190"
@@ -519,6 +501,105 @@
             portions.</span
           >
         </p>
+      </section>
+
+      <section>
+        <h2 id="the-steps">
+          The steps<button
+            class="permalink"
+            type="button"
+            data-section="the-steps"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <svg class="swatch-defs" width="0" height="0" aria-hidden="true" focusable="false">
+          <defs>
+            <pattern id="noodle-strands" width="22" height="14" patternUnits="userSpaceOnUse">
+              <path d="M0 4 q5.5 -4 11 0 t11 0" fill="none" stroke="#e3c069" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M0 11 q5.5 -4 11 0 t11 0" fill="none" stroke="#d8b25a" stroke-width="2.4" stroke-linecap="round" />
+            </pattern>
+          </defs>
+        </svg>
+        <p class="method-note">
+          One frame per step, two views each. On the cooking steps the pot sits
+          above and the pan below, both at the same scale: the vessel the step is
+          working is drawn solid and the other is a light outline, so a reader can
+          see where the food is at each moment. The last step is the plate. The pot
+          is 24 cm across and the pan 28 cm, which are this page's assumptions. The
+          sliced garlic and the twirl are pictures of the technique, not counts: the card
+          says how many cloves, and the slices are a handful of them.
+        </p>
+        <ol class="pan-steps">
+          <li class="pan-step">
+            <h3 class="step-heading">Step 1 of 6: the water on, the pan still cold</h3>
+            <div class="drawing-box step-views">
+              <div class="step-view">
+                <svg class="drawing pan-drawing pot-drawing" viewBox="0 0 340 380" role="img" aria-labelledby="a1-title" data-reads="waterFill waterKeptFill portions"><title id="a1-title">The pot and the pan at step 1, the water on, the pan still cold</title><g class="step-pot"><clipPath id="a1-pot-in"><path d="M76 64 V150 a10 10 0 0 0 10 10 H254 a10 10 0 0 0 10 -10 V64 Z" /></clipPath><rect class="pot-water TKFillHeight" data-var="waterFill" data-depth="96" data-bottom="160" x="76" width="188" y="160" height="0" clip-path="url(#a1-pot-in)" /><path class="pot-body" d="M76 64 V150 a10 10 0 0 0 10 10 H254 a10 10 0 0 0 10 -10 V64" /><path class="pot-rim" d="M68 64 H272" /><rect class="pot-handle" x="272" y="78" width="18" height="8" rx="4" /><rect class="pot-handle" x="50" y="78" width="18" height="8" rx="4" /></g><g class="step-pan ghost"><clipPath id="a1-pan-in"><path d="M30 282 H310 L282 350 H58 Z" /></clipPath><g clip-path="url(#a1-pan-in)"></g><path class="pan-rim ghost" d="M30 282 H310" /><path class="pan-wall ghost" d="M30 282 L58 350 H282 L310 282" /><rect class="pan-handle ghost" x="308" y="276" width="28" height="10" rx="5" /></g></svg>
+              </div>
+              <div class="step-view">
+                <svg class="drawing pan-drawing pot-drawing pan-top" viewBox="0 0 340 380" role="img" aria-labelledby="a1t-title" data-reads="waterFill waterKeptFill portions"><title id="a1t-title">The pot and the pan from above at step 1, the water on, the pan still cold</title><g class="step-pot"><circle class="pan-rim-ring" cx="95" cy="95" r="62" /><circle class="pot-water TKSvgRadius" data-var="waterFill" data-max-r="62" cx="95" cy="95" r="0" /><rect class="pan-handle" x="155" y="89" width="30" height="12" rx="6" /></g><g class="step-pan ghost"><circle class="pan-rim-ring ghost" cx="95" cy="285" r="62" /><rect class="pan-handle ghost" x="155" y="279" width="30" height="12" rx="6" /></g></svg>
+              </div>
+            </div>
+          </li>
+          <li class="pan-step">
+            <h3 class="step-heading">Step 2 of 6: the spaghetti in the pot</h3>
+            <div class="drawing-box step-views">
+              <div class="step-view">
+                <svg class="drawing pan-drawing pot-drawing" viewBox="0 0 340 380" role="img" aria-labelledby="a2-title" data-reads="waterFill waterKeptFill portions"><title id="a2-title">The pot and the pan at step 2, the spaghetti in the pot</title><g class="step-pot"><clipPath id="a2-pot-in"><path d="M76 64 V150 a10 10 0 0 0 10 10 H254 a10 10 0 0 0 10 -10 V64 Z" /></clipPath><rect class="pot-water TKFillHeight" data-var="waterFill" data-depth="96" data-bottom="160" x="76" width="188" y="160" height="0" clip-path="url(#a2-pot-in)" /><rect class="pan-texture TKFillHeight" data-var="waterFill" data-depth="96" data-bottom="160" x="76" width="188" y="160" height="0" fill="url(#noodle-strands)" clip-path="url(#a2-pot-in)" /><path class="pot-body" d="M76 64 V150 a10 10 0 0 0 10 10 H254 a10 10 0 0 0 10 -10 V64" /><path class="pot-rim" d="M68 64 H272" /><rect class="pot-handle" x="272" y="78" width="18" height="8" rx="4" /><rect class="pot-handle" x="50" y="78" width="18" height="8" rx="4" /></g><g class="step-pan ghost"><clipPath id="a2-pan-in"><path d="M30 282 H310 L282 350 H58 Z" /></clipPath><g clip-path="url(#a2-pan-in)"></g><path class="pan-rim ghost" d="M30 282 H310" /><path class="pan-wall ghost" d="M30 282 L58 350 H282 L310 282" /><rect class="pan-handle ghost" x="308" y="276" width="28" height="10" rx="5" /></g></svg>
+              </div>
+              <div class="step-view">
+                <svg class="drawing pan-drawing pot-drawing pan-top" viewBox="0 0 340 380" role="img" aria-labelledby="a2t-title" data-reads="waterFill waterKeptFill portions"><title id="a2t-title">The pot and the pan from above at step 2, the spaghetti in the pot</title><g class="step-pot"><circle class="pan-rim-ring" cx="95" cy="95" r="62" /><circle class="pot-water TKSvgRadius" data-var="waterFill" data-max-r="62" cx="95" cy="95" r="0" /><circle class="pan-texture TKSvgRadius" data-var="waterFill" data-max-r="62" fill="url(#noodle-strands)" cx="95" cy="95" r="0" /><rect class="pan-handle" x="155" y="89" width="30" height="12" rx="6" /></g><g class="step-pan ghost"><circle class="pan-rim-ring ghost" cx="95" cy="285" r="62" /><rect class="pan-handle ghost" x="155" y="279" width="30" height="12" rx="6" /></g></svg>
+              </div>
+            </div>
+          </li>
+          <li class="pan-step">
+            <h3 class="step-heading">Step 3 of 6: the garlic into the cold oil</h3>
+            <div class="drawing-box step-views">
+              <div class="step-view">
+                <svg class="drawing pan-drawing pot-drawing" viewBox="0 0 340 380" role="img" aria-labelledby="a3-title" data-reads="waterFill waterKeptFill portions"><title id="a3-title">The pot and the pan at step 3, the garlic into the cold oil</title><g class="step-pot ghost"><clipPath id="a3-pot-in"><path d="M76 64 V150 a10 10 0 0 0 10 10 H254 a10 10 0 0 0 10 -10 V64 Z" /></clipPath><path class="pot-body ghost" d="M76 64 V150 a10 10 0 0 0 10 10 H254 a10 10 0 0 0 10 -10 V64" /><path class="pot-rim ghost" d="M68 64 H272" /><rect class="pot-handle ghost" x="272" y="78" width="18" height="8" rx="4" /><rect class="pot-handle ghost" x="50" y="78" width="18" height="8" rx="4" /></g><g class="step-pan"><clipPath id="a3-pan-in"><path d="M30 282 H310 L282 350 H58 Z" /></clipPath><g clip-path="url(#a3-pan-in)"><rect class="pan-oil" x="0" y="345" width="340" height="5" /><ellipse class="pan-garlic" cx="120" cy="344" rx="7" ry="3.4" /><ellipse class="pan-garlic" cx="150" cy="341" rx="7" ry="3.4" /><ellipse class="pan-garlic" cx="182" cy="345" rx="7" ry="3.4" /><ellipse class="pan-garlic" cx="214" cy="342" rx="7" ry="3.4" /><ellipse class="pan-garlic" cx="246" cy="344" rx="7" ry="3.4" /><ellipse class="pan-garlic" cx="96" cy="341" rx="7" ry="3.4" /></g><path class="pan-rim" d="M30 282 H310" /><path class="pan-wall" d="M30 282 L58 350 H282 L310 282" /><rect class="pan-handle" x="308" y="276" width="28" height="10" rx="5" /></g></svg>
+              </div>
+              <div class="step-view">
+                <svg class="drawing pan-drawing pot-drawing pan-top" viewBox="0 0 340 380" role="img" aria-labelledby="a3t-title" data-reads="waterFill waterKeptFill portions"><title id="a3t-title">The pot and the pan from above at step 3, the garlic into the cold oil</title><g class="step-pot ghost"><circle class="pan-rim-ring ghost" cx="95" cy="95" r="62" /><rect class="pan-handle ghost" x="155" y="89" width="30" height="12" rx="6" /></g><g class="step-pan"><circle class="pan-rim-ring" cx="95" cy="285" r="62" /><circle class="pan-oil-wash" cx="95" cy="285" r="62" /><ellipse class="pan-garlic" cx="70" cy="275" rx="7" ry="3.4" /><ellipse class="pan-garlic" cx="100" cy="270" rx="7" ry="3.4" /><ellipse class="pan-garlic" cx="128" cy="280" rx="7" ry="3.4" /><ellipse class="pan-garlic" cx="86" cy="296" rx="7" ry="3.4" /><ellipse class="pan-garlic" cx="116" cy="300" rx="7" ry="3.4" /><ellipse class="pan-garlic" cx="104" cy="285" rx="7" ry="3.4" /><rect class="pan-handle" x="155" y="279" width="30" height="12" rx="6" /></g></svg>
+              </div>
+            </div>
+          </li>
+          <li class="pan-step">
+            <h3 class="step-heading">Step 4 of 6: the cooking water out</h3>
+            <div class="drawing-box step-views">
+              <div class="step-view">
+                <svg class="drawing pan-drawing pot-drawing" viewBox="0 0 340 380" role="img" aria-labelledby="a4-title" data-reads="waterFill waterKeptFill portions"><title id="a4-title">The pot and the pan at step 4, the cooking water out</title><g class="step-pot"><clipPath id="a4-pot-in"><path d="M76 64 V150 a10 10 0 0 0 10 10 H254 a10 10 0 0 0 10 -10 V64 Z" /></clipPath><rect class="pot-water TKFillHeight" data-var="waterKeptFill" data-depth="96" data-bottom="160" x="76" width="188" y="160" height="0" clip-path="url(#a4-pot-in)" /><rect class="pan-texture TKFillHeight" data-var="waterKeptFill" data-depth="96" data-bottom="160" x="76" width="188" y="160" height="0" fill="url(#noodle-strands)" clip-path="url(#a4-pot-in)" /><path class="pot-body" d="M76 64 V150 a10 10 0 0 0 10 10 H254 a10 10 0 0 0 10 -10 V64" /><path class="pot-rim" d="M68 64 H272" /><rect class="pot-handle" x="272" y="78" width="18" height="8" rx="4" /><rect class="pot-handle" x="50" y="78" width="18" height="8" rx="4" /></g><g class="step-pan ghost"><clipPath id="a4-pan-in"><path d="M30 282 H310 L282 350 H58 Z" /></clipPath><g clip-path="url(#a4-pan-in)"></g><path class="pan-rim ghost" d="M30 282 H310" /><path class="pan-wall ghost" d="M30 282 L58 350 H282 L310 282" /><rect class="pan-handle ghost" x="308" y="276" width="28" height="10" rx="5" /></g></svg>
+              </div>
+              <div class="step-view">
+                <svg class="drawing pan-drawing pot-drawing pan-top" viewBox="0 0 340 380" role="img" aria-labelledby="a4t-title" data-reads="waterFill waterKeptFill portions"><title id="a4t-title">The pot and the pan from above at step 4, the cooking water out</title><g class="step-pot"><circle class="pan-rim-ring" cx="95" cy="95" r="62" /><circle class="pot-water TKSvgRadius" data-var="waterKeptFill" data-max-r="62" cx="95" cy="95" r="0" /><circle class="pan-texture TKSvgRadius" data-var="waterKeptFill" data-max-r="62" fill="url(#noodle-strands)" cx="95" cy="95" r="0" /><rect class="pan-handle" x="155" y="89" width="30" height="12" rx="6" /></g><g class="step-pan ghost"><circle class="pan-rim-ring ghost" cx="95" cy="285" r="62" /><rect class="pan-handle ghost" x="155" y="279" width="30" height="12" rx="6" /></g></svg>
+              </div>
+            </div>
+          </li>
+          <li class="pan-step">
+            <h3 class="step-heading">Step 5 of 6: the pasta into the pan</h3>
+            <div class="drawing-box step-views">
+              <div class="step-view">
+                <svg class="drawing pan-drawing pot-drawing" viewBox="0 0 340 380" role="img" aria-labelledby="a5-title" data-reads="waterFill waterKeptFill portions"><title id="a5-title">The pot and the pan at step 5, the pasta into the pan</title><g class="step-pot ghost"><clipPath id="a5-pot-in"><path d="M76 64 V150 a10 10 0 0 0 10 10 H254 a10 10 0 0 0 10 -10 V64 Z" /></clipPath><path class="pot-body ghost" d="M76 64 V150 a10 10 0 0 0 10 10 H254 a10 10 0 0 0 10 -10 V64" /><path class="pot-rim ghost" d="M68 64 H272" /><rect class="pot-handle ghost" x="272" y="78" width="18" height="8" rx="4" /><rect class="pot-handle ghost" x="50" y="78" width="18" height="8" rx="4" /></g><g class="step-pan"><clipPath id="a5-pan-in"><path d="M30 282 H310 L282 350 H58 Z" /></clipPath><g clip-path="url(#a5-pan-in)"><rect class="pan-oil" x="0" y="345" width="340" height="5" /><path class="pasta-heap" d="M84 349 q14 -26 40 -29 q26 -3 44 2 q22 6 34 20 q8 9 12 7 z" fill="url(#noodle-strands)" /><ellipse class="pan-garlic" cx="120" cy="344" rx="7" ry="3.4" /><ellipse class="pan-garlic" cx="150" cy="341" rx="7" ry="3.4" /><ellipse class="pan-garlic" cx="182" cy="345" rx="7" ry="3.4" /><ellipse class="pan-garlic" cx="214" cy="342" rx="7" ry="3.4" /><ellipse class="pan-garlic" cx="246" cy="344" rx="7" ry="3.4" /><ellipse class="pan-garlic" cx="96" cy="341" rx="7" ry="3.4" /><g class="pasta-nest"><path d="M92 342 q30 -14 62 -10 q34 4 60 -2" /><path d="M100 332 q26 -12 58 -8 q30 4 56 -4" /><path d="M108 346 q28 -10 56 -6 q26 4 52 -4" /><path d="M96 326 q30 -10 60 -6" /><path d="M130 340 q26 -8 50 -4 q22 4 44 -4" /></g></g><path class="pan-rim" d="M30 282 H310" /><path class="pan-wall" d="M30 282 L58 350 H282 L310 282" /><rect class="pan-handle" x="308" y="276" width="28" height="10" rx="5" /></g></svg>
+              </div>
+              <div class="step-view">
+                <svg class="drawing pan-drawing pot-drawing pan-top" viewBox="0 0 340 380" role="img" aria-labelledby="a5t-title" data-reads="waterFill waterKeptFill portions"><title id="a5t-title">The pot and the pan from above at step 5, the pasta into the pan</title><g class="step-pot ghost"><circle class="pan-rim-ring ghost" cx="95" cy="95" r="62" /><rect class="pan-handle ghost" x="155" y="89" width="30" height="12" rx="6" /></g><g class="step-pan"><circle class="pan-rim-ring" cx="95" cy="285" r="62" /><circle class="pan-oil-wash" cx="95" cy="285" r="62" /><path class="pasta-heap" d="M52 292 q0 -22 16 -31 q16 -9 34 -8 q20 1 30 12 q12 12 8 27 q-4 15 -22 19 q-22 5 -42 -1 q-20 -6 -24 -18 z" fill="url(#noodle-strands)" /><ellipse class="pan-garlic" cx="70" cy="275" rx="7" ry="3.4" /><ellipse class="pan-garlic" cx="100" cy="270" rx="7" ry="3.4" /><ellipse class="pan-garlic" cx="128" cy="280" rx="7" ry="3.4" /><ellipse class="pan-garlic" cx="86" cy="296" rx="7" ry="3.4" /><ellipse class="pan-garlic" cx="116" cy="300" rx="7" ry="3.4" /><ellipse class="pan-garlic" cx="104" cy="285" rx="7" ry="3.4" /><g class="pasta-nest"><path d="M58 290 q20 -20 44 -14 q22 6 32 16" /><path d="M62 278 q24 -16 50 -8 q18 6 26 14" /><path d="M68 300 q24 -14 48 -6 q18 6 24 12" /><path d="M70 268 q24 -10 46 -2" /><path d="M84 296 q22 -10 44 -4" /></g><rect class="pan-handle" x="155" y="279" width="30" height="12" rx="6" /></g></svg>
+              </div>
+            </div>
+          </li>
+          <li class="pan-step">
+            <h3 class="step-heading">Step 6 of 6: plated</h3>
+            <div class="drawing-box step-views">
+              <div class="step-view">
+                <svg class="drawing plate-drawing" viewBox="0 0 340 300" role="img" aria-labelledby="a6-title" data-reads="withParsley hasChili"><title id="a6-title">The plate at the last step, the pasta twirled onto it</title><ellipse class="plate-rim" cx="170" cy="168" rx="112" ry="26" /><ellipse class="plate-well" cx="170" cy="164" rx="98" ry="19" /><path class="pasta-heap" d="M108 168 q24 -42 62 -42 q38 0 62 42 z" fill="url(#noodle-strands)" /><g class="pasta-nest"><path d="M116 166 q24 -22 54 -20 q30 2 50 18" /><path d="M120 152 q26 -20 52 -18 q26 2 44 16" /><path d="M112 172 q26 -18 58 -16 q28 2 46 14" /><path d="M126 140 q24 -14 48 -12" /><path d="M140 162 q24 -12 46 -8" /></g><g class="TKIf" data-var="withParsley"><ellipse class="parsley-fleck" cx="132" cy="158" rx="3.4" ry="2" /><ellipse class="parsley-fleck" cx="150" cy="134" rx="3.4" ry="2" /><ellipse class="parsley-fleck" cx="176" cy="130" rx="3.4" ry="2" /><ellipse class="parsley-fleck" cx="198" cy="148" rx="3.4" ry="2" /><ellipse class="parsley-fleck" cx="164" cy="168" rx="3.4" ry="2" /><ellipse class="parsley-fleck" cx="206" cy="160" rx="3.4" ry="2" /><ellipse class="parsley-fleck" cx="144" cy="146" rx="3.4" ry="2" /></g><g class="TKIf" data-var="hasChili"><ellipse class="chili-fleck" cx="124" cy="168" rx="2.6" ry="1.8" /><ellipse class="chili-fleck" cx="158" cy="124" rx="2.6" ry="1.8" /><ellipse class="chili-fleck" cx="188" cy="138" rx="2.6" ry="1.8" /><ellipse class="chili-fleck" cx="212" cy="170" rx="2.6" ry="1.8" /><ellipse class="chili-fleck" cx="170" cy="152" rx="2.6" ry="1.8" /></g><path class="plate-front" d="M58 168 Q170 206 282 168" /></svg>
+              </div>
+              <div class="step-view">
+                <svg class="drawing plate-drawing plate-top" viewBox="0 0 340 300" role="img" aria-labelledby="a6t-title" data-reads="withParsley hasChili"><title id="a6t-title">The plate from above at the last step</title><circle class="plate-rim" cx="170" cy="150" r="84" /><circle class="plate-well" cx="170" cy="150" r="70" /><path class="pasta-heap" d="M124 156 q-4 -26 18 -36 q22 -10 42 -3 q20 7 24 24 q4 17 -12 27 q-16 10 -38 6 q-22 -4 -34 -18 z" fill="url(#noodle-strands)" /><g class="pasta-nest"><path d="M132 152 q16 -18 38 -14 q18 4 26 16" /><path d="M136 138 q22 -14 44 -6 q16 6 22 14" /><path d="M130 164 q18 -14 40 -8 q18 6 26 14" /><path d="M140 126 q22 -8 42 -2" /><path d="M150 158 q18 -8 36 -2" /></g><g class="TKIf" data-var="withParsley"><ellipse class="parsley-fleck" cx="150" cy="152" rx="3.4" ry="2" /><ellipse class="parsley-fleck" cx="166" cy="132" rx="3.4" ry="2" /><ellipse class="parsley-fleck" cx="186" cy="138" rx="3.4" ry="2" /><ellipse class="parsley-fleck" cx="194" cy="160" rx="3.4" ry="2" /><ellipse class="parsley-fleck" cx="160" cy="170" rx="3.4" ry="2" /><ellipse class="parsley-fleck" cx="176" cy="158" rx="3.4" ry="2" /></g><g class="TKIf" data-var="hasChili"><ellipse class="chili-fleck" cx="144" cy="162" rx="2.6" ry="1.8" /><ellipse class="chili-fleck" cx="172" cy="124" rx="2.6" ry="1.8" /><ellipse class="chili-fleck" cx="190" cy="146" rx="2.6" ry="1.8" /><ellipse class="chili-fleck" cx="182" cy="174" rx="2.6" ry="1.8" /><ellipse class="chili-fleck" cx="158" cy="140" rx="2.6" ry="1.8" /></g></svg>
+              </div>
+            </div>
+          </li>
+        </ol>
       </section>
 
       <section>
@@ -638,6 +719,18 @@
           this.panSide = this.panView === 1 ? 1 : 0;
           this.panTop = this.panView === 2 ? 1 : 0;
           this.saltG = this.waterL * 10;
+          // The water that stays behind after the scoop, and the states the step
+          // frames read: nothing is drawn that the page does not count.
+          this.waterKeptFill = Math.min(1, (this.waterMl - this.keepMl) / this.potMl);
+          this.topWaterKept = this.waterKeptFill;
+          // The water that stays behind after the scoop, and the states the step
+          // frames read: nothing is drawn that the page does not count.
+          this.waterKeptFill = Math.min(1, (this.waterMl - this.keepMl) / this.potMl);
+          this.topWaterKept = this.waterKeptFill;
+          // The water that stays behind after the scoop, and the states the step
+          // frames read: nothing is drawn that the page does not count.
+          this.waterKeptFill = Math.min(1, (this.waterMl - this.keepMl) / this.potMl);
+          this.topWaterKept = this.waterKeptFill;
           this.keepMl = this.portions * 30 + 30;
           this.garlicTotal = this.portions * this.garlicEach;
           this.oilMl = this.portions * 35;
