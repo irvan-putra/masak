@@ -263,15 +263,6 @@
             #
           </button>
         </h2>
-        <div class="view-controls">
-          <span>View:</span>
-          <span
-            class="TKChoice"
-            data-var="view"
-            data-labels="side|top"
-            data-label="View"
-          ></span>
-        </div>
         <svg class="swatch-defs" width="0" height="0" aria-hidden="true" focusable="false">
           <defs>
             <pattern
@@ -309,8 +300,8 @@
               Step 0 of <span data-var="lastStep" data-format="%d"></span>:
               nothing in the pan
             </h3>
-            <div class="drawing-box">
-              <div class="TKIf" data-var="sideView">
+            <div class="drawing-box step-views">
+              <div class="step-view">
             <svg
               class="drawing pan-drawing"
               viewBox="0 0 340 190"
@@ -331,7 +322,7 @@
 
             </svg>
               </div>
-              <div class="TKIf" data-var="topView">
+              <div class="step-view">
             <svg
               class="drawing pan-drawing pan-top"
               viewBox="0 0 340 190"
@@ -352,8 +343,8 @@
               Step 1 of <span data-var="lastStep" data-format="%d"></span>:
               oil and the paste
             </h3>
-            <div class="drawing-box">
-              <div class="TKIf" data-var="sideView">
+            <div class="drawing-box step-views">
+              <div class="step-view">
             <svg
               class="drawing pan-drawing"
               viewBox="0 0 340 190"
@@ -383,13 +374,15 @@
               <path class="pan-rim" d="M30 92 H310" />
               <path class="pan-wall" d="M30 92 L58 160 H282 L310 92" />
               <g class="mix-tool">
-                <rect class="mix-handle" x="243" y="48" width="7" height="54" rx="3" />
-                <rect class="mix-blade" x="228" y="98" width="28" height="18" rx="5" />
+                <g transform="translate(228 136) rotate(28)">
+                  <rect class="mix-handle" x="-3.5" y="-62" width="7" height="58" rx="3" />
+                  <path class="mix-blade" transform="rotate(-24)" d="M-30 -3 L20 -6 L28 0 L22 4 L-28 3 Z" />
+                </g>
               </g>
 
             </svg>
               </div>
-              <div class="TKIf" data-var="topView">
+              <div class="step-view">
             <svg
               class="drawing pan-drawing pan-top"
               viewBox="0 0 340 190"
@@ -422,8 +415,10 @@
               </g>
               </g>
               <g class="mix-spoon">
-                <rect class="mix-handle" x="91" y="20" width="8" height="30" rx="4" />
-                <ellipse class="mix-blade" cx="95" cy="56" rx="13" ry="9" />
+                <g transform="translate(95 95) rotate(-30)">
+                  <rect class="mix-handle" x="-3.5" y="-62" width="7" height="58" rx="3" />
+                  <path class="mix-blade" d="M-30 -3 L20 -6 L28 0 L22 4 L-28 3 Z" />
+                </g>
               </g>
               <rect class="pan-handle" x="155" y="89" width="30" height="12" rx="6" />
               <circle class="pan-rim-ring" cx="95" cy="95" r="62" />
@@ -436,8 +431,8 @@
               Step 2 of <span data-var="lastStep" data-format="%d"></span>:
               rice in
             </h3>
-            <div class="drawing-box">
-              <div class="TKIf" data-var="sideView">
+            <div class="drawing-box step-views">
+              <div class="step-view">
             <svg
               class="drawing pan-drawing"
               viewBox="0 0 340 190"
@@ -488,8 +483,10 @@
               <path class="pan-rim" d="M30 92 H310" />
               <path class="pan-wall" d="M30 92 L58 160 H282 L310 92" />
               <g class="mix-tool">
-                <rect class="mix-handle" x="243" y="48" width="7" height="54" rx="3" />
-                <rect class="mix-blade" x="228" y="98" width="28" height="18" rx="5" />
+                <g transform="translate(228 136) rotate(28)">
+                  <rect class="mix-handle" x="-3.5" y="-62" width="7" height="58" rx="3" />
+                  <path class="mix-blade" transform="rotate(-24)" d="M-30 -3 L20 -6 L28 0 L22 4 L-28 3 Z" />
+                </g>
               </g>
               <g class="TKIf" data-var="overPan">
                 <path class="pan-mound" d="M58 92 Q170 36 282 92 Z" />
@@ -509,7 +506,7 @@
               </text>
             </svg>
               </div>
-              <div class="TKIf" data-var="topView">
+              <div class="step-view">
             <svg
               class="drawing pan-drawing pan-top"
               viewBox="0 0 340 190"
@@ -576,8 +573,10 @@
               </text>
               </g>
               <g class="mix-spoon">
-                <rect class="mix-handle" x="91" y="20" width="8" height="30" rx="4" />
-                <ellipse class="mix-blade" cx="95" cy="56" rx="13" ry="9" />
+                <g transform="translate(95 95) rotate(-30)">
+                  <rect class="mix-handle" x="-3.5" y="-62" width="7" height="58" rx="3" />
+                  <path class="mix-blade" d="M-30 -3 L20 -6 L28 0 L22 4 L-28 3 Z" />
+                </g>
               </g>
               <rect class="pan-handle" x="155" y="89" width="30" height="12" rx="6" />
               <circle class="pan-rim-ring" cx="95" cy="95" r="62" />
@@ -590,8 +589,8 @@
               Step 3 of <span data-var="lastStep" data-format="%d"></span>:
               kecap in
             </h3>
-            <div class="drawing-box">
-              <div class="TKIf" data-var="sideView">
+            <div class="drawing-box step-views">
+              <div class="step-view">
             <svg
               class="drawing pan-drawing"
               viewBox="0 0 340 190"
@@ -673,7 +672,7 @@
               </text>
             </svg>
               </div>
-              <div class="TKIf" data-var="topView">
+              <div class="step-view">
             <svg
               class="drawing pan-drawing pan-top"
               viewBox="0 0 340 190"
@@ -745,8 +744,10 @@
               </text>
               </g>
               <g class="mix-spoon">
-                <rect class="mix-handle" x="91" y="20" width="8" height="30" rx="4" />
-                <ellipse class="mix-blade" cx="95" cy="56" rx="13" ry="9" />
+                <g transform="translate(95 95) rotate(-30)">
+                  <rect class="mix-handle" x="-3.5" y="-62" width="7" height="58" rx="3" />
+                  <path class="mix-blade" d="M-30 -3 L20 -6 L28 0 L22 4 L-28 3 Z" />
+                </g>
               </g>
               <rect class="pan-handle" x="155" y="89" width="30" height="12" rx="6" />
               <circle class="pan-rim-ring" cx="95" cy="95" r="62" />
@@ -759,8 +760,8 @@
               Step 4 of <span data-var="lastStep" data-format="%d"></span>:
               rice and kecap, egg on the side
             </h3>
-            <div class="drawing-box">
-              <div class="TKIf" data-var="sideView">
+            <div class="drawing-box step-views">
+              <div class="step-view">
             <svg
               class="drawing pan-drawing"
               viewBox="0 0 340 190"
@@ -859,7 +860,7 @@
               </text>
             </svg>
               </div>
-              <div class="TKIf" data-var="topView">
+              <div class="step-view">
             <svg
               class="drawing pan-drawing pan-top"
               viewBox="0 0 340 190"
@@ -941,8 +942,8 @@
               Step 5 of <span data-var="lastStep" data-format="%d"></span>:
               plated
             </h3>
-            <div class="drawing-box">
-              <div class="TKIf" data-var="sideView">
+            <div class="drawing-box step-views">
+              <div class="step-view">
             <svg
               class="drawing plate-drawing"
               viewBox="0 0 340 190"
@@ -987,7 +988,7 @@
               </text>
             </svg>
               </div>
-              <div class="TKIf" data-var="topView">
+              <div class="step-view">
             <svg
               class="drawing plate-drawing plate-top"
               viewBox="0 0 340 190"
@@ -1181,7 +1182,10 @@
         <p class="pan-note">
           The step is not kept in the URL: every step sits on this page at
           once, the steps that are a movement loop in place, and a reader who
-          asked for less motion sees the still frame in the same space.
+          asked for less motion sees the still frame in the same space. In the
+          top view height is shown as size: the food grows as it rises toward
+          you and shrinks as it falls back, so a bigger lump there means higher,
+          not more.
         </p>
       </section>
 

@@ -400,6 +400,9 @@ h2 .permalink:focus-visible {
   display: block;
   width: 100%;
   height: auto;
+  /* A label sits close to the bottom of its viewBox; clipping it at the frame edge cut the
+     bottom of the words off. The box padding is the margin it needs. */
+  overflow: visible;
 }
 .pan-drawing .pan-oil {
   fill: #e3b23c;
@@ -456,7 +459,7 @@ h2 .permalink:focus-visible {
   color: var(--green);
 }
 .pan-step .drawing-box {
-  padding: 8px 8px 2px;
+  padding: 8px 8px 12px;
 }
 .TKRangeInput {
   width: 100%;
@@ -563,18 +566,18 @@ h2 .permalink:focus-visible {
 }
 .toss-food {
   transform-origin: 170px 88px;
-  animation: toss-lift 2600ms ease-in-out infinite;
+  animation: toss-arc 2600ms ease-in-out infinite;
 }
 .toss-top {
   transform-origin: 95px 95px;
-  animation: toss-turn 2600ms ease-in-out infinite;
+  animation: toss-depth 2600ms ease-in-out infinite;
 }
 .mix-food {
   transform-origin: 170px 130px;
   animation: mix-shift 2200ms ease-in-out infinite;
 }
 .mix-tool {
-  transform-origin: 170px 92px;
+  transform-origin: 228px 136px;
   animation: mix-sweep 2200ms ease-in-out infinite;
 }
 .mix-top {
@@ -619,32 +622,51 @@ h2 .permalink:focus-visible {
   100% {
     transform: rotate(0deg);
   }
-  30% {
-    transform: rotate(-3.5deg);
-  }
-  60% {
-    transform: rotate(3.5deg);
-  }
-}
-@keyframes toss-lift {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  30% {
-    transform: translateY(-26px);
-  }
-  60% {
-    transform: translateY(-4px);
-  }
-}
-@keyframes toss-turn {
-  0%,
-  100% {
-    transform: rotate(0deg);
+  25% {
+    transform: rotate(-4deg);
   }
   50% {
-    transform: rotate(10deg);
+    transform: rotate(0deg);
+  }
+  75% {
+    transform: rotate(4deg);
+  }
+}
+/* The toss is a travelling arc: the food starts inside the pan, goes out over one rim,
+   comes back down inside, and goes out over the other rim. Nothing hovers parked above
+   the middle of the pan. */
+@keyframes toss-arc {
+  0% {
+    transform: translate(-40px, 56px);
+  }
+  25% {
+    transform: translate(-46px, -6px);
+  }
+  50% {
+    transform: translate(-10px, 50px);
+  }
+  75% {
+    transform: translate(30px, -6px);
+  }
+  100% {
+    transform: translate(-40px, 56px);
+  }
+}
+/* Seen from above there is no height to draw, so height is size: the food grows as it
+   rises toward the reader and shrinks as it falls back, on the side view's timing. */
+@keyframes toss-depth {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.18) rotate(-3deg);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  75% {
+    transform: scale(1.18) rotate(3deg);
   }
 }
 @keyframes mix-shift {
@@ -709,15 +731,15 @@ h2 .permalink:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .toss-wok {
     animation: none;
-    transform: rotate(-3.5deg);
+    transform: rotate(-4deg);
   }
   .toss-food {
     animation: none;
-    transform: translateY(-26px);
+    transform: translate(-46px, -6px);
   }
   .toss-top {
     animation: none;
-    transform: rotate(6deg);
+    transform: scale(1.18) rotate(-3deg);
   }
   .mix-food {
     animation: none;
@@ -878,6 +900,20 @@ h2 .permalink:focus-visible {
   stroke-linecap: round;
   opacity: 0.8;
 }
+/* Both views of a step sit on the page at once, so a reader never has to toggle to see the
+   same moment from above. Side by side was measured first and fails at 411 px: the frame
+   halves to 185 px, which draws the portion label at 7.6 px and the rim at 1.6 px. Stacked,
+   each view keeps the full 380 px, so the label stays at 15.7 px and the rim at 3.4 px. */
+.step-views {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  align-items: start;
+}
+.step-view {
+  min-width: 0;
+}
+
 .pan-legend {
   display: flex;
   flex-wrap: wrap;
