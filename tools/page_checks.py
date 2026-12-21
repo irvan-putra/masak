@@ -35,6 +35,10 @@ TAG_RE = re.compile(r"<[^>]*>")
 STEP_ITEM_RE = re.compile(r'<li class="pan-step">')
 PLATE_RE = re.compile(r'class="plate-rim"')
 RIM_D_RE = re.compile(r'class="pan-rim" d="M([\d.]+) [\d.]+ H([\d.]+)"')
+RING_R_RE = re.compile(r'class="pan-rim-ring" cx="[\d.]+" cy="[\d.]+" r="([\d.]+)"')
+SECOND_PAN_RE = re.compile(
+    r'class="second-pan" data-wok-cm="([\d.]+)" data-second-pan-cm="([\d.]+)"'
+)
 PAN_WALL_RE = re.compile(r'class="pan-wall"')
 MOTION_RE = re.compile(
     r'class="(toss-wok|toss-food|toss-top|mix-food|mix-tool|mix-top|mix-spoon|pour-line)"'
@@ -110,6 +114,42 @@ def check_permalinks(page: Path, text: str) -> list[str]:
     return problems
 
 
+def check_second_vessel(
+    page: Path, text: str, drawing: str, second: re.Match[str]
+) -> list[str]:
+    """A second vessel is drawn to the size the page states for it.
+
+    The page fixes the pan's shape and gives no size for a second pan, so a second
+    vessel is either a number the page does not compute or a size the page has to
+    say in words. This holds the drawing to the words: the vessel's width against
+    the pan's must be the two stated diameters' ratio, and both diameters must
+    appear in the page text, not only in the drawing.
+    """
+    problems = []
+    wok_cm, second_cm = float(second.group(1)), float(second.group(2))
+    for size in (wok_cm, second_cm):
+        stated = f"{size:g} cm"
+        if stated not in text:
+            problems.append(
+                f"{page}: the second vessel is drawn to {stated}, which the page never says"
+            )
+    widths = [float(right) - float(left) for left, right in RIM_D_RE.findall(drawing)]
+    radii = [float(r) for r in RING_R_RE.findall(drawing)]
+    scale = second_cm / wok_cm
+    if len(widths) > 1:
+        drawn, want = widths[-1], widths[0] * scale
+    elif len(radii) > 1:
+        drawn, want = radii[-1], radii[0] * scale
+    else:
+        return problems
+    if abs(drawn - want) > 1:
+        problems.append(
+            f"{page}: the second vessel is drawn at {drawn:g} against the pan's "
+            f"{drawn / scale:g}, and {second_cm:g} cm against {wok_cm:g} cm is {want:g}"
+        )
+    return problems
+
+
 def check_drawings(page: Path, text: str) -> list[str]:
     """Every drawing says which variables it reads, and prints no number of its own.
 
@@ -138,18 +178,9 @@ def check_drawings(page: Path, text: str) -> list[str]:
             problems.append(
                 f"{page}: <svg> does not say which variables it reads (data-reads)"
             )
-        widths = [
-            round(float(right) - float(left), 3)
-            for left, right in RIM_D_RE.findall(drawing)
-        ]
-        if len(set(widths)) > 1:
-            # A second vessel is the same pan drawn again: the page fixes the pan's shape
-            # and gives no size for a second one, so a narrower or wider second pan would
-            # be a number the page does not compute.
-            problems.append(
-                f"{page}: a second vessel is drawn at a different scale from the pan: "
-                f"{widths}"
-            )
+        second = SECOND_PAN_RE.search(drawing)
+        if second:
+            problems += check_second_vessel(page, text, drawing, second)
         for block in TEXT_BLOCK_RE.findall(drawing):
             unbound = ENTITY_RE.sub("", BOUND_TEXT_RE.sub("", block))
             if DIGIT_RE.search(unbound):

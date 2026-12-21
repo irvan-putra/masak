@@ -330,16 +330,39 @@ def test_a_step_list_with_no_steps_has_no_motion_to_check(tmp_path):
     assert pc.check_motion(path, path.read_text(encoding="utf-8")) == []
 
 
-def test_a_second_vessel_at_another_scale_is_a_number_the_page_does_not_compute():
-    same = (
+def test_a_second_vessel_is_held_to_the_size_the_page_states():
+    stated = (
         '<svg class="drawing" data-reads="fill" viewBox="0 0 340 310">'
         '<path class="pan-rim" d="M30 92 H310" />'
-        '<g class="second-pan"><path class="pan-rim" d="M30 210 H310" /></g>'
-        "</svg>"
+        '<g class="second-pan" data-wok-cm="28" data-second-pan-cm="20">'
+        '<path class="pan-rim" d="M70 210 H270" /></g></svg>'
     )
-    assert pc.check_drawings(Path("p"), same) == []
-    smaller = same.replace(
-        'class="pan-rim" d="M30 210 H310"', 'class="pan-rim" d="M40 210 H280"'
+    words = "The wok is 28 cm across and the second pan is 20 cm."
+    assert pc.check_drawings(Path("p"), stated + words) == []
+    smaller = stated.replace('d="M70 210 H270"', 'd="M70 210 H250"')
+    problems = pc.check_drawings(Path("p"), smaller + words)
+    assert any("second vessel is drawn at" in problem for problem in problems), problems
+    unstated = pc.check_drawings(Path("p"), stated)
+    assert any("the page never says" in problem for problem in unstated), unstated
+
+
+def test_a_second_vessel_in_the_top_view_is_held_to_the_same_ratio():
+    drawing = (
+        '<svg class="drawing" data-reads="top" viewBox="-61 0 340 310">'
+        '<circle class="pan-rim-ring" cx="95" cy="95" r="62" />'
+        '<g class="second-pan" data-wok-cm="28" data-second-pan-cm="20">'
+        '<circle class="pan-rim-ring" cx="95" cy="235" r="44" /></g></svg>'
     )
-    problems = pc.check_drawings(Path("p"), smaller)
-    assert any("second vessel" in problem for problem in problems), problems
+    words = "The wok is 28 cm across and the second pan is 20 cm."
+    assert pc.check_drawings(Path("p"), drawing + words) == []
+    too_big = drawing.replace('cy="235" r="44"', 'cy="235" r="62"')
+    assert pc.check_drawings(Path("p"), too_big + words)
+
+
+def test_a_vessel_with_no_pan_of_its_own_has_nothing_to_compare():
+    lone = (
+        '<svg class="drawing" data-reads="top" viewBox="-61 0 340 190">'
+        '<circle class="pan-rim-ring" cx="95" cy="95" r="62" />'
+        '<g class="second-pan" data-wok-cm="28" data-second-pan-cm="20"></g></svg>'
+    )
+    assert pc.check_drawings(Path("p"), lone + "28 cm 20 cm") == []

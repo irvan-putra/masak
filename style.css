@@ -993,3 +993,14 @@ h2 .permalink:focus-visible {
   margin: 0 0 8px;
   font-size: 15px;
 }
+
+/* A method note beside a step: words about a route the drawings do not take */
+.step-note {
+  margin: 0.6rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #4a4a42;
+}
+.step-note strong {
+  color: #2f3a2f;
+}

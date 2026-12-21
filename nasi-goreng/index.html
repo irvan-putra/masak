@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Nasi goreng: the customizable recipe box</title>
     <link rel="stylesheet" href="../indomie/tangle/lib/TangleKit.css" />
-    <link rel="stylesheet" href="../style.css?v=de52b6dd33" />
+    <link rel="stylesheet" href="../style.css?v=d3eb83e330" />
   </head>
   <body>
     <main id="recipe-box">
@@ -812,14 +812,13 @@
                   </g>
                 </g>
               </g>
-              <g class="second-pan">
+              <g class="second-pan" data-wok-cm="28" data-second-pan-cm="20">
                 <g class="ghost">
-                  <path class="pan-rim" d="M30 210 H310" />
-                  <path class="pan-wall" d="M30 210 L58 278 H282 L310 210" />
-                  <rect class="pan-handle" x="308" y="204" width="28" height="10" rx="5" />
+                  <path class="pan-rim" d="M70 210 H270" />
+                  <path class="pan-wall" d="M70 210 L90 258 H250 L270 210" />
+                  <rect class="pan-handle" x="268" y="204" width="26" height="10" rx="5" />
                 </g>
-                <ellipse class="pan-egg-white" cx="170" cy="264" rx="30" ry="13" />
-                <circle class="pan-egg-yolk" cx="170" cy="262" r="9" />
+                <path class="pan-egg-white" d="M 128.0 258.0 C 129.7 251.3 138.1 247.1 146.5 250.4 C 153.2 244.6 166.6 243.7 175.0 248.8 C 183.4 253.0 193.5 256.3 201.9 258.0 C 207.0 258.8 210.3 258.0 212.0 258.0 Z" /><path class="pan-egg-white" d="M 200.2 258.0 C 207.0 256.3 212.0 256.3 212.0 257.2 C 210.3 258.8 205.3 259.7 200.2 259.7 Z" /><ellipse class="pan-egg-yolk" cx="165.0" cy="251.3" rx="12.6" ry="5.0" />
                 <text class="pan-label" x="170" y="300" text-anchor="middle">
                   the egg, in the second pan
                 </text>
@@ -912,15 +911,21 @@
               </g>
               <circle class="pan-rim-ring" cx="95" cy="95" r="62" />
               <rect class="pan-handle" x="155" y="89" width="30" height="12" rx="6" />
-              <g class="second-pan">
-                <circle class="pan-rim-ring ghost" cx="95" cy="235" r="62" />
-                <rect class="pan-handle ghost" x="155" y="229" width="30" height="12" rx="6" />
-                <ellipse class="pan-egg-white" cx="95" cy="235" rx="18" ry="12" />
-                <circle class="pan-egg-yolk" cx="95" cy="235" r="7" />
+              <g class="second-pan" data-wok-cm="28" data-second-pan-cm="20">
+                <circle class="pan-rim-ring ghost" cx="95" cy="235" r="44" />
+                <rect class="pan-handle ghost" x="139" y="229" width="30" height="12" rx="6" />
+                <path class="pan-egg-white" d="M 78.4 235.7 C 77.7 230.7 83.5 226.4 90.0 227.8 C 94.3 224.9 101.5 225.6 104.4 230.0 C 109.4 231.4 110.8 236.4 106.5 239.3 C 103.6 242.9 95.7 243.6 91.4 241.5 C 85.6 242.9 79.2 240.0 78.4 235.7 Z" /><path class="pan-egg-white" d="M 105.8 239.3 C 112.3 240.4 115.2 238.2 115.2 238.2 C 111.6 241.5 109.4 241.1 105.8 241.1 Z" /><ellipse class="pan-egg-yolk" cx="93.6" cy="234.3" rx="5.4" ry="4.3" />
               </g>
             </svg>
               </div>
             </div>
+            <p class="step-note">
+              <strong>In one pan.</strong> The egg can go into the wok instead of a
+              second pan: push the rice to one side, pour the egg into the clear
+              space, let the white set, then break it through the rice. The egg ends
+              up through the rice rather than beside it. The card fries it in a
+              second pan, which is what these drawings show.
+            </p>
           </li>
           <li class="pan-step">
             <h3 class="step-heading">
@@ -964,8 +969,7 @@
                 />
               </g>
               <g class="TKIf" data-var="eggOnPlate">
-                <ellipse class="pan-egg-white" cx="228" cy="138" rx="19" ry="9" />
-                <circle class="pan-egg-yolk" cx="228" cy="136.5" r="5.5" />
+                <path class="pan-egg-white" d="M 209.0 147.0 C 209.8 144.0 213.6 142.1 217.4 143.6 C 220.4 140.9 226.5 140.5 230.3 142.8 C 234.1 144.7 238.6 146.2 242.4 147.0 C 244.7 147.4 246.2 147.0 247.0 147.0 Z" /><path class="pan-egg-white" d="M 241.7 147.0 C 244.7 146.2 247.0 146.2 247.0 146.6 C 246.2 147.4 244.0 147.8 241.7 147.8 Z" /><ellipse class="pan-egg-yolk" cx="225.7" cy="144.0" rx="5.7" ry="2.3" />
               </g>
               <path class="plate-front" d="M72 140 Q170 166 268 140" />
               <text class="pan-label" x="170" y="184" text-anchor="middle">
@@ -1026,8 +1030,7 @@
                 d="M150 72 q14 -12 28 -4 q16 9 8 24 q-9 15 -26 9"
               />
               <g class="TKIf" data-var="eggOnPlate">
-                <ellipse class="pan-egg-white" cx="212" cy="95" rx="14" ry="10.5" />
-                <circle class="pan-egg-yolk" cx="212" cy="94" r="4.8" />
+                <path class="pan-egg-white" d="M 199.1 95.6 C 198.6 91.6 203.0 88.3 208.1 89.4 C 211.4 87.2 217.0 87.7 219.3 91.1 C 223.2 92.2 224.3 96.1 221.0 98.4 C 218.7 101.2 212.6 101.7 209.2 100.0 C 204.7 101.2 199.7 98.9 199.1 95.6 Z" /><path class="pan-egg-white" d="M 220.4 98.4 C 225.4 99.2 227.7 97.5 227.7 97.5 C 224.9 100.0 223.2 99.8 220.4 99.8 Z" /><ellipse class="pan-egg-yolk" cx="210.9" cy="94.4" rx="4.2" ry="3.4" />
               </g>
 
             </svg>
@@ -1095,8 +1098,10 @@
           Each step is drawn from the card's own quantities. Cooked rice is
           taken at 1.2 ml per gram, the paste of shallots, garlic and chili at
           about 30 ml a portion, and the oil and the kecap as films, the oil
-          about a quarter of a millimetre deep. Those are this page's
-          assumptions, not the card's numbers.
+          about a quarter of a millimetre deep. The wok is 28 cm across and the
+          second pan the egg goes into is 20 cm, and the two are drawn to the
+          same scale. Those are this page's assumptions, not the card's
+          numbers.
         </p>
       </section>
 
