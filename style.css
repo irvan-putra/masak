@@ -410,3 +410,64 @@ h2 .permalink:focus-visible {
 .pan-drawing .pan-handle {
   fill: #3c4a3c;
 }
+
+/* The step scrubber: the steps past the one you are on recede, not disappear */
+.step-controls {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.step-caption {
+  margin: 0;
+  font-size: 15px;
+}
+.TKRangeInput {
+  width: 100%;
+  accent-color: var(--green);
+}
+.card tr.not-yet td,
+.card tr.not-yet th {
+  color: #55604f;
+  background: #e2e5d0;
+  border-color: #c4cfae;
+}
+.pan-states {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.pan-states caption {
+  text-align: left;
+  font-size: 14px;
+  color: #3d4a3a;
+  padding-bottom: 6px;
+}
+.pan-states th,
+.pan-states td {
+  border: 1px solid #c3cfb0;
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.pan-states thead th {
+  background: #eef2e4;
+  font:
+    700 13px "Helvetica Neue",
+    Arial,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--green);
+}
+.pan-states th[scope="row"] {
+  width: 3.5rem;
+  text-align: center;
+}
+.pan-states tr.current th,
+.pan-states tr.current td {
+  background: #dfeac8;
+  font-weight: 700;
+}
+.pan-drawing .pan-paste {
+  fill: #b5651d;
+}

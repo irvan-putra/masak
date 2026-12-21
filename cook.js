@@ -57,3 +57,61 @@ Tangle.classes.TKFillHeight = {
     element.setAttribute("y", (bottom - height).toFixed(1));
   },
 };
+
+// The step scrubber. One ordered state per step: the recipe rows past the current
+// step dim, and the states table marks the step the reader is on.
+Tangle.classes.TKRange = {
+  initialize: function (element, options, tangle, variable) {
+    this.input = new Element("input", {
+      type: "range",
+      class: "TKRangeInput",
+      min: options.min || 0,
+      max: options.max || 1,
+      step: options.step || 1,
+      "aria-label": options.label || variable,
+    });
+    this.input.addEvent("input", function () {
+      tangle.setValue(variable, parseFloat(this.input.get("value")));
+    }.bind(this));
+    this.input.inject(element);
+  },
+  update: function (element, value) {
+    if (parseFloat(this.input.get("value")) !== value) {
+      this.input.set("value", "" + value);
+    }
+  },
+};
+
+// A label picked from the markup by the value, so the words live in the page.
+Tangle.classes.TKLabel = {
+  update: function (element, value) {
+    var labels = (element.getAttribute("data-labels") || "").split("|");
+    element.textContent = labels[Math.round(value)] || "";
+  },
+};
+
+Tangle.classes.TKStepRows = {
+  update: function (element, value) {
+    element.querySelectorAll("[data-step]").forEach(function (row) {
+      if (parseFloat(row.getAttribute("data-step")) > value) {
+        row.classList.add("not-yet");
+      } else {
+        row.classList.remove("not-yet");
+      }
+    });
+  },
+};
+
+Tangle.classes.TKStepMark = {
+  update: function (element, value) {
+    element.querySelectorAll("[data-step]").forEach(function (row) {
+      if (parseFloat(row.getAttribute("data-step")) === value) {
+        row.classList.add("current");
+        row.setAttribute("aria-current", "step");
+      } else {
+        row.classList.remove("current");
+        row.removeAttribute("aria-current");
+      }
+    });
+  },
+};

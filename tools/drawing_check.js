@@ -68,7 +68,9 @@ const AUDIT = `(function () {
             "|" +
             (el.getAttribute("y") || "") +
             "|" +
-            (el.getAttribute("width") || ""),
+            (el.getAttribute("width") || "") +
+            "|" +
+            (el.style && el.style.display ? el.style.display : ""),
         );
       });
     });

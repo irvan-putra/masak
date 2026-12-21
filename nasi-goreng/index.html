@@ -99,7 +99,8 @@
           aria-label="Horizontally scroll the recipe table on narrow screens"
         >
           <table
-            class="card"
+            class="card TKStepRows"
+            data-var="step"
             aria-label="Nasi goreng parallel-thread recipe box"
           >
             <colgroup>
@@ -134,7 +135,7 @@
                   >
                 </td>
               </tr>
-              <tr>
+              <tr data-step="1">
                 <td>
                   <span data-var="shallots" data-format="%d"></span> shallots +
                   <span data-var="garlic" data-format="%d"></span> garlic
@@ -169,7 +170,7 @@
                   serve straight away, hot
                 </td>
               </tr>
-              <tr>
+              <tr data-step="2">
                 <td>
                   <span data-var="riceG" data-format="%d"></span> g cold cooked
                   rice
@@ -177,7 +178,7 @@
                 <td>break up the clumps with a fork</td>
                 <td>add to the pan</td>
               </tr>
-              <tr>
+              <tr data-step="3">
                 <td>
                   <span data-var="kecapTotal" data-format="%d"></span> tbsp
                   kecap manis + a pinch of salt
@@ -185,7 +186,7 @@
                 <td>stir together in a cup</td>
                 <td>pour over the rice once it is hot</td>
               </tr>
-              <tr class="TKIf" data-var="withEgg">
+              <tr class="TKIf" data-var="withEgg" data-step="4">
                 <td>
                   <span data-var="eggsTotal" data-format="%d"></span>
                   <span class="TKSingularPlural" data-var="eggsTotal"
@@ -198,7 +199,7 @@
                 </td>
                 <td colspan="2">park on a plate; it rejoins at plating</td>
               </tr>
-              <tr class="TKIf" data-var="withKerupuk">
+              <tr class="TKIf" data-var="withKerupuk" data-step="5">
                 <td>kerupuk, a handful per portion (ready-made)</td>
                 <td>do not cook</td>
                 <td colspan="2">add at plating, so it stays crisp</td>
@@ -221,7 +222,7 @@
 
       <section>
         <h2 id="the-pan">
-          The pan<button
+          The pan, step by step<button
             class="permalink"
             type="button"
             data-section="the-pan"
@@ -231,13 +232,32 @@
             #
           </button>
         </h2>
+        <div class="step-controls">
+          <p class="step-caption">
+            Step <span data-var="step" data-format="%d"></span> of
+            <span data-var="lastStep" data-format="%d"></span>:
+            <strong
+              class="TKLabel"
+              data-var="step"
+              data-labels="nothing in the pan|oil and the paste|rice in|kecap in|rice and kecap, egg on the side|plated"
+            ></strong>
+          </p>
+          <span
+            class="TKRange"
+            data-var="step"
+            data-min="0"
+            data-max="5"
+            data-step="1"
+            data-label="Step through the recipe"
+          ></span>
+        </div>
         <div class="drawing-box">
           <svg
             class="drawing pan-drawing"
             viewBox="0 0 340 190"
             role="img"
             aria-labelledby="pan-title"
-            data-reads="portions batchSize panPct panFill batches overPan"
+            data-reads="step portions batchSize panPct panStepFill batches overPan riceIn oilIn pasteIn"
           >
             <title id="pan-title">
               The pan, filled to the level the page computes from the portions
@@ -247,10 +267,19 @@
             </clipPath>
             <g clip-path="url(#pan-inside)">
               <rect class="pan-body" x="0" y="0" width="340" height="190" />
-              <rect class="pan-oil" x="0" y="152" width="340" height="8" />
+              <g class="TKIf" data-var="oilIn">
+                <rect class="pan-oil" x="0" y="152" width="340" height="8" />
+              </g>
+              <g class="TKIf" data-var="pasteIn">
+                <circle class="pan-paste" cx="96" cy="150" r="6" />
+                <circle class="pan-paste" cx="130" cy="156" r="5" />
+                <circle class="pan-paste" cx="170" cy="149" r="6" />
+                <circle class="pan-paste" cx="206" cy="155" r="5" />
+                <circle class="pan-paste" cx="242" cy="150" r="6" />
+              </g>
               <rect
                 class="pan-fill TKFillHeight"
-                data-var="panFill"
+                data-var="panStepFill"
                 data-depth="68"
                 data-bottom="160"
                 x="0"
@@ -273,14 +302,16 @@
                 >&#160;batches, over the rim
               </text>
             </g>
-            <text class="pan-label" x="170" y="182" text-anchor="middle">
-              <tspan
-                class="TKSvgText"
-                data-var="panPct"
-                data-format="%d"
-              ></tspan
-              >% of the pan
-            </text>
+            <g class="TKIf" data-var="riceIn">
+              <text class="pan-label" x="170" y="182" text-anchor="middle">
+                <tspan
+                  class="TKSvgText"
+                  data-var="panPct"
+                  data-format="%d"
+                ></tspan
+                >% of the pan
+              </text>
+            </g>
           </svg>
         </div>
         <p class="pan-note">
@@ -295,7 +326,84 @@
           it<span class="TKIf" data-var="overPan"
             >, so it goes in
             <span data-var="batches" data-format="%d"></span> batches</span
-          >. The pan's shape is fixed; only the load is to scale.
+          >. The pan's shape is fixed; only the load is to scale, and the step
+          changes what is in it, not its size.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="what-is-in-the-pan">
+          What is in the pan<button
+            class="permalink"
+            type="button"
+            data-section="what-is-in-the-pan"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <table class="pan-states TKStepMark" data-var="step">
+          <caption>
+            What is in the pan after each step, at the portions and flags above
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Step</th>
+              <th scope="col">In the pan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-step="0">
+              <th scope="row">0</th>
+              <td>nothing yet</td>
+            </tr>
+            <tr data-step="1">
+              <th scope="row">1</th>
+              <td>
+                <span data-var="oilTbsp" data-format="%d"></span> tbsp oil and
+                the paste: <span data-var="shallots" data-format="%d"></span>
+                shallots, <span data-var="garlic" data-format="%d"></span>
+                garlic cloves,
+                <span data-var="chiliTotal" data-format="%d"></span> chilies
+              </td>
+            </tr>
+            <tr data-step="2">
+              <th scope="row">2</th>
+              <td>
+                the paste, plus
+                <span data-var="riceG" data-format="%d"></span> g cold cooked
+                rice
+              </td>
+            </tr>
+            <tr data-step="3">
+              <th scope="row">3</th>
+              <td>
+                the rice and the paste, plus
+                <span data-var="kecapTotal" data-format="%d"></span> tbsp kecap
+                manis
+              </td>
+            </tr>
+            <tr data-step="4">
+              <th scope="row">4</th>
+              <td>
+                unchanged: the
+                <span data-var="eggsTotal" data-format="%d"></span>
+                <span class="TKSingularPlural" data-var="eggsTotal"
+                  ><span>egg is</span><span>eggs are</span></span
+                >
+                in the second pan
+              </td>
+            </tr>
+            <tr data-step="5">
+              <th scope="row">5</th>
+              <td>empty: plated, with <span data-var="plateToppings"></span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="pan-note">
+          The step is not kept in the URL, and there is no animation: it is a
+          state you can hold and look at.
         </p>
       </section>
 
@@ -410,6 +518,7 @@
           this.withEgg = 1;
           this.eggsEach = 1;
           this.withKerupuk = 0;
+          this.step = 0;
         },
         update: function () {
           this.batchSize = 2;
@@ -426,6 +535,11 @@
           this.panFill = Math.min(1, this.portions / this.batchSize);
           this.panPct = Math.round((this.portions / this.batchSize) * 100);
           this.overPan = this.portions > this.batchSize ? 1 : 0;
+          this.lastStep = 5;
+          this.riceIn = this.step >= 2 && this.step <= 4 ? 1 : 0;
+          this.oilIn = this.step >= 1 && this.step <= 4 ? 1 : 0;
+          this.pasteIn = this.oilIn;
+          this.panStepFill = this.riceIn ? this.panFill : 0;
           this.pedasWarning = this.chilies >= 4 ? 1 : 0;
           this.runtime = 10 + (this.withEgg ? 3 : 0);
           this.threadRows = 3 + this.withEgg + this.withKerupuk;
