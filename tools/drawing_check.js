@@ -260,7 +260,32 @@ const AUDIT = `(function () {
     });
     return bad;
   }
-  var base = { geometry: geometry(), numbers: unknownNumbers() };
+  // A shape the stylesheet never reached renders in the browser's default fill, which is solid
+  // black. That is how the pot and the garlic became black blocks while every other check was
+  // green, so the paint is checked rather than assumed: nothing drawn may be left on the default.
+  function unpainted() {
+    var bad = [];
+    var SHAPES = /^(path|rect|circle|ellipse|line|polyline|polygon|text)$/;
+    [].slice.call(document.querySelectorAll("svg.drawing")).forEach(function (svg) {
+      [].slice.call(svg.querySelectorAll("*")).forEach(function (el) {
+        if (!SHAPES.test(el.tagName)) return;
+        if (el.closest("defs") || el.closest("clipPath") || el.closest("title")) return;
+        var style = getComputedStyle(el);
+        if (style.display === "none" || style.visibility === "hidden") return;
+        var black = [];
+        if (style.fill === "rgb(0, 0, 0)") black.push("fill");
+        if (style.stroke === "rgb(0, 0, 0)") black.push("stroke");
+        if (!black.length) return;
+        var name = el.tagName.toLowerCase();
+        if (el.getAttribute("class")) {
+          name += "." + el.getAttribute("class").trim().split(/\s+/).join(".");
+        }
+        bad.push(name + " has the browser default " + black.join(" and "));
+      });
+    });
+    return bad;
+  }
+  var base = { geometry: geometry(), numbers: unknownNumbers(), unpainted: unpainted() };
   var inputs = [].slice.call(
     document.querySelectorAll(
       ".TKAdjustableNumber[data-var], .TKFlag[data-var], .TKChoice[data-var], .TKRange[data-var]",
@@ -302,6 +327,7 @@ const AUDIT = `(function () {
     handleOut: handleOut(),
     redrawn: redrawn,
     badStates: badStates,
+    unpainted: base.unpainted,
   };
 })()`;
 
@@ -443,6 +469,10 @@ function report(results) {
     for (const off of result.report.offPlate || []) {
       problems += 1;
       console.log(where + ": " + off);
+    }
+    for (const paint of result.report.unpainted || []) {
+      problems += 1;
+      console.log(where + ": " + paint);
     }
     for (const state of result.report.badStates) {
       problems += 1;

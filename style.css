@@ -878,6 +878,71 @@ h2 .permalink:focus-visible {
   stroke-width: 3;
 }
 
+/* A label is a label in any frame: the pot drawings were getting the browser default fill. */
+.pan-label {
+  font:
+    14px "Helvetica Neue",
+    Arial,
+    sans-serif;
+  fill: var(--ink);
+}
+/* An ingredient looks the same in whatever frame it is drawn. These rules are deliberately
+   not scoped to a vessel class: a step frame carries the pot, the pan or both, and a style
+   that matches only one of those combinations leaves the shape to the browser default,
+   which is solid black. That is what turned the garlic and the water into black blocks. */
+.pan-garlic {
+  fill: #f6efd8;
+  stroke: #b0a47c;
+  stroke-width: 1;
+}
+.pan-chili {
+  fill: #c0392b;
+}
+.pan-shallot {
+  fill: #c98f4a;
+}
+.pan-paste {
+  fill: #b5651d;
+}
+.pan-kecap {
+  fill: #4a2c17;
+  fill-opacity: 0.45;
+}
+.pan-oil {
+  fill: #e3b23c;
+}
+.pan-oil-wash {
+  fill: #f3d98a;
+  opacity: 0.22;
+}
+.pan-sauce-drizzle,
+.pan-kecap-drizzle {
+  fill: none;
+  stroke: #4a2c17;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+.pan-texture {
+  stroke: none;
+}
+.pan-pasta {
+  fill: #e8cf8f;
+  stroke: #b39b5c;
+  stroke-width: 1;
+}
+.pan-cream {
+  fill: #f7f2e2;
+  stroke: #d9cfae;
+  stroke-width: 1;
+}
+.parsley-fleck {
+  fill: #4a7c3f;
+}
+.chili-fleck {
+  fill: #c0392b;
+}
+
 /* The ingredients in the pan: a layer in the side view, a shape from above */
 .pan-drawing .pan-paste {
   fill: #b5651d;
@@ -1064,4 +1129,21 @@ h2 .permalink:focus-visible {
 .egg-through path:nth-child(3n) {
   stroke: #fdfbf2;
   stroke-width: 2.4;
+}
+
+/* Pasta is strands, never a block: the nest is a few drawn strands, and the heap under them
+   is a texture with an edge, so a portion reads as a pile rather than a disc */
+.pasta-heap {
+  stroke: #b39b5c;
+  stroke-width: 1.4;
+}
+/* Pasta is strands, never a block: the nest is a few drawn strands */
+.pasta-nest path {
+  fill: none;
+  stroke: #e3c069;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.pasta-nest path:nth-child(2n) {
+  stroke: #d8b25a;
 }
