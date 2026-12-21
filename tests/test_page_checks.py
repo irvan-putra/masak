@@ -188,6 +188,18 @@ def test_a_drawing_must_say_which_variables_it_reads():
     assert problems and "data-reads" in problems[0]
 
 
+def test_a_step_list_with_a_view_switch_is_reported():
+    problems = pc.check_drawings(
+        pathlib_page(),
+        '<ol class="pan-steps"></ol><div class="view-controls"></div>',
+    )
+    assert problems and "view switch" in problems[0]
+
+
+def test_a_step_list_without_a_view_switch_passes():
+    assert pc.check_drawings(pathlib_page(), '<ol class="pan-steps"></ol>') == []
+
+
 def test_a_number_a_drawing_makes_up_is_reported():
     problems = pc.check_drawings(
         pathlib_page(),
