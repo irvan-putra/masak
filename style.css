@@ -1015,12 +1015,22 @@ h2 .permalink:focus-visible {
 .egg-raw .pan-egg-yolk {
   fill: #f7b733;
 }
+/* Set, the yolk goes matte and pale, and the white carries a browned lacy rim */
+.egg-set .pan-egg-yolk {
+  fill: #e3b862;
+  stroke: #c9a95f;
+  stroke-width: 0.7;
+}
+.egg-brown {
+  fill: none;
+  stroke: #b08040;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
 .egg-set .pan-egg-white {
   fill: #fffef8;
   stroke: #b7a87c;
-}
-.egg-set .pan-egg-yolk {
-  fill: #e8a92a;
 }
 
 /* The words that say which method a sequence is, and where the two part */
