@@ -1049,7 +1049,15 @@ h2 .permalink:focus-visible {
 .ghost .pasta-heap,
 .ghost .pasta-nest,
 .ghost .parsley-fleck,
-.ghost .chili-fleck {
+.ghost .chili-fleck,
+.ghost .pan-egg-white,
+.ghost .pan-egg-yolk,
+.ghost .pan-sosis,
+.ghost .pan-paste,
+.ghost .pan-kecap,
+.ghost .cake-body,
+.ghost .cake-ripple,
+.ghost .cake-wave {
   opacity: 0.45;
 }
 
@@ -1150,6 +1158,46 @@ h2 .permalink:focus-visible {
 .egg-through path:nth-child(3n) {
   stroke: #fdfbf2;
   stroke-width: 2.4;
+}
+
+/* The bowl: the third vessel a parallel-thread recipe needs, drawn the way the pot is */
+.bowl-body,
+.bowl-rim,
+.bowl-ring {
+  fill: none;
+  stroke: #3c4a3c;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bowl-body.ghost,
+.bowl-rim.ghost,
+.bowl-ring.ghost {
+  stroke: #c9c3b0;
+}
+.pan-sosis {
+  fill: #c98f6a;
+  stroke: #8d5a3c;
+  stroke-width: 1;
+}
+/* A dry instant-noodle cake: a thin slab with a crimped top, not a box */
+.cake-body {
+  fill: #f2e3b6;
+  stroke: #c9b26a;
+  stroke-width: 1.6;
+}
+.cake-ripple,
+.cake-end {
+  fill: none;
+  stroke: #c9b26a;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.cake-wave path {
+  fill: none;
+  stroke: #c9b26a;
+  stroke-width: 1.6;
+  stroke-linecap: round;
 }
 
 /* Dry pasta is straight: a bundle of rods, drawn as lines, because it has not bent yet */
