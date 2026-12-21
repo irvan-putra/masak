@@ -1031,7 +1031,28 @@ h2 .permalink:focus-visible {
 }
 
 /* The pan from above: the pan is an outline, the food covers a share of its area */
-/* The vessel a step is not working: present at the page's own scale, clearly not the subject */
+/* The vessel a step is not working: present at the page's own scale, clearly not the subject.
+   It keeps its contents, drawn faintly, because a ghost says which vessel the step is working,
+   not that the other one is empty: an empty ghost pot read as though the pasta had come out. */
+.pot-body.ghost,
+.pot-rim.ghost {
+  stroke: #c9c3b0;
+}
+.pot-handle.ghost {
+  fill: #d5cfbe;
+}
+.ghost .pot-water,
+.ghost .pan-texture,
+.ghost .pan-oil,
+.ghost .pan-oil-wash,
+.ghost .pan-garlic,
+.ghost .pasta-heap,
+.ghost .pasta-nest,
+.ghost .parsley-fleck,
+.ghost .chili-fleck {
+  opacity: 0.45;
+}
+
 .ghost .pan-rim,
 .ghost .pan-wall,
 .pan-top .pan-rim-ring.ghost {
