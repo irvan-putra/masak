@@ -138,6 +138,66 @@ const AUDIT = `(function () {
     });
     return off;
   }
+  // The vessel itself may not touch the edge of its own frame: at 411 px a rim flush against
+  // the border reads as cropped, and a cropped vessel is a wrong vessel. Only the vessel's own
+  // outline is measured. The food, the tools and the pours move inside it and are allowed to
+  // sweep, and the oil and water fills are drawn full width and clipped on purpose.
+  function cropped() {
+    var bad = [];
+    var MARGIN = 4;
+    var PARTS = [
+      "pot-body",
+      "pot-rim",
+      "pot-handle",
+      "pan-rim",
+      "pan-wall",
+      "pan-handle",
+      "pan-rim-ring",
+      "plate-rim",
+      "plate-well",
+    ];
+    [].slice.call(document.querySelectorAll("svg.drawing")).forEach(function (svg) {
+      if (svg.classList.contains("legend-swatch")) return;
+      var vb = (svg.getAttribute("viewBox") || "").trim().split(/\\s+/).map(Number);
+      if (vb.length !== 4 || !vb[2] || !vb[3]) return;
+      PARTS.forEach(function (part) {
+        [].slice.call(svg.querySelectorAll("." + part)).forEach(function (el) {
+          var b;
+          try {
+            b = el.getBBox();
+          } catch (e) {
+            return;
+          }
+          if (!b.width && !b.height) return;
+          if (
+            b.x < vb[0] + MARGIN ||
+            b.y < vb[1] + MARGIN ||
+            b.x + b.width > vb[0] + vb[2] - MARGIN ||
+            b.y + b.height > vb[1] + vb[3] - MARGIN
+          ) {
+            bad.push(
+              "the vessel runs to the edge of its frame: " +
+                part +
+                " at " +
+                Math.round(b.x) +
+                "," +
+                Math.round(b.y) +
+                " " +
+                Math.round(b.width) +
+                "x" +
+                Math.round(b.height) +
+                " in a " +
+                vb[2] +
+                " by " +
+                vb[3] +
+                " frame",
+            );
+          }
+        });
+      });
+    });
+    return bad;
+  }
   var base = { geometry: geometry(), numbers: unknownNumbers() };
   var inputs = [].slice.call(
     document.querySelectorAll(
@@ -176,6 +236,7 @@ const AUDIT = `(function () {
     }),
     numbers: base.numbers,
     offPlate: offPlate(),
+    cropped: cropped(),
     redrawn: redrawn,
     badStates: badStates,
   };
@@ -307,6 +368,10 @@ function report(results) {
     for (const number of result.report.numbers) {
       problems += 1;
       console.log(where + ": a drawing shows " + number + ", which is no value of the page");
+    }
+    for (const edge of result.report.cropped || []) {
+      problems += 1;
+      console.log(where + ": " + edge);
     }
     for (const off of result.report.offPlate || []) {
       problems += 1;
