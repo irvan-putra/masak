@@ -6,6 +6,7 @@
     "pages": "python3 tools/page_checks.py",
     "a11y": "node tools/a11y_check.js",
     "drawings": "node tools/drawing_check.js",
+    "fit": "node tools/fit_check.js",
     "types": "pyright",
     "test": "coverage run --source=tools -m pytest -q && coverage report --fail-under=100",
     "check": "sh tools/check.sh"

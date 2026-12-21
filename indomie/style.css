@@ -208,7 +208,7 @@ code {
 
 @media (max-width: 560px) {
   body {
-    padding: 16px 10px 48px;
+    padding: 16px 8px 48px;
   }
   h1 {
     font-size: 22px;
@@ -216,18 +216,47 @@ code {
   .sentence {
     font-size: 16px;
   }
+  /* The card fits the phone instead of scrolling sideways: no cell is cut off, the
+     columns are narrower and the type smaller, and long words break rather than clip. */
+  .recipe-scroll {
+    overflow-x: visible;
+  }
   table.card {
-    min-width: 680px;
-    font-size: 16px;
+    min-width: 0;
+    border-width: 2px;
+    border-radius: 12px;
+    font-size: 12px;
+    line-height: 1.35;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  .card .ingredient-column {
+    width: 22%;
+  }
+  .card .action-column {
+    width: 15%;
+  }
+  .card .mix-column {
+    width: 20%;
+  }
+  .card .plate-column {
+    width: 15%;
+  }
+  .card .serve-column {
+    width: 13%;
   }
   .card td {
-    padding: 9px 7px;
+    padding: 5px 4px;
+    border-width: 1px;
   }
   .card .card-title td {
-    font-size: 24px;
+    font-size: 17px;
+    padding: 10px 8px;
   }
   .card .card-lede td,
   .card .card-foot td {
+    font-size: 12.5px;
+    padding: 8px 6px;
     text-align: center;
   }
 }

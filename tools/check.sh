@@ -25,6 +25,9 @@ node tools/a11y_check.js
 echo "== drawings (the picture is the data)"
 node tools/drawing_check.js
 
+echo "== fit (nothing cut off at 411 by 891)"
+node tools/fit_check.js
+
 echo "== pytest under coverage"
 coverage run --source=tools -m pytest -q
 coverage report --show-missing --fail-under=100
