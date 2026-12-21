@@ -512,6 +512,11 @@ h2 .permalink:focus-visible {
   opacity: 0.8;
 }
 
+/* The bulk ingredient is a texture, not a flat colour: the pattern carries no count */
+.pan-drawing .pan-texture {
+  stroke: none;
+}
+
 /* The ingredients in the pan: a layer in the side view, a shape from above */
 .pan-drawing .pan-paste {
   fill: #b5651d;

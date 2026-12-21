@@ -179,6 +179,20 @@ Tangle.classes.TKSvgCount = {
   },
 };
 
+// A group that spreads with the food: the counted items keep their place inside the
+// food's area, so they scatter across it instead of clustering in the middle.
+Tangle.classes.TKSvgScale = {
+  update: function (element, value) {
+    var cx = element.getAttribute("data-cx") || "0";
+    var cy = element.getAttribute("data-cy") || "0";
+    var scale = Math.max(0, Math.min(1, Number(value))).toFixed(3);
+    element.setAttribute(
+      "transform",
+      "translate(" + cx + " " + cy + ") scale(" + scale + ") translate(-" + cx + " -" + cy + ")",
+    );
+  },
+};
+
 Tangle.classes.TKSvgRadius = {
   update: function (element, value) {
     var max = parseFloat(element.getAttribute("data-max-r"));

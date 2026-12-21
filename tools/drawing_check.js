@@ -72,6 +72,12 @@ const AUDIT = `(function () {
             "|" +
             (el.getAttribute("r") || "") +
             "|" +
+            (el.getAttribute("cx") || "") +
+            "|" +
+            (el.getAttribute("cy") || "") +
+            "|" +
+            (el.getAttribute("transform") || "") +
+            "|" +
             (el.style && el.style.display ? el.style.display : ""),
         );
       });
