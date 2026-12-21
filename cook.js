@@ -115,3 +115,41 @@ Tangle.classes.TKStepMark = {
     });
   },
 };
+
+// A choice of words rather than a number: one button per option, the chosen one pressed.
+Tangle.classes.TKChoice = {
+  initialize: function (element, options, tangle, variable) {
+    var labels = (options.labels || "").split("|");
+    this.buttons = [];
+    element.setAttribute("role", "group");
+    if (options.label) {
+      element.setAttribute("aria-label", options.label);
+    }
+    for (var i = 0; i < labels.length; i++) {
+      var button = new Element("button", {
+        type: "button",
+        "class": "choice-button",
+        text: labels[i],
+      });
+      this.addButton(button, i + 1, tangle, variable);
+      button.inject(element);
+      this.buttons.push(button);
+    }
+  },
+  addButton: function (button, value, tangle, variable) {
+    button.addEvent("click", function () {
+      tangle.setValue(variable, value);
+    });
+  },
+  update: function (element, value) {
+    for (var i = 0; i < this.buttons.length; i++) {
+      var on = i + 1 === value;
+      this.buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) {
+        this.buttons[i].addClass("on");
+      } else {
+        this.buttons[i].removeClass("on");
+      }
+    }
+  },
+};

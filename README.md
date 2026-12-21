@@ -40,7 +40,7 @@ Open:
 
 - Inline pictures that redraw with the box: the pan is drawn on nasi goreng; the water line, the plate with the toppings the flags add and the other seven dishes still need their own drawing and their own scale. [#3](https://github.com/irvan-putra/masak/issues/3)
 - Scrub the steps: the scrubber is on nasi goreng, with its table of what is in the pan after each step; the other seven dishes still need theirs. [#4](https://github.com/irvan-putra/masak/issues/4)
-- Drag the heat: the instruction rewrites itself, not just the number. [#5](https://github.com/irvan-putra/masak/issues/5)
+- Drag the heat: the instruction rewrites itself on nasi goreng; the other seven dishes still need theirs. [#5](https://github.com/irvan-putra/masak/issues/5)
 - A chocolate bar entry, as a dish rather than a reference: the row concentrations come from the published model, and it needs its own photographs and one kitchen test first. [#1](https://github.com/irvan-putra/masak/issues/1)
 
 ## Licence

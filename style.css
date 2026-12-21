@@ -471,3 +471,26 @@ h2 .permalink:focus-visible {
 .pan-drawing .pan-paste {
   fill: #b5651d;
 }
+
+/* A choice of words, one pressed button per option */
+.TKChoice {
+  display: inline-flex;
+  gap: 4px;
+  vertical-align: baseline;
+}
+.choice-button {
+  font:
+    13px/1.3 "Helvetica Neue",
+    Arial,
+    sans-serif;
+  padding: 2px 9px;
+  border: 1px solid #2850c8;
+  border-radius: 999px;
+  background: #fffdf5;
+  color: #122a80;
+  cursor: pointer;
+}
+.choice-button.on {
+  background: #2850c8;
+  color: #fff;
+}

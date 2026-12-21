@@ -77,7 +77,14 @@
               data-format="%d"
             ></span>
             per portion</span
-          >. Kerupuk: <span class="TKFlag" data-var="withKerupuk"></span>.
+          >. Kerupuk: <span class="TKFlag" data-var="withKerupuk"></span>. Heat:
+          <span
+            class="TKChoice"
+            data-var="heat"
+            data-labels="medium-low|medium|high"
+            data-label="Heat"
+          ></span
+          >.
         </p>
       </section>
 
@@ -126,7 +133,13 @@
               <tr class="card-lede">
                 <td colspan="6">
                   Use rice that was cooled quickly and kept in the fridge. Put a
-                  wide pan or wok on medium-high heat.
+                  wide pan or wok on
+                  <span
+                    class="TKLabel"
+                    data-var="heat"
+                    data-labels="|medium-low|medium|high"
+                  ></span>
+                  heat.
                   <span class="TKIf" data-var="batching"
                     >Cook in batches of at most
                     <span data-var="batchSize" data-format="%d"></span> portions:
@@ -152,8 +165,29 @@
                   until fragrant, about 1 min
                 </td>
                 <td rowspan="3">
-                  stir-fry on high heat 3 min, until the rice is steaming hot
-                  all the way through and the grains separate
+                  stir-fry on
+                  <span
+                    class="TKLabel"
+                    data-var="heat"
+                    data-labels="|medium-low|medium|high"
+                  ></span>
+                  heat,
+                  <span data-var="stirMin" data-format="%d"></span> min<span
+                    class="TKIf"
+                    data-var="batching"
+                    >a batch:
+                    <span data-var="batches" data-format="%d"></span> batches,
+                    <span data-var="stirTotal" data-format="%d"></span> min in
+                    all</span
+                  >,
+                  <span class="TKIf" data-var="stirConstantly"
+                    >stirring constantly and not walking away</span
+                  ><span class="TKIf" data-var="stirOnce"
+                    >stirring once, halfway</span
+                  ><span class="TKIf" data-var="stirOften"
+                    >stirring every couple of minutes</span
+                  >, until the rice is steaming hot all the way through and the
+                  grains separate
                 </td>
                 <td
                   class="plate-cell TKDynamicRowspan"
@@ -427,7 +461,15 @@
           </dd>
           <dt>Critical path</dt>
           <dd>
-            Stir-fry 3 min on high heat.<span class="TKIf" data-var="withEgg">
+            Stir-fry <span data-var="stirMin" data-format="%d"></span> min on
+            <span
+              class="TKLabel"
+              data-var="heat"
+              data-labels="|medium-low|medium|high"
+            ></span>
+            heat<span class="TKIf" data-var="batching"
+              >, in <span data-var="batches" data-format="%d"></span> batches</span
+            >.<span class="TKIf" data-var="withEgg">
               Side thread: egg fry.</span
             >
           </dd>
@@ -460,6 +502,15 @@
           <p>
             Kecap manis contains soy (and often wheat). Egg is optional. Check
             kerupuk labels for prawn or fish.
+          </p>
+        </aside>
+        <aside aria-label="Heat" class="note">
+          <h3>Heat</h3>
+          <p>
+            These recipes are not kitchen-tested, and a heat setting is exactly
+            what a test would settle. The times and the stirring are starting
+            points: on a fierce burner the rice catches before the time is up,
+            and a low flame steams it instead of frying it.
           </p>
         </aside>
         <aside
@@ -519,6 +570,7 @@
           this.eggsEach = 1;
           this.withKerupuk = 0;
           this.step = 0;
+          this.heat = 3;
         },
         update: function () {
           this.batchSize = 2;
@@ -541,7 +593,12 @@
           this.pasteIn = this.oilIn;
           this.panStepFill = this.riceIn ? this.panFill : 0;
           this.pedasWarning = this.chilies >= 4 ? 1 : 0;
-          this.runtime = 10 + (this.withEgg ? 3 : 0);
+          this.stirMin = [0, 6, 4, 3][this.heat];
+          this.stirTotal = this.stirMin * this.batches;
+          this.stirConstantly = this.heat >= 3 ? 1 : 0;
+          this.stirOnce = this.heat === 2 ? 1 : 0;
+          this.stirOften = this.heat <= 1 ? 1 : 0;
+          this.runtime = 7 + this.stirTotal + (this.withEgg ? 3 : 0);
           this.threadRows = 3 + this.withEgg + this.withKerupuk;
           var t = [];
           if (this.withEgg) {
