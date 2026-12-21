@@ -524,8 +524,45 @@ h2 .permalink:focus-visible {
 }
 
 /* The bulk ingredient is a texture, not a flat colour: the pattern carries no count */
-.pan-drawing .pan-texture {
+.pan-drawing .pan-texture,
+.pot-drawing .pan-texture {
   stroke: none;
+}
+
+.pan-top .pan-oil-wash {
+  fill: #f3d98a;
+  opacity: 0.55;
+}
+.pan-pasta {
+  fill: #e8cf8f;
+  stroke: #b39b5c;
+  stroke-width: 1;
+}
+.pan-cream {
+  fill: #f7f2e2;
+  stroke: #d9cfae;
+  stroke-width: 1;
+}
+
+/* The pot: straight sides, so the water line and the area from above agree */
+.pot-drawing .pot-water {
+  fill: #cfe4f2;
+}
+.pot-drawing .pot-body,
+.pot-drawing .pot-rim {
+  fill: none;
+  stroke: #3c4a3c;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pot-drawing .pot-handle {
+  fill: #3c4a3c;
+}
+.pot-drawing .pan-rim-ring {
+  fill: none;
+  stroke: #3c4a3c;
+  stroke-width: 3;
 }
 
 /* The ingredients in the pan: a layer in the side view, a shape from above */

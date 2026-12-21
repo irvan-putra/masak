@@ -260,6 +260,188 @@
       </section>
 
       <section>
+        <h2 id="the-pot">
+          The pot<button
+            class="permalink"
+            type="button"
+            data-section="the-pot"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <div class="view-controls">
+          <span>View:</span>
+          <span
+            class="TKChoice"
+            data-var="view"
+            data-labels="side|top"
+            data-label="View"
+          ></span>
+        </div>
+        <svg class="swatch-defs" width="0" height="0" aria-hidden="true" focusable="false">
+          <defs>
+            <pattern id="prawn-shapes" width="16" height="16" patternUnits="userSpaceOnUse">
+              <path d="M3 5 q5 -3 8 1 q2 2 -1 3 q-4 1 -5 -2" fill="none" stroke="#d9736a" stroke-width="2" stroke-linecap="round" />
+              <path d="M10 13 q4 -2 6 1" fill="none" stroke="#e08a80" stroke-width="1.6" stroke-linecap="round" />
+            </pattern>
+            <pattern id="mushroom-shapes" width="16" height="16" patternUnits="userSpaceOnUse">
+              <path d="M3 9 q4 -7 9 0 z" fill="#a9743f" />
+              <rect x="6.6" y="9" width="1.6" height="3" fill="#c9a06a" />
+              <path d="M11 15 q2 -4 5 0 z" fill="#b9834c" />
+            </pattern>
+          </defs>
+        </svg>
+        <div class="drawing-box">
+          <div class="TKIf" data-var="sideView">
+            <svg
+              class="drawing pot-drawing"
+              viewBox="0 0 340 190"
+              role="img"
+              aria-labelledby="the-pot-title"
+              data-reads="waterFill waterPct potMl overPot waterMl"
+            >
+              <title id="the-pot-title">
+                The pot from the side, the water and what is in it at the level
+                the page computes
+              </title>
+              <rect
+                class="pot-water TKFillHeight"
+                data-var="waterFill"
+                data-depth="96"
+                data-bottom="160"
+                x="76"
+                width="188"
+                y="160"
+                height="0"
+              />
+              <rect
+                class="pan-texture TKFillHeight"
+                data-var="waterFill"
+                data-depth="96"
+                data-bottom="160"
+                x="76"
+                width="188"
+                y="160"
+                height="0"
+                fill="url(#prawn-shapes)"
+              />
+              <rect
+                class="pan-texture TKFillHeight"
+                data-var="waterFill"
+                data-depth="96"
+                data-bottom="160"
+                x="76"
+                width="188"
+                y="160"
+                height="0"
+                fill="url(#mushroom-shapes)"
+              />
+              <path class="pot-body" d="M76 64 V150 a10 10 0 0 0 10 10 H254 a10 10 0 0 0 10 -10 V64" />
+              <rect class="pot-handle" x="272" y="78" width="18" height="8" rx="4" />
+              <rect class="pot-handle" x="50" y="78" width="18" height="8" rx="4" />
+              <path class="pot-rim" d="M68 64 H272" />
+              <text class="pan-label" x="170" y="182" text-anchor="middle">
+                <tspan
+                  class="TKSvgText"
+                  data-var="waterMl"
+                  data-format="%d"
+                ></tspan
+                >&#160;ml in a
+                <tspan
+                  class="TKSvgText"
+                  data-var="potMl"
+                  data-format="%d"
+                ></tspan
+                >&#160;ml pot
+              </text>
+            </svg>
+          </div>
+          <div class="TKIf" data-var="topView">
+            <svg
+              class="drawing pot-drawing pot-top"
+              viewBox="0 0 340 190"
+              role="img"
+              aria-labelledby="the-pot-top-title"
+              data-reads="view waterFill waterPct topWater potMl overPot waterMl"
+            >
+              <title id="the-pot-top-title">
+                The pot from above, the water covering the share of its area the
+                page computes
+              </title>
+              <circle
+                class="pot-water TKSvgRadius"
+                data-var="topWater"
+                data-max-r="62"
+                cx="95"
+                cy="95"
+                r="0"
+              />
+              <circle
+                class="pan-texture TKSvgRadius"
+                data-var="topWater"
+                data-max-r="62"
+                fill="url(#prawn-shapes)"
+                cx="95"
+                cy="95"
+                r="0"
+              />
+              <circle
+                class="pan-texture TKSvgRadius"
+                data-var="topWater"
+                data-max-r="62"
+                fill="url(#mushroom-shapes)"
+                cx="95"
+                cy="95"
+                r="0"
+              />
+              <rect class="pot-handle" x="155" y="89" width="30" height="12" rx="6" />
+              <circle class="pan-rim-ring" cx="95" cy="95" r="62" />
+              <text class="pan-label" x="95" y="182" text-anchor="middle">
+                <tspan
+                  class="TKSvgText"
+                  data-var="waterPct"
+                  data-format="%d"
+                ></tspan
+                >% of the pot
+              </text>
+            </svg>
+          </div>
+        </div>
+        <ul class="pan-legend">
+          <li>
+            <svg class="legend-swatch pot-drawing pan-top" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><rect class="pot-water" x="1" y="1" width="16" height="10" rx="2" /></svg>
+            <span data-var="waterMl" data-format="%d"></span> ml water
+          </li>
+          <li>
+            <svg class="legend-swatch pot-drawing pan-top" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><rect class="pot-water" x="1" y="1" width="16" height="10" rx="2" /><rect class="pan-texture" x="1" y="1" width="16" height="10" rx="2" fill="url(#prawn-shapes)" /></svg>
+            <span data-var="prawnG" data-format="%d"></span> g prawns
+          </li>
+          <li>
+            <svg class="legend-swatch pot-drawing pan-top" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><rect class="pot-water" x="1" y="1" width="16" height="10" rx="2" /><rect class="pan-texture" x="1" y="1" width="16" height="10" rx="2" fill="url(#mushroom-shapes)" /></svg>
+            <span data-var="mushroomG" data-format="%d"></span> g mushrooms
+          </li>
+          <li class="TKIf" data-var="withPaste">
+            <svg class="legend-swatch pot-drawing pan-top" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path class="pan-kecap-drizzle" d="M3 8 q3 -5 6 -3 q4 2 3 6" /></svg>
+            <span data-var="pasteTbsp" data-format="%d"></span> tbsp chili paste
+          </li>
+        </ul>
+        <p class="pan-note">
+          The pot is <span data-var="potText"></span>, the size this
+          page assumes for 2 portions, and the drawing is to
+          that scale: the water sits at the level the card's
+          <span data-var="waterMl" data-format="%d"></span> ml
+          gives, which is
+          <span data-var="waterPct" data-format="%d"></span>% of the
+          pot.<span class="TKIf" data-var="overPot">
+            That is more than the pot holds: use a bigger pot or fewer
+            portions.</span
+          >
+        </p>
+      </section>
+
+      <section>
         <h2 id="notes">
           Notes<button
             class="permalink"
@@ -339,6 +521,7 @@
     <script>
       var tangle = new Tangle(document.getElementById("recipe-box"), {
         initialize: function () {
+          this.view = 1;
           this.portions = 2;
           this.chilies = 2;
           this.withPaste = 1;
@@ -347,6 +530,15 @@
           this.prawnG = this.portions * 120;
           this.mushroomG = this.portions * 80;
           this.waterMl = this.portions * 400;
+          this.potMl = 2000;
+          this.potText = "2 litres";
+          this.waterMlPot = this.waterMl;
+          this.waterFill = Math.min(1, this.waterMlPot / this.potMl);
+          this.waterPct = Math.round(this.waterFill * 100);
+          this.overPot = this.waterMlPot > this.potMl ? 1 : 0;
+          this.sideView = this.view === 1 ? 1 : 0;
+          this.topView = this.view === 2 ? 1 : 0;
+          this.topWater = this.waterFill;
           this.lemongrass = Math.max(2, this.portions);
           this.galangal = this.portions * 3;
           this.leaves = this.portions * 4;

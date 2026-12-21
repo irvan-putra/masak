@@ -313,3 +313,97 @@ h2 .permalink:focus-visible {
 .dish-photos figcaption a {
   color: var(--green);
 }
+
+/* The pot: water at the level the page computes, noodles as strands */
+.drawing-box {
+  margin: 10px 0 0;
+  border: 2px solid var(--green, #2f6b3a);
+  border-radius: 12px;
+  padding: 10px 12px 4px;
+}
+.drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pot-drawing .pot-water {
+  fill: #cfe4f2;
+}
+.pot-drawing .pot-body,
+.pot-drawing .pot-rim {
+  fill: none;
+  stroke: #3c4a3c;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pot-drawing .pot-handle {
+  fill: #3c4a3c;
+}
+.pan-label {
+  font:
+    14px "Helvetica Neue",
+    Arial,
+    sans-serif;
+  fill: var(--ink, #1d2a1d);
+}
+.pan-note {
+  font-size: 15px;
+  margin: 10px 0 0;
+}
+.pan-texture {
+  stroke: none;
+}
+.pan-rim-ring {
+  fill: none;
+  stroke: #3c4a3c;
+  stroke-width: 3;
+}
+.view-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+.TKChoice {
+  display: inline-flex;
+  gap: 4px;
+  vertical-align: baseline;
+}
+.choice-button {
+  font:
+    13px/1.3 "Helvetica Neue",
+    Arial,
+    sans-serif;
+  padding: 2px 9px;
+  border: 1px solid #2850c8;
+  border-radius: 999px;
+  background: #fffdf5;
+  color: #122a80;
+  cursor: pointer;
+}
+.choice-button.on {
+  background: #2850c8;
+  color: #fff;
+}
+.pan-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.pan-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend-swatch {
+  flex: none;
+  width: 20px;
+  height: 13px;
+  overflow: visible;
+}
