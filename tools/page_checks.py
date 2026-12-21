@@ -131,6 +131,10 @@ def check_drawings(page: Path, text: str) -> list[str]:
             problems.append(
                 f"{page}: <svg> does not say which variables it reads (data-reads)"
             )
+        if "class=\"pan-steps\"" in text and "view-controls" in text:
+            problems.append(
+                f"{page}: a page with a step list still has a view switch; every step shows both views"
+            )
         for block in TEXT_BLOCK_RE.findall(drawing):
             unbound = ENTITY_RE.sub("", BOUND_TEXT_RE.sub("", block))
             if DIGIT_RE.search(unbound):
