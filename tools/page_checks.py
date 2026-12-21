@@ -115,6 +115,10 @@ def check_drawings(page: Path, text: str) -> list[str]:
     live in an element bound to a variable.
     """
     problems = []
+    if 'class="pan-steps"' in text and "view-controls" in text:
+        # A step list shows both views on every step, so a leftover switch means a page
+        # that was half converted.
+        problems.append(f"{page}: a step list still has a view switch")
     for drawing in SVG_RE.findall(text):
         opening = SVG_OPEN_RE.match(drawing)
         assert opening is not None
@@ -130,10 +134,6 @@ def check_drawings(page: Path, text: str) -> list[str]:
         if not reads or not reads.group(1).strip():
             problems.append(
                 f"{page}: <svg> does not say which variables it reads (data-reads)"
-            )
-        if "class=\"pan-steps\"" in text and "view-controls" in text:
-            problems.append(
-                f"{page}: a page with a step list still has a view switch; every step shows both views"
             )
         for block in TEXT_BLOCK_RE.findall(drawing):
             unbound = ENTITY_RE.sub("", BOUND_TEXT_RE.sub("", block))
