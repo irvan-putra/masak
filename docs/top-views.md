@@ -15,6 +15,12 @@ page improvising; `tools/page_checks.py` can assert it is present and unchanged.
   other freely and are never clipped at the wall: the pasta never fitted the pot, which is why
   the tops show outside the pot's silhouette. Angles are random rather than evenly fanned, and
   nothing may read as a short piece, because whole spaghetti is never broken.
+- **Cooked pasta from above:** long curls filling the vessel, each running most of the way
+  across and curving, clipped by the walls. Length stays long; containment is what changes with
+  the state. A handful of short squiggles in the middle reads as broken bits, which is the one
+  thing whole spaghetti never is.
+- **Cooked pasta in the side view:** inside the vessel. The strands are clipped by the inner
+  wall and the floor, so nothing hangs outside the silhouette.
 - **Pan from above:** contents reach the wall; an egg is a spread white with a smooth irregular
   edge and the yolk off centre in it.
 - **Bowl from above:** the broth reaches the inner wall but sits below the rim, leaving a band

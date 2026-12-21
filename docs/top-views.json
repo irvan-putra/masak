@@ -4,18 +4,21 @@
     "pot": {
       "contents": "reach the inner wall at any level, clipped at the wall",
       "level": "a side-view fact only: never scale the contents by how full the vessel is",
-      "dry_long_pasta": "a loose cluster near the centre, and from it each strand runs out at its own angle past the pot's rim, ending on the page beyond it; the lines cross freely and are never clipped at the wall, because the pasta never fitted the pot; angles are random, not evenly fanned"
+      "dry_long_pasta": "a loose cluster near the centre, and from it each strand runs out at its own angle past the pot's rim, ending on the page beyond it; the lines cross freely and are never clipped at the wall, because the pasta never fitted the pot; angles are random, not evenly fanned",
+      "cooked_pasta_from_above": "long curls filling the vessel, each running most of the way across and curving, clipped by the walls; length stays long, containment is what changes with the state",
+      "cooked_pasta_in_side_view": "inside the vessel, clipped by the inner wall and the floor; nothing hangs outside the silhouette"
     },
     "pan": {
       "contents": "reach the wall",
-      "egg": "a spread white with a smooth irregular edge and the yolk off centre in it"
+      "egg": "a spread white with a smooth irregular edge and the yolk off centre in it",
+      "cooked_pasta_from_above": "long curls filling the pan, clipped by its wall, never short squiggles in the middle"
     },
     "bowl": {
       "liquid": "reaches the inner wall but sits below the rim, leaving a band of bowl wall all the way round; a served bowl is never filled to the brim, in either view",
       "loosened_noodles": "long strands spanning the bowl, never short segments"
     },
     "plate": {
-      "twirl": "a mound of long strands, roughly the pot's diameter, not stubs"
+      "twirl": "a mound of long strands roughly the pot's diameter, most of the plate's width, clipped by the well; not stubs"
     }
   },
   "dry_noodle_cake": "a rounded slab of parallel waves, thin (about a fifth of its width), set at a slight angle to the vessel",
