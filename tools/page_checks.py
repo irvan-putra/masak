@@ -11,6 +11,8 @@ import re
 import sys
 from pathlib import Path
 
+from assets import restamp
+
 ROOT = Path(__file__).resolve().parents[1]
 VENDORED = "tangle"
 
@@ -231,6 +233,16 @@ def check_motion(page: Path, text: str) -> list[str]:
     return problems
 
 
+def check_assets(page: Path, text: str) -> list[str]:
+    """Every asset URL asks for the version the asset's bytes carry.
+
+    A hand-kept version goes stale the moment the file changes, and the page then
+    renders with whatever the browser cached. See tools/assets.py.
+    """
+    _, problems = restamp(page, text)
+    return problems
+
+
 def main() -> int:
     root = ROOT
     problems: list[str] = []
@@ -246,13 +258,15 @@ def main() -> int:
         problems += check_drawings(page, text)
         problems += check_plated(page, text)
         problems += check_motion(page, text)
+        problems += check_assets(page, text)
     for problem in problems:
         print(f"FAIL: {problem}", file=sys.stderr)
     if problems:
         return 1
     print(
         f"PASS: {len(found)} pages have a title, working links, kept permalinks, "
-        f"honest drawings, a plate at the last step, and a still frame behind every loop"
+        f"honest drawings, a plate at the last step, a still frame behind every loop, "
+        f"and asset URLs that carry the version of the file they name"
     )
     return 0
 
