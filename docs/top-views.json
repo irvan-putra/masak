@@ -4,7 +4,7 @@
     "pot": {
       "contents": "reach the inner wall at any level, clipped at the wall",
       "level": "a side-view fact only: never scale the contents by how full the vessel is",
-      "dry_long_pasta": "lines radiating from one loose cluster, each spanning the pot's diameter or longer, uneven angles, a couple crossing, clipped at the wall"
+      "dry_long_pasta": "a loose cluster near the centre, and from it each strand runs out at its own angle past the pot's rim, ending on the page beyond it; the lines cross freely and are never clipped at the wall, because the pasta never fitted the pot; angles are random, not evenly fanned"
     },
     "pan": {
       "contents": "reach the wall",
