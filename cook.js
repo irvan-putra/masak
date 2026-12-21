@@ -159,6 +159,26 @@ Tangle.classes.TKChoice = {
 // A disc whose radius follows an area share: the food seen from above covers this much
 // of the pan's area, so the radius is the square root of the share. data-max-r is the
 // pan's radius in user units.
+// A shape that sits where the page computed: the attribute named by data-attr takes
+// the variable's value, so a stacked layer rides on top of the one below it.
+Tangle.classes.TKSvgY = {
+  update: function (element, value) {
+    element.setAttribute(
+      element.getAttribute("data-attr") || "y",
+      Number(value).toFixed(1),
+    );
+  },
+};
+
+// One shape per item the page counts: the shape numbered data-index is drawn only
+// while the count reaches it, so the drawing cannot claim more than the page says.
+Tangle.classes.TKSvgCount = {
+  update: function (element, value) {
+    var index = parseFloat(element.getAttribute("data-index"));
+    element.style.display = index <= value ? "" : "none";
+  },
+};
+
 Tangle.classes.TKSvgRadius = {
   update: function (element, value) {
     var max = parseFloat(element.getAttribute("data-max-r"));

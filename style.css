@@ -494,8 +494,71 @@ h2 .permalink:focus-visible {
   background: #dfeac8;
   font-weight: 700;
 }
+.pan-drawing .pan-greens {
+  fill: #a8c47a;
+  stroke: #4f6b32;
+  stroke-width: 1.5;
+}
+.pan-drawing .pan-greens-mound {
+  fill: #a8c47a;
+  stroke: #4f6b32;
+  stroke-width: 1.5;
+}
+.pan-top .pan-sauce-drizzle {
+  fill: none;
+  stroke: #4a2c17;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
+/* The ingredients in the pan: a layer in the side view, a shape from above */
 .pan-drawing .pan-paste {
   fill: #b5651d;
+}
+.pan-drawing .pan-kecap {
+  fill: #4a2c17;
+}
+.pan-top .pan-shallot {
+  fill: #c98f4a;
+}
+.pan-top .pan-garlic {
+  fill: #f6efd8;
+  stroke: #b0a47c;
+  stroke-width: 1;
+}
+.pan-top .pan-chili {
+  fill: #c0392b;
+}
+.pan-top .pan-kecap-drizzle {
+  fill: none;
+  stroke: #4a2c17;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+.pan-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: #3d4a3a;
+}
+.pan-legend li::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #8a7f57;
+  vertical-align: middle;
+}
+.pan-legend li:first-child::before {
+  background: #b5651d;
 }
 
 /* A choice of words, one pressed button per option */

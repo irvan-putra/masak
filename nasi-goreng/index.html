@@ -299,7 +299,7 @@
             viewBox="0 0 340 190"
             role="img"
             aria-labelledby="pan-title"
-            data-reads="step portions batchSize panPct panStepFill batches overPan riceIn oilIn pasteIn"
+            data-reads="step portions batchSize panPct panStepFill batches overPan riceIn oilIn pasteIn kecapIn sidePasteTop sideKecapTop"
           >
             <title id="pan-title">
               The pan, filled to the level the page computes from the portions
@@ -311,23 +311,38 @@
               <g class="TKIf" data-var="oilIn">
                 <rect class="pan-oil" x="0" y="152" width="340" height="8" />
               </g>
-              <g class="TKIf" data-var="pasteIn">
-                <circle class="pan-paste" cx="96" cy="150" r="6" />
-                <circle class="pan-paste" cx="130" cy="156" r="5" />
-                <circle class="pan-paste" cx="170" cy="149" r="6" />
-                <circle class="pan-paste" cx="206" cy="155" r="5" />
-                <circle class="pan-paste" cx="242" cy="150" r="6" />
-              </g>
               <rect
                 class="pan-fill TKFillHeight"
                 data-var="panStepFill"
-                data-depth="68"
+                data-depth="50"
                 data-bottom="160"
                 x="0"
                 width="340"
                 y="160"
                 height="0"
               />
+              <g class="TKIf" data-var="pasteIn">
+                <rect
+                  class="pan-paste TKSvgY"
+                  data-var="sidePasteTop"
+                  data-attr="y"
+                  x="0"
+                  y="148"
+                  width="340"
+                  height="12"
+                />
+              </g>
+              <g class="TKIf" data-var="kecapIn">
+                <rect
+                  class="pan-kecap TKSvgY"
+                  data-var="sideKecapTop"
+                  data-attr="y"
+                  x="0"
+                  y="142"
+                  width="340"
+                  height="6"
+                />
+              </g>
             </g>
             <rect class="pan-handle" x="308" y="86" width="28" height="10" rx="5" />
             <path class="pan-rim" d="M30 92 H310" />
@@ -361,13 +376,58 @@
               viewBox="0 0 340 190"
               role="img"
               aria-labelledby="pan-top-title"
-              data-reads="view portions batchSize panPct panStepFill batches overPan topFood topNext riceIn"
+              data-reads="view portions batchSize panPct panStepFill batches overPan topFood topNext riceIn pasteIn kecapIn hasChili shallots garlic chiliTotal"
             >
               <title id="pan-top-title">
                 The pan from above, the food covering the share of its area the
                 page computes
               </title>
               <circle class="pan-fill TKSvgRadius" data-var="topFood" data-max-r="62" cx="95" cy="95" r="0" />
+              <g class="TKIf" data-var="pasteIn">
+                <ellipse class="pan-shallot TKSvgCount" data-var="shallots" data-index="1" cx="121.0" cy="95.0" rx="5" ry="3.4" />
+                <ellipse class="pan-shallot TKSvgCount" data-var="shallots" data-index="2" cx="113.4" cy="113.4" rx="5" ry="3.4" />
+                <ellipse class="pan-shallot TKSvgCount" data-var="shallots" data-index="3" cx="95.0" cy="121.0" rx="5" ry="3.4" />
+                <ellipse class="pan-shallot TKSvgCount" data-var="shallots" data-index="4" cx="76.6" cy="113.4" rx="5" ry="3.4" />
+                <ellipse class="pan-shallot TKSvgCount" data-var="shallots" data-index="5" cx="69.0" cy="95.0" rx="5" ry="3.4" />
+                <ellipse class="pan-shallot TKSvgCount" data-var="shallots" data-index="6" cx="76.6" cy="76.6" rx="5" ry="3.4" />
+                <ellipse class="pan-shallot TKSvgCount" data-var="shallots" data-index="7" cx="95.0" cy="69.0" rx="5" ry="3.4" />
+                <ellipse class="pan-shallot TKSvgCount" data-var="shallots" data-index="8" cx="113.4" cy="76.6" rx="5" ry="3.4" />
+              </g>
+              <g class="TKIf" data-var="pasteIn">
+                <circle class="pan-garlic TKSvgCount" data-var="garlic" data-index="1" cx="108.9" cy="100.6" r="3.2" />
+                <circle class="pan-garlic TKSvgCount" data-var="garlic" data-index="2" cx="100.9" cy="108.8" r="3.2" />
+                <circle class="pan-garlic TKSvgCount" data-var="garlic" data-index="3" cx="89.4" cy="108.9" r="3.2" />
+                <circle class="pan-garlic TKSvgCount" data-var="garlic" data-index="4" cx="81.2" cy="100.9" r="3.2" />
+                <circle class="pan-garlic TKSvgCount" data-var="garlic" data-index="5" cx="81.1" cy="89.4" r="3.2" />
+                <circle class="pan-garlic TKSvgCount" data-var="garlic" data-index="6" cx="89.1" cy="81.2" r="3.2" />
+                <circle class="pan-garlic TKSvgCount" data-var="garlic" data-index="7" cx="100.6" cy="81.1" r="3.2" />
+                <circle class="pan-garlic TKSvgCount" data-var="garlic" data-index="8" cx="108.8" cy="89.1" r="3.2" />
+              </g>
+              <g class="TKIf" data-var="hasChili">
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="1" cx="120.0" cy="111.6" rx="3.4" ry="1.4" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="2" cx="111.8" cy="119.9" rx="3.4" ry="1.4" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="3" cx="101.0" cy="124.4" rx="3.4" ry="1.4" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="4" cx="89.3" cy="124.4" rx="3.4" ry="1.4" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="5" cx="78.4" cy="120.0" rx="3.4" ry="1.4" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="6" cx="70.1" cy="111.8" rx="3.4" ry="1.4" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="7" cx="65.6" cy="101.0" rx="3.4" ry="1.4" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="8" cx="65.6" cy="89.3" rx="3.4" ry="1.4" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="9" cx="70.0" cy="78.4" rx="3.4" ry="1.4" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="10" cx="78.2" cy="70.1" rx="3.4" ry="1.4" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="11" cx="89.0" cy="65.6" rx="3.4" ry="1.4" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="12" cx="100.7" cy="65.6" rx="3.4" ry="1.4" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="13" cx="111.6" cy="70.0" rx="3.4" ry="1.4" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="14" cx="119.9" cy="78.2" rx="3.4" ry="1.4" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="15" cx="124.4" cy="89.0" rx="3.4" ry="1.4" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="16" cx="124.4" cy="100.7" rx="3.4" ry="1.4" />
+              </g>
+              <g class="TKIf" data-var="kecapIn">
+                <path
+                  class="pan-kecap-drizzle"
+                  d="M70 86 q12 -13 26 -7 q18 8 13 24 q-6 17 -25 15 q-15 -2 -17 -13"
+                />
+                <path class="pan-kecap-drizzle" d="M78 122 q14 8 28 2" />
+              </g>
               <rect class="pan-handle" x="155" y="89" width="30" height="12" rx="6" />
               <circle class="pan-rim-ring" cx="95" cy="95" r="62" />
               <g class="TKIf" data-var="overPan">
@@ -396,6 +456,29 @@
             </svg>
           </div>
         </div>
+        <ul class="pan-legend">
+          <li class="TKIf" data-var="oilIn">
+            <span data-var="oilTbsp" data-format="%d"></span> tbsp oil
+          </li>
+          <li class="TKIf" data-var="pasteIn">
+            <span data-var="shallots" data-format="%d"></span> shallots and
+            <span data-var="garlic" data-format="%d"></span> garlic cloves,
+            sliced
+          </li>
+          <li class="TKIf" data-var="pasteIn">
+            <span class="TKIf" data-var="hasChili"
+              ><span data-var="chiliTotal" data-format="%d"></span> sliced
+              chili</span
+            >
+          </li>
+          <li class="TKIf" data-var="riceIn">
+            <span data-var="riceG" data-format="%d"></span> g cold cooked rice
+          </li>
+          <li class="TKIf" data-var="kecapIn">
+            <span data-var="kecapTotal" data-format="%d"></span> tbsp kecap
+            manis
+          </li>
+        </ul>
         <p class="pan-note">
           The pan holds <span data-var="batchSize" data-format="%d"></span>
           portions, which is what the card's batch limit says, and the drawing is
@@ -647,6 +730,10 @@
           this.topNext = this.overPan
             ? Math.min(1, this.portions / this.batchSize - 1)
             : 0;
+          this.kecapIn = this.step >= 3 && this.step <= 4 ? 1 : 0;
+          this.sideRiceTop = 160 - this.panStepFill * 50;
+          this.sidePasteTop = this.sideRiceTop - 12;
+          this.sideKecapTop = this.sideRiceTop - 18;
           this.pedasWarning = this.chilies >= 4 ? 1 : 0;
           this.stirMin = [0, 6, 4, 3][this.heat];
           this.stirTotal = this.stirMin * this.batches;
