@@ -869,37 +869,100 @@
             <div class="drawing-box">
               <div class="TKIf" data-var="sideView">
             <svg
-              class="drawing pan-drawing"
+              class="drawing plate-drawing"
               viewBox="0 0 340 190"
               role="img"
               aria-labelledby="s5-title"
-              data-reads="panFill panPct portions batchSize batches overPan pasteTopEmpty riceTop"
+              data-reads="plateShare eggOnPlate hasChili"
             >
               <title id="s5-title">The wok at step 5, plated and empty</title>
-              <clipPath id="s5-inside">
-                <path d="M30 92 H310 L282 160 H58 Z" />
-              </clipPath>
-              <g clip-path="url(#s5-inside)">
-
+              <ellipse class="plate-rim" cx="170" cy="140" rx="98" ry="20" />
+              <ellipse class="plate-well" cx="170" cy="138" rx="86" ry="14" />
+              <g class="TKSvgScale" data-var="plateShare" data-cx="170" data-cy="138">
+                <path class="pan-greens" d="M84 138 Q160 92 236 138 Z" />
+                <path
+                  class="pan-texture"
+                  fill="url(#leaf-texture)"
+                  d="M84 138 Q160 92 236 138 Z"
+                />
+                <path
+                  class="pan-texture"
+                  fill="url(#aromatic-flecks)"
+                  d="M84 138 Q160 92 236 138 Z"
+                />
+                <g class="TKIf" data-var="hasChili">
+                  <path
+                    class="pan-texture"
+                    fill="url(#chili-flecks)"
+                    d="M84 138 Q160 92 236 138 Z"
+                  />
+                </g>
+                <path
+                  class="pan-sauce-drizzle"
+                  d="M110 128 q30 -16 60 -7 q28 9 52 -3"
+                />
               </g>
-              <rect class="pan-handle" x="308" y="86" width="28" height="10" rx="5" />
-              <path class="pan-rim" d="M30 92 H310" />
-              <path class="pan-wall" d="M30 92 L58 160 H282 L310 92" />
-
+              <path class="plate-front" d="M72 140 Q170 166 268 140" />
+              <text class="pan-label" x="170" y="184" text-anchor="middle">
+                the whole dish, on the plate
+              </text>
             </svg>
               </div>
               <div class="TKIf" data-var="topView">
             <svg
-              class="drawing pan-drawing pan-top"
+              class="drawing plate-drawing plate-top"
               viewBox="0 0 340 190"
               role="img"
               aria-labelledby="s5-title"
-              data-reads="view panFill panPct topFood topFull topNext overPan hasChili"
+              data-reads="plateShare eggOnPlate hasChili"
             >
               <title id="s5-title">The wok from above at step 5, plated and empty</title>
-
-              <rect class="pan-handle" x="155" y="89" width="30" height="12" rx="6" />
-              <circle class="pan-rim-ring" cx="95" cy="95" r="62" />
+              <circle class="plate-rim" cx="170" cy="95" r="78" />
+              <circle class="plate-well" cx="170" cy="95" r="66" />
+              <circle
+                class="pan-greens TKSvgRadius"
+                data-var="plateShare"
+                data-max-r="52"
+                cx="170"
+                cy="95"
+                r="0"
+              />
+              <circle
+                class="pan-texture TKSvgRadius"
+                data-var="plateShare"
+                data-max-r="52"
+                fill="url(#leaf-texture)"
+                cx="170"
+                cy="95"
+                r="0"
+              />
+              <circle
+                class="pan-texture TKSvgRadius"
+                data-var="plateShare"
+                data-max-r="52"
+                fill="url(#aromatic-flecks)"
+                cx="170"
+                cy="95"
+                r="0"
+              />
+              <g class="TKIf" data-var="hasChili">
+                <circle
+                  class="pan-texture TKSvgRadius"
+                  data-var="plateShare"
+                  data-max-r="52"
+                  fill="url(#chili-flecks)"
+                  cx="170"
+                  cy="95"
+                  r="0"
+                />
+              </g>
+              <path
+                class="pan-sauce-drizzle"
+                d="M150 72 q14 -12 28 -4 q16 9 8 24 q-9 15 -26 9"
+              />
+              <text class="pan-label" x="170" y="184" text-anchor="middle">
+                the whole dish, on the plate
+              </text>
             </svg>
               </div>
             </div>
@@ -1163,6 +1226,8 @@
           this.panFill = Math.min(1, this.portions / this.batchSize);
           this.panPct = Math.round((this.portions / this.batchSize) * 100);
           this.overPan = this.portions > this.batchSize ? 1 : 0;
+          this.platedPortions = Math.min(this.portions, this.batchSize);
+          this.plateShare = this.platedPortions / this.batchSize;
           this.lastStep = 5;
           this.riceTop = 160 - this.panFill * 50;
           this.pasteTopEmpty = 148;

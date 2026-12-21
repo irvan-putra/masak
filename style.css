@@ -544,6 +544,30 @@ h2 .permalink:focus-visible {
   stroke-width: 1;
 }
 
+/* The plated step: a plate, not an empty pan */
+.plate-drawing .plate-rim {
+  fill: #fbf8ee;
+  stroke: #3c4a3c;
+  stroke-width: 3;
+}
+.plate-drawing .plate-well {
+  fill: #f2ecda;
+}
+.plate-drawing .plate-front {
+  fill: none;
+  stroke: #3c4a3c;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.plate-drawing .pan-egg-white {
+  fill: #fdfbf2;
+  stroke: #cfc5a2;
+  stroke-width: 1.2;
+}
+.plate-drawing .pan-egg-yolk {
+  fill: #f0b429;
+}
+
 /* The pot: straight sides, so the water line and the area from above agree */
 .pot-drawing .pot-water {
   fill: #cfe4f2;

@@ -7,6 +7,7 @@ no check.
 
 import os
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -204,3 +205,31 @@ def test_text_without_a_number_needs_no_binding():
         )
         == []
     )
+
+
+def test_a_last_step_drawn_on_a_plate_passes():
+    text = (
+        '<ol class="pan-steps"><li class="pan-step">pan</li>'
+        '<li class="pan-step"><svg class="plate-rim"></svg><svg class="plate-rim"></svg></li></ol>'
+    )
+    assert pc.check_plated(Path("page.html"), text) == []
+
+
+def test_a_last_step_still_drawn_as_a_pan_is_reported():
+    text = (
+        '<ol class="pan-steps"><li class="pan-step">pan</li>'
+        '<li class="pan-step"><svg class="pan-wall"></svg>'
+        '<svg class="plate-rim"></svg><svg class="plate-rim"></svg></li></ol>'
+    )
+    problems = pc.check_plated(Path("page.html"), text)
+    assert problems and "still draws the pan" in problems[0]
+
+
+def test_a_last_step_with_no_plate_is_reported():
+    text = '<ol class="pan-steps"><li class="pan-step">empty</li></ol>'
+    problems = pc.check_plated(Path("page.html"), text)
+    assert problems and "not drawn on a plate" in problems[0]
+
+
+def test_a_step_list_with_no_steps_is_left_alone():
+    assert pc.check_plated(Path("page.html"), '<ol class="pan-steps"></ol>') == []

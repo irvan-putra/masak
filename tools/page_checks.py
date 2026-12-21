@@ -30,6 +30,9 @@ READS_ATTR_RE = re.compile(r'data-reads="([^"]*)"')
 DIGIT_RE = re.compile(r"\d")
 ENTITY_RE = re.compile(r"&(?:#\d+|\w+);")
 TAG_RE = re.compile(r"<[^>]*>")
+STEP_ITEM_RE = re.compile(r'<li class="pan-step">')
+PLATE_RE = re.compile(r'class="plate-rim"')
+PAN_WALL_RE = re.compile(r'class="pan-wall"')
 
 
 def pages(root: Path) -> list[Path]:
@@ -132,6 +135,27 @@ def check_drawings(page: Path, text: str) -> list[str]:
     return problems
 
 
+def check_plated(page: Path, text: str) -> list[str]:
+    """The last step is plated, so it is drawn on a plate and not in an empty pan.
+
+    A step list ends with the dish off the heat. Drawing the empty pan there is a
+    picture of nothing: the reader sees the pan they just finished with instead of
+    the food, and no number in it can drift, so nothing else catches it.
+    """
+    if "pan-steps" not in text:
+        return []
+    items = STEP_ITEM_RE.split(text)[1:]
+    if not items:
+        return []
+    last = items[-1]
+    problems = []
+    if len(PLATE_RE.findall(last)) < 2:
+        problems.append(f"{page}: the last step is not drawn on a plate in both views")
+    if PAN_WALL_RE.search(last):
+        problems.append(f"{page}: the last step still draws the pan")
+    return problems
+
+
 def main() -> int:
     root = ROOT
     problems: list[str] = []
@@ -145,13 +169,14 @@ def main() -> int:
         problems += check_links(page, text)
         problems += check_permalinks(page, text)
         problems += check_drawings(page, text)
+        problems += check_plated(page, text)
     for problem in problems:
         print(f"FAIL: {problem}", file=sys.stderr)
     if problems:
         return 1
     print(
         f"PASS: {len(found)} pages have a title, working links, kept permalinks, "
-        f"and honest drawings"
+        f"honest drawings, and a plate at the last step"
     )
     return 0
 
