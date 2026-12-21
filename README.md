@@ -40,9 +40,9 @@ The Pages deploy is a separate workflow and does not wait on this one.
 
 Open:
 
-- Inline pictures that redraw with the box: the pan is drawn on nasi goreng; the water line, the plate with the toppings the flags add and the other seven dishes still need their own drawing and their own scale. [#3](https://github.com/irvan-putra/masak/issues/3)
-- Scrub the steps: the scrubber is on nasi goreng, with its table of what is in the pan after each step; the other seven dishes still need theirs. [#4](https://github.com/irvan-putra/masak/issues/4)
-- Drag the heat: the instruction rewrites itself on nasi goreng; the other seven dishes still need theirs. [#5](https://github.com/irvan-putra/masak/issues/5)
+- Inline pictures that redraw with the box: the pan is drawn on nasi goreng and the wok on tumis kangkung; the water line, the plate with the toppings the flags add and the five soup pots still need their own drawing and their own scale, and the pots are blocked on a pot size the pages do not state. [#3](https://github.com/irvan-putra/masak/issues/3)
+- Scrub the steps: the scrubber is on nasi goreng and tumis kangkung, each with its table of what is in the pan after each step; the rest still need theirs. [#4](https://github.com/irvan-putra/masak/issues/4)
+- Drag the heat: the instruction rewrites itself on nasi goreng and tumis kangkung; the rest still need theirs. [#5](https://github.com/irvan-putra/masak/issues/5)
 - A chocolate bar entry, as a dish rather than a reference: the row concentrations come from the published model, and it needs its own photographs and one kitchen test first. [#1](https://github.com/irvan-putra/masak/issues/1)
 
 ## Licence
