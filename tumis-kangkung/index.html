@@ -272,7 +272,17 @@
             data-label="Step through the recipe"
           ></span>
         </div>
+        <div class="view-controls">
+          <span>View:</span>
+          <span
+            class="TKChoice"
+            data-var="view"
+            data-labels="side|top"
+            data-label="View"
+          ></span>
+        </div>
         <div class="drawing-box">
+          <div class="TKIf" data-var="sideView">
           <svg
             class="drawing pan-drawing"
             viewBox="0 0 340 190"
@@ -326,6 +336,47 @@
               </text>
             </g>
           </svg>
+          </div>
+          <div class="TKIf" data-var="topView">
+            <svg
+              class="drawing pan-drawing pan-top"
+              viewBox="0 0 340 190"
+              role="img"
+              aria-labelledby="wok-top-title"
+              data-reads="view portions batchSize panPct panStepFill batches overPan topFood topNext greensIn"
+            >
+              <title id="wok-top-title">
+                The wok from above, the greens covering the share of its area
+                the page computes
+              </title>
+              <circle class="pan-fill TKSvgRadius" data-var="topFood" data-max-r="62" cx="95" cy="95" r="0" />
+              <rect class="pan-handle" x="155" y="89" width="30" height="12" rx="6" />
+              <circle class="pan-rim-ring" cx="95" cy="95" r="62" />
+              <g class="TKIf" data-var="overPan">
+                <circle
+                  class="pan-next TKSvgRadius"
+                  data-var="topNext"
+                  data-max-r="62"
+                  cx="255"
+                  cy="95"
+                  r="0"
+                />
+                <text class="pan-label" x="255" y="22" text-anchor="middle">
+                  next batch
+                </text>
+              </g>
+              <g class="TKIf" data-var="greensIn">
+                <text class="pan-label" x="95" y="182" text-anchor="middle">
+                  <tspan
+                    class="TKSvgText"
+                    data-var="panPct"
+                    data-format="%d"
+                  ></tspan
+                  >% of the wok
+                </text>
+              </g>
+            </svg>
+          </div>
         </div>
         <p class="pan-note">
           The wok holds <span data-var="batchSize" data-format="%d"></span>
@@ -528,6 +579,7 @@
           this.withCrisp = 0;
           this.step = 0;
           this.heat = 3;
+          this.view = 1;
         },
         update: function () {
           this.kangkungG = this.portions * 200;
@@ -548,6 +600,12 @@
           this.greensIn = this.step >= 2 && this.step <= 4 ? 1 : 0;
           this.oilIn = this.step >= 1 && this.step <= 4 ? 1 : 0;
           this.panStepFill = this.greensIn ? this.panFill : 0;
+          this.sideView = this.view === 1 ? 1 : 0;
+          this.topView = this.view === 2 ? 1 : 0;
+          this.topFood = this.panStepFill;
+          this.topNext = this.overPan
+            ? Math.min(1, this.portions / this.batchSize - 1)
+            : 0;
           this.pedasWarning = this.chilies >= 4 ? 1 : 0;
           this.stemsMin = [0, 4, 3, 2][this.heat];
           this.leavesMin = [0, 2, 1, 1][this.heat];
