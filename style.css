@@ -1152,6 +1152,17 @@ h2 .permalink:focus-visible {
   stroke-width: 2.4;
 }
 
+/* Dry pasta is straight: a bundle of rods, drawn as lines, because it has not bent yet */
+.pasta-dry path {
+  fill: none;
+  stroke: #dcc78c;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+.pasta-dry path:nth-child(3n) {
+  stroke: #e8d7a4;
+}
+
 /* Pasta is strands, never a block: the nest is a few drawn strands, and the heap under them
    is a texture with an edge, so a portion reads as a pile rather than a disc */
 .pasta-heap {
