@@ -1,0 +1,23 @@
+{
+  "why": "A top view is a plan of the vessel, not a second side view. Three faults were invented from nothing on this page set: contents scaled by level, short pasta that read as broken, and a polygon egg. These rules are the whole of it; drawing code reads them instead of each page improvising.",
+  "vessels": {
+    "pot": {
+      "contents": "reach the inner wall at any level, clipped at the wall",
+      "level": "a side-view fact only: never scale the contents by how full the vessel is",
+      "dry_long_pasta": "lines radiating from one loose cluster, each spanning the pot's diameter or longer, uneven angles, a couple crossing, clipped at the wall"
+    },
+    "pan": {
+      "contents": "reach the wall",
+      "egg": "a spread white with a smooth irregular edge and the yolk off centre in it"
+    },
+    "bowl": {
+      "liquid": "reaches the inner wall",
+      "loosened_noodles": "long strands spanning the bowl, never short segments"
+    },
+    "plate": {
+      "twirl": "a mound of long strands, roughly the pot's diameter, not stubs"
+    }
+  },
+  "dry_noodle_cake": "a rounded slab of parallel waves, thin (about a fifth of its width), set at a slight angle to the vessel",
+  "cooked_pasta": "strands and heaps, never a disc and never a block"
+}
