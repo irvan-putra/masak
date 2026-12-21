@@ -359,15 +359,9 @@
               <g clip-path="url(#s1-inside)">
               <g class="mix-food">
                 <rect class="pan-oil" x="0" y="157" width="340" height="3" />
-                <rect
-                  class="pan-paste TKSvgY"
-                  data-var="pasteTopEmpty"
-                  data-attr="y"
-                  x="0"
-                  y="148"
-                  width="340"
-                  height="12"
-                />
+                <g class="TKSvgScale" data-var="fillOne" data-cx="170" data-cy="158">
+                  <path class="pan-paste" d="M120 158 Q170 136 220 158 Z" />
+                </g>
               </g>
               </g>
               <rect class="pan-handle" x="308" y="86" width="28" height="10" rx="5" />
@@ -447,15 +441,9 @@
               <g clip-path="url(#s2-inside)">
               <g class="mix-food">
                 <rect class="pan-oil" x="0" y="157" width="340" height="3" />
-                <rect
-                  class="pan-paste TKSvgY"
-                  data-var="pasteTopEmpty"
-                  data-attr="y"
-                  x="0"
-                  y="148"
-                  width="340"
-                  height="12"
-                />
+                <g class="TKSvgScale" data-var="fillTwo" data-cx="170" data-cy="158">
+                  <path class="pan-paste" d="M120 158 Q170 136 220 158 Z" />
+                </g>
                 <rect
                   class="pan-fill TKFillHeight"
                   data-var="fillTwo"
@@ -567,10 +555,7 @@
                   next batch
                 </text>
               </g>
-              <text class="pan-label" x="95" y="182" text-anchor="middle">
-                <tspan class="TKSvgText" data-var="pctTwo" data-format="%d"></tspan
-                >% of the pan
-              </text>
+              
               </g>
               <g class="mix-spoon">
                 <g transform="translate(95 95) rotate(-30)">
@@ -604,15 +589,9 @@
               </clipPath>
               <g clip-path="url(#s3-inside)">
                 <rect class="pan-oil" x="0" y="157" width="340" height="3" />
-                <rect
-                  class="pan-paste TKSvgY"
-                  data-var="pasteTopEmpty"
-                  data-attr="y"
-                  x="0"
-                  y="148"
-                  width="340"
-                  height="12"
-                />
+                <g class="TKSvgScale" data-var="fillThree" data-cx="170" data-cy="158">
+                  <path class="pan-paste" d="M120 158 Q170 136 220 158 Z" />
+                </g>
                 <rect
                   class="pan-fill TKFillHeight"
                   data-var="fillThree"
@@ -738,10 +717,7 @@
                   next batch
                 </text>
               </g>
-              <text class="pan-label" x="95" y="182" text-anchor="middle">
-                <tspan class="TKSvgText" data-var="pctThree" data-format="%d"></tspan
-                >% of the pan
-              </text>
+              
               </g>
               <g class="mix-spoon">
                 <g transform="translate(95 95) rotate(-30)">
@@ -776,15 +752,9 @@
               <g class="toss-wok">
               <g clip-path="url(#s4-inside)">
                 <rect class="pan-oil" x="0" y="157" width="340" height="3" />
-                <rect
-                  class="pan-paste TKSvgY"
-                  data-var="pasteTopEmpty"
-                  data-attr="y"
-                  x="0"
-                  y="148"
-                  width="340"
-                  height="12"
-                />
+                <g class="TKSvgScale" data-var="fillFour" data-cx="170" data-cy="158">
+                  <path class="pan-paste" d="M120 158 Q170 136 220 158 Z" />
+                </g>
                 <rect
                   class="pan-fill TKFillHeight"
                   data-var="fillFour"
@@ -926,10 +896,7 @@
                   next batch
                 </text>
               </g>
-              <text class="pan-label" x="95" y="182" text-anchor="middle">
-                <tspan class="TKSvgText" data-var="pctFour" data-format="%d"></tspan
-                >% of the pan
-              </text>
+              
               </g>
               <circle class="pan-rim-ring" cx="95" cy="95" r="62" />
               <rect class="pan-handle" x="155" y="89" width="30" height="12" rx="6" />
@@ -1044,9 +1011,7 @@
                 <ellipse class="pan-egg-white" cx="212" cy="95" rx="14" ry="10.5" />
                 <circle class="pan-egg-yolk" cx="212" cy="94" r="4.8" />
               </g>
-              <text class="pan-label" x="170" y="184" text-anchor="middle">
-                the whole dish, on the plate
-              </text>
+
             </svg>
               </div>
             </div>
@@ -1365,47 +1330,47 @@
           this.fillFour = this.fillTwo;
           this.fillFive = 0;
           this.pctZero = Math.round(this.fillZero * 100);
-          this.topZero = Math.min(1, this.fillZero);
+          this.topZero = Math.sqrt(Math.min(1, this.fillZero));
           this.fullZero = 1;
           this.nextZero = 0
             ? Math.min(1, this.portions / this.batchSize - 1)
             : 0;
-          this.riceTopZero = 160 - this.fillZero * 50;
+          this.riceTopZero = 160 - Math.pow(this.fillZero, 1 / 3) * 50;
           this.pctOne = Math.round(this.fillOne * 100);
-          this.topOne = Math.min(1, this.fillOne);
+          this.topOne = Math.sqrt(Math.min(1, this.fillOne));
           this.fullOne = 1;
           this.nextOne = 0
             ? Math.min(1, this.portions / this.batchSize - 1)
             : 0;
-          this.riceTopOne = 160 - this.fillOne * 50;
+          this.riceTopOne = 160 - Math.pow(this.fillOne, 1 / 3) * 50;
           this.pctTwo = Math.round(this.fillTwo * 100);
-          this.topTwo = Math.min(1, this.fillTwo);
+          this.topTwo = Math.sqrt(Math.min(1, this.fillTwo));
           this.fullTwo = 1;
           this.nextTwo = this.overPan
             ? Math.min(1, this.portions / this.batchSize - 1)
             : 0;
-          this.riceTopTwo = 160 - this.fillTwo * 50;
+          this.riceTopTwo = 160 - Math.pow(this.fillTwo, 1 / 3) * 50;
           this.pctThree = Math.round(this.fillThree * 100);
-          this.topThree = Math.min(1, this.fillThree);
+          this.topThree = Math.sqrt(Math.min(1, this.fillThree));
           this.fullThree = 1;
           this.nextThree = this.overPan
             ? Math.min(1, this.portions / this.batchSize - 1)
             : 0;
-          this.riceTopThree = 160 - this.fillThree * 50;
+          this.riceTopThree = 160 - Math.pow(this.fillThree, 1 / 3) * 50;
           this.pctFour = Math.round(this.fillFour * 100);
-          this.topFour = Math.min(1, this.fillFour);
+          this.topFour = Math.sqrt(Math.min(1, this.fillFour));
           this.fullFour = 1;
           this.nextFour = this.overPan
             ? Math.min(1, this.portions / this.batchSize - 1)
             : 0;
-          this.riceTopFour = 160 - this.fillFour * 50;
+          this.riceTopFour = 160 - Math.pow(this.fillFour, 1 / 3) * 50;
           this.pctFive = Math.round(this.fillFive * 100);
-          this.topFive = Math.min(1, this.fillFive);
+          this.topFive = Math.sqrt(Math.min(1, this.fillFive));
           this.fullFive = 1;
           this.nextFive = this.overPan
             ? Math.min(1, this.portions / this.batchSize - 1)
             : 0;
-          this.riceTopFive = 160 - this.fillFive * 50;
+          this.riceTopFive = 160 - Math.pow(this.fillFive, 1 / 3) * 50;
           this.topFood = this.panFill;
           this.topNext = this.overPan
             ? Math.min(1, this.portions / this.batchSize - 1)
