@@ -84,6 +84,60 @@ const AUDIT = `(function () {
     });
     return parts.join(";");
   }
+  // Everything drawn on a plate has to sit on the plate. A dish or an egg placed past the
+  // well reads as about to slide off, which is what a reader sees first.
+  function offPlate() {
+    var off = [];
+    [].slice.call(document.querySelectorAll("svg.plate-drawing")).forEach(function (svg) {
+      var well = svg.querySelector(".plate-well");
+      if (!well) {
+        off.push("a plate drawing has no well to sit on");
+        return;
+      }
+      var w = well.getBBox();
+      var inset = 4;
+      [].slice.call(svg.querySelectorAll("*")).forEach(function (el) {
+        if (el.closest("title")) return;
+        if (
+          el.classList.contains("plate-rim") ||
+          el.classList.contains("plate-well") ||
+          el.classList.contains("plate-front") ||
+          el.classList.contains("pan-label")
+        ) {
+          return;
+        }
+        if (el.closest(".pan-label")) return;
+        var b;
+        try {
+          b = el.getBBox();
+        } catch (e) {
+          return;
+        }
+        if (!b.width && !b.height) return;
+        // A mound of food stands above the plate surface, so only the footprint and the
+        // bottom are checked: past either edge and the item is off the plate.
+        if (
+          b.x < w.x + inset ||
+          b.x + b.width > w.x + w.width - inset ||
+          b.y + b.height > w.y + w.height - inset
+        ) {
+          off.push(
+            (el.getAttribute("class") || el.tagName) +
+              " at " +
+              Math.round(b.x) +
+              "," +
+              Math.round(b.y) +
+              " " +
+              Math.round(b.width) +
+              "x" +
+              Math.round(b.height) +
+              " runs past the plate well",
+          );
+        }
+      });
+    });
+    return off;
+  }
   var base = { geometry: geometry(), numbers: unknownNumbers() };
   var inputs = [].slice.call(
     document.querySelectorAll(
@@ -121,6 +175,7 @@ const AUDIT = `(function () {
       return { reads: readsOf(svg), text: textOf(svg) };
     }),
     numbers: base.numbers,
+    offPlate: offPlate(),
     redrawn: redrawn,
     badStates: badStates,
   };
@@ -252,6 +307,10 @@ function report(results) {
     for (const number of result.report.numbers) {
       problems += 1;
       console.log(where + ": a drawing shows " + number + ", which is no value of the page");
+    }
+    for (const off of result.report.offPlate || []) {
+      problems += 1;
+      console.log(where + ": " + off);
     }
     for (const state of result.report.badStates) {
       problems += 1;
