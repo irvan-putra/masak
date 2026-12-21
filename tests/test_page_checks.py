@@ -237,10 +237,37 @@ def test_a_last_step_still_drawn_as_a_pan_is_reported():
     assert problems and "still draws the pan" in problems[0]
 
 
-def test_a_last_step_with_no_plate_is_reported():
+def test_a_last_step_drawn_in_a_bowl_passes():
+    text = (
+        '<ol class="pan-steps"><li class="pan-step">pot</li>'
+        '<li class="pan-step"><svg class="bowl-rim"></svg><svg class="bowl-rim"></svg></li></ol>'
+    )
+    assert pc.check_plated(Path("page.html"), text) == []
+
+
+def test_a_last_step_with_one_bowl_view_is_reported():
+    text = (
+        '<ol class="pan-steps"><li class="pan-step">pot</li>'
+        '<li class="pan-step"><svg class="bowl-rim"></svg><svg class="pan-rim-ring"></svg></li></ol>'
+    )
+    problems = pc.check_plated(Path("page.html"), text)
+    assert problems and "serving vessel" in problems[0]
+
+
+def test_a_last_step_with_no_serving_vessel_is_reported():
     text = '<ol class="pan-steps"><li class="pan-step">empty</li></ol>'
     problems = pc.check_plated(Path("page.html"), text)
-    assert problems and "not drawn on a plate" in problems[0]
+    assert problems and "not drawn in a serving vessel" in problems[0]
+
+
+def test_a_last_step_still_drawn_as_a_pot_is_reported():
+    text = (
+        '<ol class="pan-steps"><li class="pan-step">pot</li>'
+        '<li class="pan-step"><svg class="pot-body"></svg>'
+        '<svg class="bowl-rim"></svg><svg class="bowl-rim"></svg></li></ol>'
+    )
+    problems = pc.check_plated(Path("page.html"), text)
+    assert problems and "still draws the pot" in problems[0]
 
 
 def test_a_step_list_with_no_steps_is_left_alone():

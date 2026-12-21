@@ -34,6 +34,8 @@ ENTITY_RE = re.compile(r"&(?:#\d+|\w+);")
 TAG_RE = re.compile(r"<[^>]*>")
 STEP_ITEM_RE = re.compile(r'<li class="pan-step">')
 PLATE_RE = re.compile(r'class="plate-rim"')
+BOWL_RE = re.compile(r'class="bowl-rim"')
+POT_WALL_RE = re.compile(r'class="pot-body"')
 RIM_D_RE = re.compile(r'class="pan-rim" d="M([\d.]+) [\d.]+ H([\d.]+)"')
 RING_R_RE = re.compile(r'class="pan-rim-ring" cx="[\d.]+" cy="[\d.]+" r="([\d.]+)"')
 SECOND_PAN_RE = re.compile(
@@ -206,10 +208,15 @@ def check_plated(page: Path, text: str) -> list[str]:
         return []
     last = items[-1]
     problems = []
-    if len(PLATE_RE.findall(last)) < 2:
-        problems.append(f"{page}: the last step is not drawn on a plate in both views")
+    # The dish is served on a plate or in a bowl: whichever the page serves in, both views show it.
+    if len(PLATE_RE.findall(last)) < 2 and len(BOWL_RE.findall(last)) < 2:
+        problems.append(
+            f"{page}: the last step is not drawn in a serving vessel (a plate or a bowl) in both views"
+        )
     if PAN_WALL_RE.search(last):
         problems.append(f"{page}: the last step still draws the pan")
+    if POT_WALL_RE.search(last):
+        problems.append(f"{page}: the last step still draws the pot")
     return problems
 
 
@@ -296,7 +303,7 @@ def main() -> int:
         return 1
     print(
         f"PASS: {len(found)} pages have a title, working links, kept permalinks, "
-        f"honest drawings, a plate at the last step, a still frame behind every loop, "
+        f"honest drawings, a serving vessel at the last step, a still frame behind every loop, "
         f"and asset URLs that carry the version of the file they name"
     )
     return 0
