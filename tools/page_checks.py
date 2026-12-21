@@ -33,6 +33,13 @@ TAG_RE = re.compile(r"<[^>]*>")
 STEP_ITEM_RE = re.compile(r'<li class="pan-step">')
 PLATE_RE = re.compile(r'class="plate-rim"')
 PAN_WALL_RE = re.compile(r'class="pan-wall"')
+MOTION_RE = re.compile(
+    r'class="(toss-wok|toss-food|toss-top|mix-food|mix-tool|mix-top|mix-spoon|pour-line)"'
+)
+STYLESHEET_RE = re.compile(r'<link[^>]+href="([^"]+\.css)(?:\?[^"]*)?"')
+REDUCED_RE = re.compile(
+    r"@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{(.*?)\n\}", re.S
+)
 
 
 def pages(root: Path) -> list[Path]:
@@ -156,6 +163,57 @@ def check_plated(page: Path, text: str) -> list[str]:
     return problems
 
 
+def stylesheets(page: Path, text: str) -> list[Path]:
+    """The local stylesheets this page loads, in the order it loads them."""
+    found = []
+    for href in STYLESHEET_RE.findall(text):
+        if href.startswith(("http://", "https://", "//")):
+            continue
+        path = (page.parent / href.split("?", 1)[0]).resolve()
+        if path.is_file():
+            found.append(path)
+    return found
+
+
+def check_motion(page: Path, text: str) -> list[str]:
+    """A step that moves is a loop with a still frame behind it, and only a moving step moves.
+
+    Three ways this goes wrong, all of them silent in a browser: a loop with no
+    reduced-motion still, so a reader who asked for less motion gets a pan that
+    jumps; a movement class on a step whose verb is not a movement, so waiting
+    looks like stirring; and a class the stylesheet does not know, which animates
+    nothing and reads as a broken picture.
+    """
+    if "pan-steps" not in text:
+        return []
+    items = STEP_ITEM_RE.split(text)[1:]
+    if not items:
+        return []
+    css = "\n".join(
+        sheet.read_text(encoding="utf-8") for sheet in stylesheets(page, text)
+    )
+    reduced = REDUCED_RE.search(css)
+    reduced_body = reduced.group(1) if reduced else ""
+    problems = []
+    for index, item in enumerate(items):
+        moving = sorted(set(MOTION_RE.findall(item)))
+        first_or_last = index in (0, len(items) - 1)
+        if first_or_last and moving:
+            problems.append(
+                f"{page}: step {index} is not a movement but carries {', '.join(moving)}"
+            )
+        for name in moving:
+            if name not in css:
+                problems.append(
+                    f"{page}: step {index} uses .{name}, which the stylesheet does not style"
+                )
+            if name not in reduced_body:
+                problems.append(
+                    f"{page}: .{name} has no still frame under prefers-reduced-motion"
+                )
+    return problems
+
+
 def main() -> int:
     root = ROOT
     problems: list[str] = []
@@ -170,13 +228,14 @@ def main() -> int:
         problems += check_permalinks(page, text)
         problems += check_drawings(page, text)
         problems += check_plated(page, text)
+        problems += check_motion(page, text)
     for problem in problems:
         print(f"FAIL: {problem}", file=sys.stderr)
     if problems:
         return 1
     print(
         f"PASS: {len(found)} pages have a title, working links, kept permalinks, "
-        f"honest drawings, and a plate at the last step"
+        f"honest drawings, a plate at the last step, and a still frame behind every loop"
     )
     return 0
 

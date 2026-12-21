@@ -544,6 +544,180 @@ h2 .permalink:focus-visible {
   stroke-width: 1;
 }
 
+/* == step motion: start == */
+/* A step whose verb is a movement the reader would have to copy gets a loop.
+   The loops are pictures of the technique, so they claim no measurement and
+   carry no numbers; where a time matters, the page says the time in words. */
+.toss-wok,
+.toss-food,
+.toss-top,
+.mix-food,
+.mix-tool,
+.mix-top,
+.mix-spoon {
+  transform-box: view-box;
+}
+.toss-wok {
+  transform-origin: 170px 158px;
+  animation: toss-tip 2600ms ease-in-out infinite;
+}
+.toss-food {
+  transform-origin: 170px 74px;
+  animation: toss-lift 2600ms ease-in-out infinite;
+}
+.toss-top {
+  transform-origin: 95px 95px;
+  animation: toss-turn 2600ms ease-in-out infinite;
+}
+.mix-food {
+  transform-origin: 170px 130px;
+  animation: mix-shift 2200ms ease-in-out infinite;
+}
+.mix-tool {
+  transform-origin: 170px 92px;
+  animation: mix-sweep 2200ms ease-in-out infinite;
+}
+.mix-top {
+  transform-origin: 95px 95px;
+  animation: mix-turn 2200ms ease-in-out infinite;
+}
+.mix-spoon {
+  transform-origin: 95px 95px;
+  animation: mix-circle 2200ms linear infinite;
+}
+.mix-handle {
+  fill: #b98a4e;
+}
+.mix-blade {
+  fill: #d8b47a;
+  stroke: #8a6a3c;
+  stroke-width: 1.2;
+}
+.pour-bottle {
+  fill: #4a2c17;
+}
+.pour-neck {
+  fill: #6b4526;
+}
+.pour-line {
+  fill: none;
+  stroke: #4a2c17;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 12 7;
+  animation: pour-flow 900ms linear infinite;
+}
+@keyframes toss-tip {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-3.5deg);
+  }
+  60% {
+    transform: rotate(3.5deg);
+  }
+}
+@keyframes toss-lift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-26px);
+  }
+  60% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes toss-turn {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+@keyframes mix-shift {
+  0%,
+  100% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+@keyframes mix-sweep {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+@keyframes mix-turn {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+@keyframes mix-circle {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pour-flow {
+  to {
+    stroke-dashoffset: -38;
+  }
+}
+/* The still frame is a readable moment of each motion, so a reader who asked for
+   less motion still sees the movement rather than a pan sitting flat. */
+@media (prefers-reduced-motion: reduce) {
+  .toss-wok {
+    animation: none;
+    transform: rotate(-3.5deg);
+  }
+  .toss-food {
+    animation: none;
+    transform: translateY(-26px);
+  }
+  .toss-top {
+    animation: none;
+    transform: rotate(6deg);
+  }
+  .mix-food {
+    animation: none;
+    transform: translateX(-4px);
+  }
+  .mix-tool {
+    animation: none;
+    transform: rotate(-8deg);
+  }
+  .mix-top {
+    animation: none;
+    transform: rotate(-7deg);
+  }
+  .mix-spoon {
+    animation: none;
+    transform: rotate(40deg);
+  }
+  .pour-line {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+/* == step motion: end == */
+
 /* The plated step: a plate, not an empty pan */
 .plate-drawing .plate-rim {
   fill: #fbf8ee;

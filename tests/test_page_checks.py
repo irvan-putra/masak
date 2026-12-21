@@ -233,3 +233,86 @@ def test_a_last_step_with_no_plate_is_reported():
 
 def test_a_step_list_with_no_steps_is_left_alone():
     assert pc.check_plated(Path("page.html"), '<ol class="pan-steps"></ol>') == []
+
+
+MOTION_PAGE = """<!doctype html>
+<html lang="en">
+  <head><title>A page</title><link rel="stylesheet" href="style.css" /></head>
+  <body>
+    <ol class="pan-steps">
+      <li class="pan-step">nothing</li>
+      <li class="pan-step"><g class="mix-tool"></g></li>
+      <li class="pan-step"><g class="toss-food"></g></li>
+      <li class="pan-step">plated</li>
+    </ol>
+  </body>
+</html>
+"""
+
+MOTION_CSS = """
+.mix-tool { animation: a 1s; }
+.toss-food { animation: b 1s; }
+@media (prefers-reduced-motion: reduce) {
+  .mix-tool { animation: none; }
+  .toss-food { animation: none; }
+}
+"""
+
+
+def motion_tree(tmp_path, css=MOTION_CSS, page=MOTION_PAGE):
+    (tmp_path / "style.css").write_text(css, encoding="utf-8")
+    path = tmp_path / "page.html"
+    path.write_text(page, encoding="utf-8")
+    return path
+
+
+def test_a_loop_with_a_still_frame_passes(tmp_path):
+    page = motion_tree(tmp_path)
+    assert pc.check_motion(page, page.read_text(encoding="utf-8")) == []
+
+
+def test_a_loop_without_a_still_frame_is_reported(tmp_path):
+    page = motion_tree(
+        tmp_path, css=".mix-tool { animation: a 1s; }\n.toss-food { animation: b 1s; }"
+    )
+    problems = pc.check_motion(page, page.read_text(encoding="utf-8"))
+    assert problems and "no still frame" in problems[0]
+
+
+def test_a_movement_on_the_plated_step_is_reported(tmp_path):
+    page_text = MOTION_PAGE.replace(
+        '<li class="pan-step">nothing</li>',
+        '<li class="pan-step"><g class="mix-tool"></g></li>',
+    )
+    page = motion_tree(tmp_path, page=page_text)
+    problems = pc.check_motion(page, page.read_text(encoding="utf-8"))
+    assert problems and "not a movement" in problems[0]
+
+
+def test_a_class_the_stylesheet_does_not_style_is_reported(tmp_path):
+    page = motion_tree(
+        tmp_path,
+        css=".toss-food { animation: b 1s; }\n@media (prefers-reduced-motion: reduce) {\n  .toss-food { animation: none; }\n}",
+    )
+    problems = pc.check_motion(page, page.read_text(encoding="utf-8"))
+    assert problems and "does not style" in problems[0]
+
+
+def test_a_page_without_steps_has_no_motion_to_check(tmp_path):
+    path = tmp_path / "page.html"
+    path.write_text("<html><body>no steps</body></html>", encoding="utf-8")
+    assert pc.check_motion(path, path.read_text(encoding="utf-8")) == []
+
+
+def test_an_outside_stylesheet_is_not_read(tmp_path):
+    path = tmp_path / "page.html"
+    path.write_text(
+        '<link rel="stylesheet" href="https://example.com/x.css" />', encoding="utf-8"
+    )
+    assert pc.stylesheets(path, path.read_text(encoding="utf-8")) == []
+
+
+def test_a_step_list_with_no_steps_has_no_motion_to_check(tmp_path):
+    path = tmp_path / "page.html"
+    path.write_text('<ol class="pan-steps"></ol>', encoding="utf-8")
+    assert pc.check_motion(path, path.read_text(encoding="utf-8")) == []
