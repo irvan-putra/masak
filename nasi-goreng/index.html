@@ -307,7 +307,7 @@
               viewBox="0 0 340 190"
               role="img"
               aria-labelledby="s0-title"
-              data-reads="panFill panPct portions batchSize batches overPan pasteTopEmpty riceTop"
+              data-reads="fillZero pctZero portions batchSize batches overPan pasteTopEmpty riceTopZero"
             >
               <title id="s0-title">The pan at step 0, empty</title>
               <clipPath id="s0-inside">
@@ -328,7 +328,7 @@
               viewBox="-61 0 340 190"
               role="img"
               aria-labelledby="s0-title"
-              data-reads="view panFill panPct topFood topFull topNext overPan hasChili"
+              data-reads="view fillZero pctZero topZero fullZero nextZero overPan hasChili"
             >
               <title id="s0-title">The pan from above at step 0, empty</title>
 
@@ -350,7 +350,7 @@
               viewBox="0 0 340 190"
               role="img"
               aria-labelledby="s1-title"
-              data-reads="panFill panPct portions batchSize batches overPan pasteTopEmpty riceTop"
+              data-reads="fillOne pctOne portions batchSize batches overPan pasteTopEmpty riceTopOne"
             >
               <title id="s1-title">The pan at step 1, the oil and the paste</title>
               <clipPath id="s1-inside">
@@ -358,7 +358,7 @@
               </clipPath>
               <g clip-path="url(#s1-inside)">
               <g class="mix-food">
-                <rect class="pan-oil" x="0" y="152" width="340" height="8" />
+                <rect class="pan-oil" x="0" y="157" width="340" height="3" />
                 <rect
                   class="pan-paste TKSvgY"
                   data-var="pasteTopEmpty"
@@ -388,14 +388,14 @@
               viewBox="-61 0 340 190"
               role="img"
               aria-labelledby="s1-title"
-              data-reads="view panFill panPct topFood topFull topNext overPan hasChili"
+              data-reads="view fillOne pctOne topOne fullOne nextOne overPan hasChili"
             >
               <title id="s1-title">The pan from above at step 1, the oil and the paste</title>
               <g class="mix-top">
               <circle class="pan-oil-wash" cx="95" cy="95" r="62" />
               <circle
                 class="pan-texture TKSvgRadius"
-                data-var="topFull"
+                data-var="topOne"
                 data-max-r="62"
                 fill="url(#aromatic-flecks)"
                 cx="95"
@@ -405,7 +405,7 @@
               <g class="TKIf" data-var="hasChili">
                 <circle
                   class="pan-texture TKSvgRadius"
-                  data-var="topFull"
+                  data-var="topOne"
                   data-max-r="62"
                   fill="url(#chili-flecks)"
                   cx="95"
@@ -438,7 +438,7 @@
               viewBox="0 0 340 190"
               role="img"
               aria-labelledby="s2-title"
-              data-reads="panFill panPct portions batchSize batches overPan pasteTopEmpty riceTop"
+              data-reads="fillTwo pctTwo portions batchSize batches overPan pasteTopEmpty riceTopTwo"
             >
               <title id="s2-title">The pan at step 2, the rice in</title>
               <clipPath id="s2-inside">
@@ -446,7 +446,7 @@
               </clipPath>
               <g clip-path="url(#s2-inside)">
               <g class="mix-food">
-                <rect class="pan-oil" x="0" y="152" width="340" height="8" />
+                <rect class="pan-oil" x="0" y="157" width="340" height="3" />
                 <rect
                   class="pan-paste TKSvgY"
                   data-var="pasteTopEmpty"
@@ -458,7 +458,7 @@
                 />
                 <rect
                   class="pan-fill TKFillHeight"
-                  data-var="panFill"
+                  data-var="fillTwo"
                   data-depth="50"
                   data-bottom="160"
                   x="0"
@@ -468,7 +468,7 @@
                 />
                 <rect
                   class="pan-texture TKFillHeight"
-                  data-var="panFill"
+                  data-var="fillTwo"
                   data-depth="50"
                   data-bottom="160"
                   x="0"
@@ -501,7 +501,7 @@
                 </text>
               </g>
               <text class="pan-label" x="170" y="182" text-anchor="middle">
-                <tspan class="TKSvgText" data-var="panPct" data-format="%d"></tspan
+                <tspan class="TKSvgText" data-var="pctTwo" data-format="%d"></tspan
                 >% of the pan
               </text>
             </svg>
@@ -512,14 +512,14 @@
               viewBox="-61 0 340 190"
               role="img"
               aria-labelledby="s2-title"
-              data-reads="view panFill panPct topFood topFull topNext overPan hasChili"
+              data-reads="view fillTwo pctTwo topTwo fullTwo nextTwo overPan hasChili"
             >
               <title id="s2-title">The pan from above at step 2, the rice in</title>
               <g class="mix-top">
               <circle class="pan-oil-wash" cx="95" cy="95" r="62" />
               <circle
                 class="pan-fill TKSvgRadius"
-                data-var="topFood"
+                data-var="topTwo"
                 data-max-r="62"
                 cx="95"
                 cy="95"
@@ -527,7 +527,7 @@
               />
               <circle
                 class="pan-texture TKSvgRadius"
-                data-var="topFood"
+                data-var="topTwo"
                 data-max-r="62"
                 fill="url(#rice-grains)"
                 cx="95"
@@ -536,7 +536,7 @@
               />
               <circle
                 class="pan-texture TKSvgRadius"
-                data-var="topFood"
+                data-var="topTwo"
                 data-max-r="62"
                 fill="url(#aromatic-flecks)"
                 cx="95"
@@ -546,7 +546,7 @@
               <g class="TKIf" data-var="hasChili">
                 <circle
                   class="pan-texture TKSvgRadius"
-                  data-var="topFood"
+                  data-var="topTwo"
                   data-max-r="62"
                   fill="url(#chili-flecks)"
                   cx="95"
@@ -557,7 +557,7 @@
               <g class="TKIf" data-var="overPan">
                 <circle
                   class="pan-next TKSvgRadius"
-                  data-var="topNext"
+                  data-var="nextTwo"
                   data-max-r="62"
                   cx="255"
                   cy="95"
@@ -568,7 +568,7 @@
                 </text>
               </g>
               <text class="pan-label" x="95" y="182" text-anchor="middle">
-                <tspan class="TKSvgText" data-var="panPct" data-format="%d"></tspan
+                <tspan class="TKSvgText" data-var="pctTwo" data-format="%d"></tspan
                 >% of the pan
               </text>
               </g>
@@ -596,14 +596,14 @@
               viewBox="0 0 340 190"
               role="img"
               aria-labelledby="s3-title"
-              data-reads="panFill panPct portions batchSize batches overPan pasteTopEmpty riceTop"
+              data-reads="fillThree pctThree portions batchSize batches overPan pasteTopEmpty riceTopThree"
             >
               <title id="s3-title">The pan at step 3, the kecap in</title>
               <clipPath id="s3-inside">
                 <path d="M30 92 H310 L282 160 H58 Z" />
               </clipPath>
               <g clip-path="url(#s3-inside)">
-                <rect class="pan-oil" x="0" y="152" width="340" height="8" />
+                <rect class="pan-oil" x="0" y="157" width="340" height="3" />
                 <rect
                   class="pan-paste TKSvgY"
                   data-var="pasteTopEmpty"
@@ -615,7 +615,7 @@
                 />
                 <rect
                   class="pan-fill TKFillHeight"
-                  data-var="panFill"
+                  data-var="fillThree"
                   data-depth="50"
                   data-bottom="160"
                   x="0"
@@ -625,7 +625,7 @@
                 />
                 <rect
                   class="pan-texture TKFillHeight"
-                  data-var="panFill"
+                  data-var="fillThree"
                   data-depth="50"
                   data-bottom="160"
                   x="0"
@@ -636,7 +636,7 @@
                 />
                 <rect
                   class="pan-kecap TKSvgY"
-                  data-var="riceTop"
+                  data-var="riceTopThree"
                   data-attr="y"
                   x="0"
                   y="135"
@@ -667,7 +667,7 @@
                 </text>
               </g>
               <text class="pan-label" x="170" y="182" text-anchor="middle">
-                <tspan class="TKSvgText" data-var="panPct" data-format="%d"></tspan
+                <tspan class="TKSvgText" data-var="pctThree" data-format="%d"></tspan
                 >% of the pan
               </text>
             </svg>
@@ -678,14 +678,14 @@
               viewBox="-61 0 340 190"
               role="img"
               aria-labelledby="s3-title"
-              data-reads="view panFill panPct topFood topFull topNext overPan hasChili"
+              data-reads="view fillThree pctThree topThree fullThree nextThree overPan hasChili"
             >
               <title id="s3-title">The pan from above at step 3, the kecap in</title>
               <g class="mix-top">
               <circle class="pan-oil-wash" cx="95" cy="95" r="62" />
               <circle
                 class="pan-fill TKSvgRadius"
-                data-var="topFood"
+                data-var="topThree"
                 data-max-r="62"
                 cx="95"
                 cy="95"
@@ -693,7 +693,7 @@
               />
               <circle
                 class="pan-texture TKSvgRadius"
-                data-var="topFood"
+                data-var="topThree"
                 data-max-r="62"
                 fill="url(#rice-grains)"
                 cx="95"
@@ -702,7 +702,7 @@
               />
               <circle
                 class="pan-texture TKSvgRadius"
-                data-var="topFood"
+                data-var="topThree"
                 data-max-r="62"
                 fill="url(#aromatic-flecks)"
                 cx="95"
@@ -712,7 +712,7 @@
               <g class="TKIf" data-var="hasChili">
                 <circle
                   class="pan-texture TKSvgRadius"
-                  data-var="topFood"
+                  data-var="topThree"
                   data-max-r="62"
                   fill="url(#chili-flecks)"
                   cx="95"
@@ -728,7 +728,7 @@
               <g class="TKIf" data-var="overPan">
                 <circle
                   class="pan-next TKSvgRadius"
-                  data-var="topNext"
+                  data-var="nextThree"
                   data-max-r="62"
                   cx="255"
                   cy="95"
@@ -739,7 +739,7 @@
                 </text>
               </g>
               <text class="pan-label" x="95" y="182" text-anchor="middle">
-                <tspan class="TKSvgText" data-var="panPct" data-format="%d"></tspan
+                <tspan class="TKSvgText" data-var="pctThree" data-format="%d"></tspan
                 >% of the pan
               </text>
               </g>
@@ -767,7 +767,7 @@
               viewBox="0 0 340 190"
               role="img"
               aria-labelledby="s4-title"
-              data-reads="panFill panPct portions batchSize batches overPan pasteTopEmpty riceTop"
+              data-reads="fillFour pctFour portions batchSize batches overPan pasteTopEmpty riceTopFour"
             >
               <title id="s4-title">The pan at step 4, unchanged</title>
               <clipPath id="s4-inside">
@@ -775,7 +775,7 @@
               </clipPath>
               <g class="toss-wok">
               <g clip-path="url(#s4-inside)">
-                <rect class="pan-oil" x="0" y="152" width="340" height="8" />
+                <rect class="pan-oil" x="0" y="157" width="340" height="3" />
                 <rect
                   class="pan-paste TKSvgY"
                   data-var="pasteTopEmpty"
@@ -787,7 +787,7 @@
                 />
                 <rect
                   class="pan-fill TKFillHeight"
-                  data-var="panFill"
+                  data-var="fillFour"
                   data-depth="50"
                   data-bottom="160"
                   x="0"
@@ -797,7 +797,7 @@
                 />
                 <rect
                   class="pan-texture TKFillHeight"
-                  data-var="panFill"
+                  data-var="fillFour"
                   data-depth="50"
                   data-bottom="160"
                   x="0"
@@ -808,7 +808,7 @@
                 />
                 <rect
                   class="pan-kecap TKSvgY"
-                  data-var="riceTop"
+                  data-var="riceTopFour"
                   data-attr="y"
                   x="0"
                   y="135"
@@ -821,7 +821,7 @@
               <path class="pan-wall" d="M30 92 L58 160 H282 L310 92" />
               </g>
               <g class="toss-food">
-                <g class="TKSvgScale" data-var="panFill" data-cx="170" data-cy="88">
+                <g class="TKSvgScale" data-var="fillFour" data-cx="170" data-cy="88">
                   <path class="pan-fill" d="M84 88 Q170 30 256 88 Z" />
                   <path
                     class="pan-texture"
@@ -855,7 +855,7 @@
                 </text>
               </g>
               <text class="pan-label" x="170" y="182" text-anchor="middle">
-                <tspan class="TKSvgText" data-var="panPct" data-format="%d"></tspan
+                <tspan class="TKSvgText" data-var="pctFour" data-format="%d"></tspan
                 >% of the pan
               </text>
             </svg>
@@ -866,14 +866,14 @@
               viewBox="-61 0 340 190"
               role="img"
               aria-labelledby="s4-title"
-              data-reads="view panFill panPct topFood topFull topNext overPan hasChili"
+              data-reads="view fillFour pctFour topFour fullFour nextFour overPan hasChili"
             >
               <title id="s4-title">The pan from above at step 4, unchanged</title>
               <g class="toss-top">
               <circle class="pan-oil-wash" cx="95" cy="95" r="62" />
               <circle
                 class="pan-fill TKSvgRadius"
-                data-var="topFood"
+                data-var="topFour"
                 data-max-r="62"
                 cx="95"
                 cy="95"
@@ -881,7 +881,7 @@
               />
               <circle
                 class="pan-texture TKSvgRadius"
-                data-var="topFood"
+                data-var="topFour"
                 data-max-r="62"
                 fill="url(#rice-grains)"
                 cx="95"
@@ -890,7 +890,7 @@
               />
               <circle
                 class="pan-texture TKSvgRadius"
-                data-var="topFood"
+                data-var="topFour"
                 data-max-r="62"
                 fill="url(#aromatic-flecks)"
                 cx="95"
@@ -900,7 +900,7 @@
               <g class="TKIf" data-var="hasChili">
                 <circle
                   class="pan-texture TKSvgRadius"
-                  data-var="topFood"
+                  data-var="topFour"
                   data-max-r="62"
                   fill="url(#chili-flecks)"
                   cx="95"
@@ -916,7 +916,7 @@
               <g class="TKIf" data-var="overPan">
                 <circle
                   class="pan-next TKSvgRadius"
-                  data-var="topNext"
+                  data-var="nextFour"
                   data-max-r="62"
                   cx="255"
                   cy="95"
@@ -927,7 +927,7 @@
                 </text>
               </g>
               <text class="pan-label" x="95" y="182" text-anchor="middle">
-                <tspan class="TKSvgText" data-var="panPct" data-format="%d"></tspan
+                <tspan class="TKSvgText" data-var="pctFour" data-format="%d"></tspan
                 >% of the pan
               </text>
               </g>
@@ -1345,6 +1345,61 @@
           this.topFull = 1;
           this.sideView = this.view === 1 ? 1 : 0;
           this.topView = this.view === 2 ? 1 : 0;
+          // What each step puts in the pan, from the card's own quantities. Cooked rice is
+          // taken at 1.2 ml per gram; the paste of 2 shallots, 2 garlic cloves and 2 chilies is
+          // about 30 ml a portion; oil and kecap are films, not mounds. Coverage grows as the
+          // volume to the two thirds, so a bigger pile is both wider and taller.
+          var riceMl = this.riceG * 1.2;
+          var pasteMl = 30 * this.portions;
+          var fullMl = 250 * this.batchSize * 1.2 + 30 * this.batchSize;
+          this.fillZero = 0;
+          this.fillOne = Math.pow(pasteMl / fullMl, 2 / 3);
+          this.fillTwo = Math.pow((pasteMl + riceMl) / fullMl, 2 / 3);
+          this.fillThree = this.fillTwo;
+          this.fillFour = this.fillTwo;
+          this.fillFive = 0;
+          this.pctZero = Math.round(this.fillZero * 100);
+          this.topZero = Math.min(1, this.fillZero);
+          this.fullZero = 1;
+          this.nextZero = 0
+            ? Math.min(1, this.portions / this.batchSize - 1)
+            : 0;
+          this.riceTopZero = 160 - this.fillZero * 50;
+          this.pctOne = Math.round(this.fillOne * 100);
+          this.topOne = Math.min(1, this.fillOne);
+          this.fullOne = 1;
+          this.nextOne = 0
+            ? Math.min(1, this.portions / this.batchSize - 1)
+            : 0;
+          this.riceTopOne = 160 - this.fillOne * 50;
+          this.pctTwo = Math.round(this.fillTwo * 100);
+          this.topTwo = Math.min(1, this.fillTwo);
+          this.fullTwo = 1;
+          this.nextTwo = this.overPan
+            ? Math.min(1, this.portions / this.batchSize - 1)
+            : 0;
+          this.riceTopTwo = 160 - this.fillTwo * 50;
+          this.pctThree = Math.round(this.fillThree * 100);
+          this.topThree = Math.min(1, this.fillThree);
+          this.fullThree = 1;
+          this.nextThree = this.overPan
+            ? Math.min(1, this.portions / this.batchSize - 1)
+            : 0;
+          this.riceTopThree = 160 - this.fillThree * 50;
+          this.pctFour = Math.round(this.fillFour * 100);
+          this.topFour = Math.min(1, this.fillFour);
+          this.fullFour = 1;
+          this.nextFour = this.overPan
+            ? Math.min(1, this.portions / this.batchSize - 1)
+            : 0;
+          this.riceTopFour = 160 - this.fillFour * 50;
+          this.pctFive = Math.round(this.fillFive * 100);
+          this.topFive = Math.min(1, this.fillFive);
+          this.fullFive = 1;
+          this.nextFive = this.overPan
+            ? Math.min(1, this.portions / this.batchSize - 1)
+            : 0;
+          this.riceTopFive = 160 - this.fillFive * 50;
           this.topFood = this.panFill;
           this.topNext = this.overPan
             ? Math.min(1, this.portions / this.batchSize - 1)
