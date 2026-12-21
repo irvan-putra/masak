@@ -17,7 +17,9 @@ page improvising; `tools/page_checks.py` can assert it is present and unchanged.
   nothing may read as a short piece, because whole spaghetti is never broken.
 - **Pan from above:** contents reach the wall; an egg is a spread white with a smooth irregular
   edge and the yolk off centre in it.
-- **Bowl from above:** liquid reaches the inner wall; loosened noodles are long strands.
+- **Bowl from above:** the broth reaches the inner wall but sits below the rim, leaving a band
+  of bowl wall all the way round; a bowl filled to the brim reads as an unfinished pour. The
+  same gap shows in the side view of a served bowl. Loosened noodles are long strands.
 - **Dry noodle cake from above:** a rounded slab of parallel waves, thin (about a fifth of its
   width), set at a slight angle to the vessel.
 - **Cooked pasta:** strands and heaps, never a disc and never a block.
