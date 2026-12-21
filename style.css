@@ -599,13 +599,20 @@ h2 .permalink:focus-visible {
 .pour-neck {
   fill: #6b4526;
 }
-.pour-line {
-  fill: none;
-  stroke: #4a2c17;
-  stroke-width: 5;
-  stroke-linecap: round;
-  stroke-dasharray: 12 7;
-  animation: pour-flow 900ms linear infinite;
+.pour-stream {
+  fill: #4a2c17;
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: pour-run 900ms ease-in-out infinite;
+}
+.pour-drop {
+  fill: #4a2c17;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pour-fall 900ms linear infinite;
+}
+.pour-drop-b {
+  animation-delay: 450ms;
 }
 @keyframes toss-tip {
   0%,
@@ -675,9 +682,26 @@ h2 .permalink:focus-visible {
     transform: rotate(360deg);
   }
 }
-@keyframes pour-flow {
-  to {
-    stroke-dashoffset: -38;
+@keyframes pour-run {
+  0%,
+  100% {
+    transform: scaleY(0.965);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+@keyframes pour-fall {
+  0% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(4px);
+    opacity: 0;
   }
 }
 /* The still frame is a readable moment of each motion, so a reader who asked for
@@ -711,9 +735,12 @@ h2 .permalink:focus-visible {
     animation: none;
     transform: rotate(40deg);
   }
-  .pour-line {
+  .pour-stream {
     animation: none;
-    stroke-dashoffset: 0;
+  }
+  .pour-drop {
+    animation: none;
+    opacity: 1;
   }
 }
 /* == step motion: end == */
