@@ -596,6 +596,58 @@ h2 .permalink:focus-visible {
   stroke: #8a6a3c;
   stroke-width: 1.2;
 }
+/* The stick blender is one object in both views: grip, collar, shaft and bell, each part
+   overlapping the next, in steel greys so it is not mistaken for the wooden spatula. */
+.pot-drawing .blender-grip {
+  fill: #5f686c;
+}
+.blender-collar {
+  fill: #6f777b;
+  stroke: #4e5659;
+  stroke-width: 0.8;
+}
+.blender-shaft,
+.blender-shine {
+  fill: #8d9498;
+}
+.blender-bell {
+  fill: #5f686c;
+}
+.blender-shine {
+  opacity: 0.55;
+}
+.blender-dimple {
+  fill: none;
+  stroke: #ded1ab;
+  stroke-width: 1.2;
+  opacity: 0.9;
+}
+.blender-under {
+  fill: #ece0bd;
+  opacity: 0.5;
+}
+.blender-swirl-line {
+  fill: none;
+  stroke: #ded0a2;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  opacity: 1;
+}
+.blender-swirl-wake {
+  fill: none;
+  stroke: #e8dcbc;
+  stroke-width: 1.4;
+  opacity: 0.55;
+}
+/* The stick blender from above is one object: the shaft end as a single circle in the soup,
+   and one continuous body and handle running out over the rim. */
+.pot-drawing .blender-body,
+.pot-drawing .blender-tip {
+  fill: #5f686c;
+  stroke: #4a5255;
+  stroke-width: 1.2;
+}
+
 .pour-bottle {
   fill: #4a2c17;
 }
