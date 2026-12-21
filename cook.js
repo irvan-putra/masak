@@ -185,7 +185,11 @@ Tangle.classes.TKSvgScale = {
   update: function (element, value) {
     var cx = element.getAttribute("data-cx") || "0";
     var cy = element.getAttribute("data-cy") || "0";
-    var scale = Math.max(0, Math.min(1, Number(value))).toFixed(3);
+    // A spoonful of paste is a dollop, not a layer spread over the whole pan floor. Scaling it
+    // by its share of the pan keeps later steps honest but draws the first spoonful at four
+    // pixels, so an element may name the smallest size it is allowed to take.
+    var min = parseFloat(element.getAttribute("data-min") || "0");
+    var scale = Math.max(min, Math.max(0, Math.min(1, Number(value)))).toFixed(3);
     element.setAttribute(
       "transform",
       "translate(" + cx + " " + cy + ") scale(" + scale + ") translate(-" + cx + " -" + cy + ")",
@@ -196,7 +200,9 @@ Tangle.classes.TKSvgScale = {
 Tangle.classes.TKSvgRadius = {
   update: function (element, value) {
     var max = parseFloat(element.getAttribute("data-max-r"));
+    // Same floor as TKSvgScale, for a shape whose radius is what would vanish.
+    var min = parseFloat(element.getAttribute("data-min-r") || "0");
     var share = Math.max(0, Math.min(1, value));
-    element.setAttribute("r", (Math.sqrt(share) * max).toFixed(1));
+    element.setAttribute("r", Math.max(min, Math.sqrt(share) * max).toFixed(1));
   },
 };
