@@ -57,9 +57,29 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] }, sessionId);
   await sleep(400);
   const off = await measure("motion-off");
+
+  // The still moment has to say the same thing from both sides. When the food is out over the
+  // rim in the side view, the top view has to show it out over the rim too, not parked in the
+  // middle, or the two halves of one step contradict each other.
+  const views = await send("Runtime.evaluate", { expression:
+    "(function(){var bad=[];var steps=[].slice.call(document.querySelectorAll('.pan-step'));" +
+    "steps.forEach(function(li,i){var svgs=li.querySelectorAll('svg');" +
+    "if(svgs.length<2) return;" +
+    "var side=svgs[0], top=svgs[1];" +
+    "var sf=side.querySelector('.toss-food'), sr=side.querySelector('.pan-rim');" +
+    "var tf=top.querySelector('.toss-top'), tr=top.querySelector('.pan-rim-ring');" +
+    "if(!sf||!sr||!tf||!tr) return;" +
+    "function c(el){var b=el.getBoundingClientRect();return {x:b.left+b.width/2,y:b.top+b.height/2,w:b.width};}" +
+    "var s=c(sf), s0=c(sr), t=c(tf), t0=c(tr);" +
+    "var ds=s.x-s0.x, dt=t.x-t0.x;" +
+    "if(Math.abs(ds)<3||Math.abs(dt)<3||(ds>0)!==(dt>0)){" +
+    "bad.push('step '+i+': side food is '+Math.round(ds)+' px from the pan centre, top food is '+Math.round(dt)+' px');}});" +
+    "return bad;})()", returnByValue: true }, sessionId);
+  const disagreements = views.result.result.value || [];
+  for (const line of disagreements) console.log("VIEWS DISAGREE:", line);
   socket.close(); child.kill();
   try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5 }); } catch (e) {}
-  const same = on.height === off.height && on.text === off.text;
+  const same = on.height === off.height && on.text === off.text && !disagreements.length;
   console.log(same ? "SAME" : "DIFFERENT", url);
   process.exit(same ? 0 : 1);
 })();

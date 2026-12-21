@@ -657,16 +657,16 @@ h2 .permalink:focus-visible {
 @keyframes toss-depth {
   0%,
   100% {
-    transform: scale(1);
+    transform: translate(0, 0) scale(1);
   }
   25% {
-    transform: scale(1.18) rotate(-3deg);
+    transform: translate(-34px, -8px) scale(1.12);
   }
   50% {
-    transform: scale(1.02);
+    transform: translate(0, 0) scale(1);
   }
   75% {
-    transform: scale(1.18) rotate(3deg);
+    transform: translate(34px, -8px) scale(1.12);
   }
 }
 @keyframes mix-shift {
@@ -739,7 +739,7 @@ h2 .permalink:focus-visible {
   }
   .toss-top {
     animation: none;
-    transform: scale(1.18) rotate(-3deg);
+    transform: translate(-34px, -8px) scale(1.12);
   }
   .mix-food {
     animation: none;
