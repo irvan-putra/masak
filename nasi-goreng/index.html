@@ -383,8 +383,8 @@
               <path class="pan-rim" d="M30 92 H310" />
               <path class="pan-wall" d="M30 92 L58 160 H282 L310 92" />
               <g class="mix-tool">
-                <rect class="mix-handle" x="243" y="30" width="7" height="52" rx="3" />
-                <rect class="mix-blade" x="229" y="80" width="27" height="17" rx="5" />
+                <rect class="mix-handle" x="243" y="48" width="7" height="54" rx="3" />
+                <rect class="mix-blade" x="228" y="98" width="28" height="18" rx="5" />
               </g>
 
             </svg>
@@ -488,8 +488,8 @@
               <path class="pan-rim" d="M30 92 H310" />
               <path class="pan-wall" d="M30 92 L58 160 H282 L310 92" />
               <g class="mix-tool">
-                <rect class="mix-handle" x="243" y="30" width="7" height="52" rx="3" />
-                <rect class="mix-blade" x="229" y="80" width="27" height="17" rx="5" />
+                <rect class="mix-handle" x="243" y="48" width="7" height="54" rx="3" />
+                <rect class="mix-blade" x="228" y="98" width="28" height="18" rx="5" />
               </g>
               <g class="TKIf" data-var="overPan">
                 <path class="pan-mound" d="M58 92 Q170 36 282 92 Z" />
@@ -652,7 +652,7 @@
                 <rect class="pour-bottle" x="238" y="6" width="22" height="30" rx="5" />
                 <rect class="pour-neck" x="244" y="0" width="10" height="9" rx="2" />
               </g>
-              <path class="pour-line" d="M242 38 q-12 30 -16 56" />
+              <path class="pour-line" d="M241 38 q-12 52 -17 100" />
               <g class="TKIf" data-var="overPan">
                 <path class="pan-mound" d="M58 92 Q170 36 282 92 Z" />
                 <path
@@ -818,23 +818,23 @@
               <path class="pan-wall" d="M30 92 L58 160 H282 L310 92" />
               </g>
               <g class="toss-food">
-                <g class="TKSvgScale" data-var="panFill" data-cx="170" data-cy="74">
-                  <path class="pan-fill" d="M96 74 Q170 40 244 74 Z" />
+                <g class="TKSvgScale" data-var="panFill" data-cx="170" data-cy="88">
+                  <path class="pan-fill" d="M84 88 Q170 30 256 88 Z" />
                   <path
                     class="pan-texture"
                     fill="url(#rice-grains)"
-                    d="M96 74 Q170 40 244 74 Z"
+                    d="M84 88 Q170 30 256 88 Z"
                   />
                   <path
                     class="pan-texture"
                     fill="url(#aromatic-flecks)"
-                    d="M96 74 Q170 40 244 74 Z"
+                    d="M84 88 Q170 30 256 88 Z"
                   />
                   <g class="TKIf" data-var="hasChili">
                     <path
                       class="pan-texture"
                       fill="url(#chili-flecks)"
-                      d="M96 74 Q170 40 244 74 Z"
+                      d="M84 88 Q170 30 256 88 Z"
                     />
                   </g>
                 </g>
@@ -946,28 +946,28 @@
               viewBox="0 0 340 190"
               role="img"
               aria-labelledby="s5-title"
-              data-reads="plateShare eggOnPlate hasChili"
+              data-reads="plateMound plateShare eggOnPlate hasChili"
             >
               <title id="s5-title">The pan at step 5, plated and empty</title>
               <ellipse class="plate-rim" cx="170" cy="140" rx="98" ry="20" />
               <ellipse class="plate-well" cx="170" cy="138" rx="86" ry="14" />
-              <g class="TKSvgScale" data-var="plateShare" data-cx="170" data-cy="138">
-                <path class="pan-fill" d="M84 138 Q160 92 236 138 Z" />
+              <g class="TKSvgScale" data-var="plateMound" data-cx="170" data-cy="138">
+                <path class="pan-fill" d="M92 138 Q170 76 248 138 Z" />
                 <path
                   class="pan-texture"
                   fill="url(#rice-grains)"
-                  d="M84 138 Q160 92 236 138 Z"
+                  d="M92 138 Q170 76 248 138 Z"
                 />
                 <path
                   class="pan-texture"
                   fill="url(#aromatic-flecks)"
-                  d="M84 138 Q160 92 236 138 Z"
+                  d="M92 138 Q170 76 248 138 Z"
                 />
                 <g class="TKIf" data-var="hasChili">
                   <path
                     class="pan-texture"
                     fill="url(#chili-flecks)"
-                    d="M84 138 Q160 92 236 138 Z"
+                    d="M92 138 Q170 76 248 138 Z"
                   />
                 </g>
                 <path
@@ -991,7 +991,7 @@
               viewBox="0 0 340 190"
               role="img"
               aria-labelledby="s5-title"
-              data-reads="plateShare eggOnPlate hasChili"
+              data-reads="plateMound plateShare eggOnPlate hasChili"
             >
               <title id="s5-title">The pan from above at step 5, plated and empty</title>
               <circle class="plate-rim" cx="170" cy="95" r="78" />
@@ -1172,13 +1172,14 @@
             </tr>
             <tr data-step="5">
               <th scope="row">5</th>
-              <td>empty: plated, with <span data-var="plateToppings"></span></td>
+              <td>plated, with <span data-var="plateToppings"></span></td>
             </tr>
           </tbody>
         </table>
         <p class="pan-note">
-          The step is not kept in the URL, and there is no animation: it is a
-          state you can hold and look at.
+          The step is not kept in the URL: every step sits on this page at
+          once, the steps that are a movement loop in place, and a reader who
+          asked for less motion sees the still frame in the same space.
         </p>
       </section>
 
@@ -1330,6 +1331,7 @@
           this.overPan = this.portions > this.batchSize ? 1 : 0;
           this.platedPortions = Math.min(this.portions, this.batchSize);
           this.plateShare = this.platedPortions / this.batchSize;
+          this.plateMound = 0.4 + 0.6 * this.plateShare;
           this.eggOnPlate = this.withEgg ? 1 : 0;
           this.lastStep = 5;
           this.riceTop = 160 - this.panFill * 50;

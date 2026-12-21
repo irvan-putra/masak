@@ -562,7 +562,7 @@ h2 .permalink:focus-visible {
   animation: toss-tip 2600ms ease-in-out infinite;
 }
 .toss-food {
-  transform-origin: 170px 74px;
+  transform-origin: 170px 88px;
   animation: toss-lift 2600ms ease-in-out infinite;
 }
 .toss-top {
@@ -719,6 +719,69 @@ h2 .permalink:focus-visible {
 /* == step motion: end == */
 
 /* The plated step: a plate, not an empty pan */
+.plate-drawing .pan-fill {
+  fill: #e9dfbe;
+  stroke: #8a7f57;
+  stroke-width: 1.5;
+}
+.plate-drawing .pan-texture,
+.pot-drawing .pan-texture {
+  stroke: none;
+}
+.plate-drawing .pan-mound {
+  fill: #e9dfbe;
+  stroke: #8a7f57;
+  stroke-width: 1.5;
+}
+.plate-drawing .pan-label {
+  font:
+    14px "Helvetica Neue",
+    Arial,
+    sans-serif;
+  fill: var(--ink);
+}
+.plate-drawing .pan-greens {
+  fill: #a8c47a;
+  stroke: #4f6b32;
+  stroke-width: 1.5;
+}
+.plate-drawing .pan-greens-mound {
+  fill: #a8c47a;
+  stroke: #4f6b32;
+  stroke-width: 1.5;
+}
+.plate-drawing .pan-kecap-drizzle {
+  fill: none;
+  stroke: #4a2c17;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+.plate-drawing .pan-sauce-drizzle {
+  fill: none;
+  stroke: #4a2c17;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+.plate-drawing .pan-shallot {
+  fill: #c98f4a;
+}
+.plate-drawing .pan-garlic {
+  fill: #f6efd8;
+  stroke: #b0a47c;
+  stroke-width: 1;
+}
+.plate-drawing .pan-chili {
+  fill: #c0392b;
+}
+.plate-drawing .pan-paste {
+  fill: #b5651d;
+}
+.plate-drawing .pan-kecap {
+  fill: #4a2c17;
+}
+
 .plate-drawing .plate-rim {
   fill: #fbf8ee;
   stroke: #3c4a3c;
