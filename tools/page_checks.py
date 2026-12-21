@@ -32,6 +32,7 @@ ENTITY_RE = re.compile(r"&(?:#\d+|\w+);")
 TAG_RE = re.compile(r"<[^>]*>")
 STEP_ITEM_RE = re.compile(r'<li class="pan-step">')
 PLATE_RE = re.compile(r'class="plate-rim"')
+RIM_D_RE = re.compile(r'class="pan-rim" d="M([\d.]+) [\d.]+ H([\d.]+)"')
 PAN_WALL_RE = re.compile(r'class="pan-wall"')
 MOTION_RE = re.compile(
     r'class="(toss-wok|toss-food|toss-top|mix-food|mix-tool|mix-top|mix-spoon|pour-line)"'
@@ -134,6 +135,18 @@ def check_drawings(page: Path, text: str) -> list[str]:
         if not reads or not reads.group(1).strip():
             problems.append(
                 f"{page}: <svg> does not say which variables it reads (data-reads)"
+            )
+        widths = [
+            round(float(right) - float(left), 3)
+            for left, right in RIM_D_RE.findall(drawing)
+        ]
+        if len(set(widths)) > 1:
+            # A second vessel is the same pan drawn again: the page fixes the pan's shape
+            # and gives no size for a second one, so a narrower or wider second pan would
+            # be a number the page does not compute.
+            problems.append(
+                f"{page}: a second vessel is drawn at a different scale from the pan: "
+                f"{widths}"
             )
         for block in TEXT_BLOCK_RE.findall(drawing):
             unbound = ENTITY_RE.sub("", BOUND_TEXT_RE.sub("", block))

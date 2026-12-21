@@ -845,12 +845,13 @@ h2 .permalink:focus-visible {
   stroke-width: 3;
   stroke-linecap: round;
 }
-.plate-drawing .pan-egg-white {
+/* The egg is the same egg on the plate and in a second pan */
+.pan-egg-white {
   fill: #fdfbf2;
   stroke: #cfc5a2;
   stroke-width: 1.2;
 }
-.plate-drawing .pan-egg-yolk {
+.pan-egg-yolk {
   fill: #f0b429;
 }
 
@@ -963,6 +964,16 @@ h2 .permalink:focus-visible {
 }
 
 /* The pan from above: the pan is an outline, the food covers a share of its area */
+/* The vessel a step is not working: present at the page's own scale, clearly not the subject */
+.ghost .pan-rim,
+.ghost .pan-wall,
+.pan-top .pan-rim-ring.ghost {
+  stroke: #c9c3b0;
+}
+.ghost .pan-handle,
+.pan-top .pan-handle.ghost {
+  fill: #d5cfbe;
+}
 
 .pan-top .pan-rim-ring {
   fill: none;

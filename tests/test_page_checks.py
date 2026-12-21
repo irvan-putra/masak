@@ -328,3 +328,18 @@ def test_a_step_list_with_no_steps_has_no_motion_to_check(tmp_path):
     path = tmp_path / "page.html"
     path.write_text('<ol class="pan-steps"></ol>', encoding="utf-8")
     assert pc.check_motion(path, path.read_text(encoding="utf-8")) == []
+
+
+def test_a_second_vessel_at_another_scale_is_a_number_the_page_does_not_compute():
+    same = (
+        '<svg class="drawing" data-reads="fill" viewBox="0 0 340 310">'
+        '<path class="pan-rim" d="M30 92 H310" />'
+        '<g class="second-pan"><path class="pan-rim" d="M30 210 H310" /></g>'
+        "</svg>"
+    )
+    assert pc.check_drawings(Path("p"), same) == []
+    smaller = same.replace(
+        'class="pan-rim" d="M30 210 H310"', 'class="pan-rim" d="M40 210 H280"'
+    )
+    problems = pc.check_drawings(Path("p"), smaller)
+    assert any("second vessel" in problem for problem in problems), problems
