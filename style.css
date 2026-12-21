@@ -846,10 +846,12 @@ h2 .permalink:focus-visible {
   stroke-linecap: round;
 }
 /* The egg is the same egg on the plate and in a second pan */
+/* The white has to hold its edge at 411 px against a sage floor and a cream plate
+   well, so it is near white with a warm, darker edge rather than a cream on cream. */
 .pan-egg-white {
-  fill: #fdfbf2;
-  stroke: #cfc5a2;
-  stroke-width: 1.2;
+  fill: #fffef8;
+  stroke: #b7a87c;
+  stroke-width: 1.4;
 }
 .pan-egg-yolk {
   fill: #f0b429;
@@ -1008,14 +1010,14 @@ h2 .permalink:focus-visible {
 /* A raw egg is glossy and its yolk is bright; a set one is opaque and matte */
 .egg-raw .pan-egg-white {
   fill: #fffdf5;
-  stroke: #d8cfae;
+  stroke: #b7a87c;
 }
 .egg-raw .pan-egg-yolk {
   fill: #f7b733;
 }
 .egg-set .pan-egg-white {
-  fill: #fdfbf2;
-  stroke: #cfc5a2;
+  fill: #fffef8;
+  stroke: #b7a87c;
 }
 .egg-set .pan-egg-yolk {
   fill: #e8a92a;
