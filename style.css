@@ -1023,14 +1023,23 @@ h2 .permalink:focus-visible {
 }
 .egg-brown {
   fill: none;
-  stroke: #b08040;
-  stroke-width: 1.4;
+  stroke: #a9743a;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  opacity: 0.95;
+}
+/* A raw egg is wet: a soft highlight along its upper surface */
+.egg-sheen {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.4;
   stroke-linecap: round;
   opacity: 0.85;
 }
 .egg-set .pan-egg-white {
-  fill: #fffef8;
-  stroke: #b7a87c;
+  fill: #fff9e8;
+  stroke: #9e8b5e;
+  stroke-width: 1.6;
 }
 
 /* The words that say which method a sequence is, and where the two part */
