@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Drawing vocabulary: masak</title>
+    <link rel="stylesheet" href="../style.css?v=edc62e68f9" />
+    <style>
+      .vocab {
+        max-width: 46rem;
+        margin: 0 auto;
+        padding: 1.5rem 1rem 4rem;
+      }
+      .vocab h1 {
+        font-size: 1.6rem;
+        margin: 0 0 0.4rem;
+      }
+      .vocab p.lede {
+        color: #4a4a42;
+        line-height: 1.55;
+        margin: 0 0 1.6rem;
+      }
+      .sheet {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+      }
+      .sheet figure {
+        margin: 0;
+        border: 2px solid #4f6b32;
+        border-radius: 12px;
+        padding: 8px;
+        background: #fff;
+      }
+      .sheet svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .sheet figcaption {
+        font: 13px/1.35 "Helvetica Neue", Arial, sans-serif;
+        color: #2f2f2a;
+        padding-top: 4px;
+      }
+      .sheet figcaption b {
+        display: block;
+        font-size: 13px;
+      }
+      .sheet figcaption span {
+        color: #6b6b60;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="vocab">
+      <h1>The drawing vocabulary</h1>
+      <p class="lede">
+        One shape per ingredient, drawn once here and copied into a recipe's own
+        <code>defs</code>, the way a page already copies a texture pattern. The shapes come
+        from the pages that already read right: the grains from
+        <a href="../nasi-goreng/">nasi goreng</a>, the leaves from
+        <a href="../tumis-kangkung/">tumis kangkung</a>, the strands and the egg from
+        <a href="../indomie/">Indomie</a>. Everything below is drawn at phone width, in the
+        same flat style, the same line weight and the same palette as those pages. Copy the
+        markup, do not redraw it.
+      </p>
+      <div class="sheet">
+        <figure>
+          <svg class="pan-drawing" aria-hidden="true" viewBox="0 0 120 90">
+            <defs>
+              <pattern id="vocab-rice" width="16" height="16" patternUnits="userSpaceOnUse">
+                <ellipse cx="4" cy="5" rx="3.2" ry="1.1" transform="rotate(-18 4 5)" fill="#d5c69b" />
+                <ellipse cx="12" cy="11" rx="3" ry="1" transform="rotate(24 12 11)" fill="#dccfa8" />
+                <ellipse cx="6" cy="13" rx="2.6" ry="0.9" transform="rotate(-42 6 13)" fill="#cfbf92" />
+              </pattern>
+            </defs>
+            <rect class="pan-fill" x="10" y="14" width="100" height="62" rx="8" />
+            <rect class="pan-texture" fill="url(#vocab-rice)" x="10" y="14" width="100" height="62" rx="8" />
+          </svg>
+          <figcaption><b>Cooked rice</b><span>rice-grains pattern on pan-fill, from nasi goreng</span></figcaption>
+        </figure>
+        <figure>
+          <svg class="pan-drawing" aria-hidden="true" viewBox="0 0 120 90">
+            <defs>
+              <pattern id="vocab-noodle" width="22" height="14" patternUnits="userSpaceOnUse">
+                <path d="M0 4 q5.5 -4 11 0 t11 0" fill="none" stroke="#e3c069" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M0 11 q5.5 -4 11 0 t11 0" fill="none" stroke="#d8b25a" stroke-width="2.4" stroke-linecap="round" />
+              </pattern>
+            </defs>
+            <rect class="pasta-heap" x="10" y="14" width="100" height="62" rx="8" fill="url(#vocab-noodle)" />
+          </svg>
+          <figcaption><b>Noodles</b><span>noodle-strands pattern on pasta-heap, from Indomie</span></figcaption>
+        </figure>
+        <figure>
+          <svg class="pan-drawing" aria-hidden="true" viewBox="0 0 120 90">
+            <ellipse class="pan-egg-white" cx="45" cy="50" rx="32" ry="20" />
+            <circle class="pan-egg-yolk" cx="45" cy="50" r="11" />
+            <path class="egg-sheen" d="M24 40 q10 -8 24 -6" />
+          </svg>
+          <figcaption><b>Egg, raw</b><span>pan-egg-white, pan-egg-yolk, egg-sheen, from Indomie</span></figcaption>
+        </figure>
+        <figure>
+          <svg class="pan-drawing" aria-hidden="true" viewBox="0 0 120 90">
+            <path class="pan-egg-mound" d="M16 58 q26 -22 88 -14 q-4 20 -44 22 q-30 1 -44 -8 z" />
+            <path class="egg-sheen" d="M30 50 q26 -10 58 -6" />
+            <path class="egg-brown" d="M24 54 q30 -14 74 -10" />
+          </svg>
+          <figcaption><b>Egg, set</b><span>pan-egg-mound with egg-sheen and egg-brown</span></figcaption>
+        </figure>
+        <figure>
+          <svg class="pan-drawing" aria-hidden="true" viewBox="0 0 120 90">
+            <path class="pan-stem" d="M60 74 q-6 -18 2 -34" />
+            <path class="pan-leaf" d="M62 40 q-16 -4 -18 -22 q14 -4 20 8 q4 -14 18 -16 q4 16 -10 26 q-6 4 -10 4 z" />
+          </svg>
+          <figcaption><b>Leaf and stem</b><span>pan-leaf, pan-stem: spinach, kangkung, bayam</span></figcaption>
+        </figure>
+        <figure>
+          <svg class="pan-drawing" aria-hidden="true" viewBox="0 0 120 90">
+            <path class="pan-chicken" d="M24 56 q-8 -12 4 -18 q14 -6 28 0 q12 5 10 15 q-2 10 -14 11 q-18 1 -28 -8 z" />
+            <path class="pan-chicken-sheen" d="M32 46 q12 -6 24 -2" />
+          </svg>
+          <figcaption><b>Chicken piece</b><span>pan-chicken with pan-chicken-sheen: ayam kecap</span></figcaption>
+        </figure>
+        <figure>
+          <svg class="pan-drawing" aria-hidden="true" viewBox="0 0 120 90">
+            <g transform="translate(60 45)">
+              <rect x="-34" y="-13" width="68" height="26" rx="4" fill="#f6efd8" stroke="#b0a47c" stroke-width="1.6" />
+              <circle cx="-14" cy="0" r="3.4" fill="#d9cba6" />
+              <circle cx="8" cy="-4" r="3" fill="#d9cba6" />
+              <circle cx="22" cy="4" r="2.8" fill="#d9cba6" />
+            </g>
+          </svg>
+          <figcaption><b>Tempeh slice</b><span>tempeh-slice symbol: bean flecks in a pale slab</span></figcaption>
+        </figure>
+        <figure>
+          <svg class="pan-drawing" aria-hidden="true" viewBox="0 0 120 90">
+            <circle class="pan-garlic" cx="30" cy="45" r="12" />
+            <ellipse class="pan-shallot" cx="62" cy="45" rx="15" ry="9" />
+            <ellipse class="pan-chili" cx="92" cy="45" rx="13" ry="5" />
+          </svg>
+          <figcaption><b>Aromatics</b><span>pan-garlic, pan-shallot, pan-chili: the counted slices</span></figcaption>
+        </figure>
+        <figure>
+          <svg class="pan-drawing" aria-hidden="true" viewBox="0 0 120 90">
+            <rect class="pan-oil" x="10" y="24" width="100" height="14" rx="7" />
+            <rect class="pan-kecap" x="10" y="52" width="100" height="14" rx="7" />
+          </svg>
+          <figcaption><b>Oil and kecap</b><span>pan-oil and pan-kecap: a film, never a heap</span></figcaption>
+        </figure>
+      </div>
+    </main>
+  </body>
+</html>

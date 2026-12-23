@@ -518,6 +518,26 @@ h2 .permalink:focus-visible {
   stroke: #4f6b32;
   stroke-width: 1.5;
 }
+/* The other heaped dishes carry their own colour on the same shape: the tempeh fried
+   golden, the chicken in its kecap, the omelette set. Same mound, the food's own tone. */
+.pan-drawing .pan-tempeh-mound,
+.plate-drawing .pan-tempeh-mound {
+  fill: #c98f4a;
+  stroke: #8a5f2a;
+  stroke-width: 1.5;
+}
+.pan-drawing .pan-chicken-mound,
+.plate-drawing .pan-chicken-mound {
+  fill: #b5651d;
+  stroke: #7a4313;
+  stroke-width: 1.5;
+}
+.pan-drawing .pan-egg-mound,
+.plate-drawing .pan-egg-mound {
+  fill: #f0b429;
+  stroke: #b07c1c;
+  stroke-width: 1.5;
+}
 .pan-top .pan-sauce-drizzle {
   fill: none;
   stroke: #4a2c17;
@@ -942,6 +962,12 @@ h2 .permalink:focus-visible {
    not scoped to a vessel class: a step frame carries the pot, the pan or both, and a style
    that matches only one of those combinations leaves the shape to the browser default,
    which is solid black. That is what turned the garlic and the water into black blocks. */
+.pan-greens {
+  fill: #a8c47a;
+  stroke: #4f6b32;
+  stroke-width: 1.5;
+}
+
 .pan-garlic {
   fill: #f6efd8;
   stroke: #b0a47c;
@@ -1211,6 +1237,69 @@ h2 .permalink:focus-visible {
   stroke: #fdfbf2;
   stroke-width: 2.4;
 }
+
+/* == the drawing vocabulary: start ==
+   One shape per ingredient, drawn once and reused. A recipe copies these into its own
+   defs and places them with <use>, the same way it already copies a texture pattern, so
+   the chicken in one page is the chicken in the next. docs/drawings.html is the sheet. */
+#chicken-piece path {
+  fill: #b5651d;
+  stroke: #7a4313;
+  stroke-width: 1.4;
+}
+#chicken-piece .piece-sheen {
+  fill: none;
+  stroke: #d9924f;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+#spinach-leaf path {
+  fill: #a8c47a;
+  stroke: #4f6b32;
+  stroke-width: 1.2;
+}
+#spinach-leaf .leaf-rib {
+  fill: none;
+  stroke: #4f6b32;
+  stroke-width: 1.1;
+}
+#spinach-stem path {
+  fill: none;
+  stroke: #7ea152;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+#tempeh-slice rect {
+  fill: #f6efd8;
+  stroke: #b0a47c;
+  stroke-width: 1.2;
+}
+#tempeh-slice .bean-fleck {
+  fill: #d9cba6;
+}
+.pan-chicken {
+  fill: #b5651d;
+  stroke: #7a4313;
+  stroke-width: 1.4;
+}
+.pan-chicken-sheen {
+  fill: none;
+  stroke: #d9924f;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.pan-leaf {
+  fill: #a8c47a;
+  stroke: #4f6b32;
+  stroke-width: 1.2;
+}
+.pan-stem {
+  fill: none;
+  stroke: #7ea152;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+/* == the drawing vocabulary: end == */
 
 /* The bowl: the third vessel a parallel-thread recipe needs, drawn the way the pot is */
 .bowl-body,
