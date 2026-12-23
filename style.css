@@ -1282,6 +1282,17 @@ h2 .permalink:focus-visible {
   stroke: #7a4313;
   stroke-width: 1.4;
 }
+.pan-chicken-bone {
+  fill: none;
+  stroke: #efe6cf;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+circle.pan-chicken-bone {
+  fill: #f6efd8;
+  stroke: #b0a47c;
+  stroke-width: 1;
+}
 .pan-chicken-sheen {
   fill: none;
   stroke: #d9924f;
