@@ -31,7 +31,7 @@ jobs:
         run: |
           mkdir -p public
           cp -R ./*.html ./*.css ./*.js ./images ./indomie ./docs ./assets public/ 2>/dev/null || true
-          for d in aglio-e-olio harira minestrone nasi-goreng pho tom-yum tumis-kangkung vichyssoise chocolate-chart leftovers telur-dadar oseng-tempe; do
+          for d in aglio-e-olio harira minestrone nasi-goreng pho tom-yum tumis-kangkung vichyssoise chocolate-chart leftovers telur-dadar oseng-tempe nasi-ayam-sayur; do
             cp -R "./$d" public/
           done
       - name: Upload the site
