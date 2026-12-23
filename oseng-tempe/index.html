@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Oseng tempe: the customizable recipe box</title>
+    <link rel="stylesheet" href="../indomie/tangle/lib/TangleKit.css" />
+    <link rel="stylesheet" href="../style.css?v=f58207e010" />
+  </head>
+  <body>
+    <main id="recipe-box">
+      <p class="crumbs"><a href="../">&larr; All recipe boxes</a></p>
+      <header>
+        <p class="eyebrow">tangle edition &middot; drag the blue numbers</p>
+        <h1>Oseng tempe: the customizable recipe box</h1>
+        <p class="lede">
+          Tempeh fried golden, then tossed with shallot, garlic, chili and kecap
+          manis. Drag any blue number left or right, or tap a blue flag to flip
+          it, and the card rewrites itself. Read left to right: the cooking
+          threads run in parallel and merge as steps come together.
+        </p>
+      </header>
+
+      <section class="config">
+                <h2 id="configuration">
+          Configuration<button
+            class="permalink"
+            type="button"
+            data-section="configuration"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p class="sentence">
+          Cooking
+          <span class="TKAdjustableNumber" data-var="portions" data-min="1" data-max="4" data-step="1" data-format="%d"></span>
+          <span class="TKSingularPlural" data-var="portions"><span>portion</span><span>portions</span></span>
+          of oseng tempe (<span data-var="tempehG" data-format="%d"></span>&nbsp;g tempeh),
+          <span class="TKAdjustableNumber" data-var="kecapTbsp" data-min="0" data-max="3" data-step="1" data-format="%d"></span>
+          tbsp kecap manis, chili level
+          <span class="TKAdjustableNumber" data-var="chili" data-min="0" data-max="3" data-step="1" data-format="%d"></span>
+          (<span data-var="chiliText"></span>). Rice:
+          <span class="TKFlag" data-var="withRice"></span>.
+        </p>
+      </section>
+
+      <section>
+                <h2 id="the-card">
+          The card<button
+            class="permalink"
+            type="button"
+            data-section="the-card"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <section class="recipe-scroll">
+          <table class="card" aria-label="Oseng tempe parallel-thread recipe box">
+            <colgroup>
+              <col class="ingredient-column" />
+              <col class="action-column" />
+              <col class="action-column" />
+              <col class="mix-column" />
+              <col class="plate-column" />
+              <col class="serve-column" />
+            </colgroup>
+            <tbody>
+              <tr class="card-title">
+                <td colspan="6">
+                  Oseng tempe<span class="TKIf" data-var="withRice"> with rice</span>
+                  (<span data-var="portions" data-format="%d"></span>
+                  <span class="TKSingularPlural" data-var="portions"><span>portion</span><span>portions</span></span>)
+                </td>
+              </tr>
+              <tr class="card-lede">
+                <td colspan="6">
+                  Slice the tempeh while the oil heats: the slicing is the slow
+                  part and the frying is fast. The threads meet in the pan, about
+                  <span data-var="cookMin" data-format="%d"></span> minutes in.
+                </td>
+              </tr>
+              <tr>
+                <td><span data-var="tempehG" data-format="%d"></span> g tempeh</td>
+                <td>slice into thin slabs, about 1 cm</td>
+                <td>fry in the oil until golden on both sides</td>
+                <td rowspan="2">add the aromatics, then the kecap and a splash of water, and toss until the tempeh is glazed</td>
+                <td class="plate-cell" rowspan="3">spoon over rice</td>
+                <td class="serve-cell" rowspan="3">eat hot; it is good cold the next day, kept cold</td>
+              </tr>
+              <tr>
+                <td><span data-var="shallots" data-format="%d"></span> shallots, <span data-var="garlic" data-format="%d"></span> garlic cloves<span class="TKIf" data-var="hasChili">, <span data-var="chiliTotal" data-format="%d"></span> chilies</span></td>
+                <td>slice thinly</td>
+                <td>into the pan after the tempeh comes out</td>
+              </tr>
+              <tr>
+                <td><span data-var="kecapTbsp" data-format="%d"></span> tbsp kecap manis and <span data-var="oilTbsp" data-format="%d"></span> tbsp oil</td>
+                <td>measure the kecap first</td>
+                <td>kecap in last, off the heat for a moment so it does not burn</td>
+                <td>toss once more to coat</td>
+              </tr>
+              <tr class="TKIf" data-var="withRice">
+                <td>rice, <span data-var="riceG" data-format="%d"></span> g dry per portion</td>
+                <td>rinse, then cook while the tempeh fries</td>
+                <td colspan="2">the rice thread is the timing one: start it first</td>
+              </tr>
+              <tr class="card-foot">
+                <td colspan="6">
+                  Critical path: the kecap. It is sweet and burns in seconds, so
+                  it goes in at the end, with the pan pulled off the heat.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+
+      <section>
+                <h2 id="the-pan">
+          The pan<button
+            class="permalink"
+            type="button"
+            data-section="the-pan"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <div class="drawing-box">
+          <div>
+            <svg class="drawing pan-drawing" viewBox="0 0 340 190" role="img" aria-labelledby="p1-title" data-reads="panCm oilMl slabMarks sliceMarks chiliTotal hasChili">
+              <title id="p1-title">The pan from the side, with the tempeh, the aromatics and the chilli the page counts</title>
+              <clipPath id="p1-in"><path d="M30 92 H310 L282 160 H58 Z" /></clipPath>
+              <g clip-path="url(#p1-in)">
+                <rect class="pan-oil" x="0" y="150" width="340" height="8" /><rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="1" x="259.3" y="139.5" width="22" height="8" rx="2" transform="rotate(-25.0 270.3 143.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="2" x="235.9" y="144.2" width="22" height="8" rx="2" transform="rotate(-8.0 246.9 148.2)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="3" x="197.3" y="147.2" width="22" height="8" rx="2" transform="rotate(9.0 208.3 151.2)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="4" x="151.1" y="148.0" width="22" height="8" rx="2" transform="rotate(-24.0 162.1 152.0)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="5" x="106.4" y="146.4" width="22" height="8" rx="2" transform="rotate(-7.0 117.4 150.4)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="6" x="72.2" y="142.8" width="22" height="8" rx="2" transform="rotate(10.0 83.2 146.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="7" x="55.2" y="137.8" width="22" height="8" rx="2" transform="rotate(-23.0 66.2 141.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="8" x="58.7" y="132.5" width="22" height="8" rx="2" transform="rotate(-6.0 69.7 136.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="9" x="82.1" y="127.8" width="22" height="8" rx="2" transform="rotate(11.0 93.1 131.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="10" x="120.7" y="124.8" width="22" height="8" rx="2" transform="rotate(-22.0 131.7 128.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="11" x="166.9" y="124.0" width="22" height="8" rx="2" transform="rotate(-5.0 177.9 128.0)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="12" x="211.6" y="125.6" width="22" height="8" rx="2" transform="rotate(12.0 222.6 129.6)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="13" x="245.8" y="129.2" width="22" height="8" rx="2" transform="rotate(-21.0 256.8 133.2)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="14" x="262.8" y="134.2" width="22" height="8" rx="2" transform="rotate(-4.0 273.8 138.2)" /><circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="1" cx="242.7" cy="147.1" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="2" cx="213.7" cy="149.8" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="3" cx="178.1" cy="151.0" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="4" cx="141.3" cy="150.5" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="5" cx="108.8" cy="148.4" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="6" cx="85.7" cy="145.1" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="7" cx="75.3" cy="140.9" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="8" cx="79.5" cy="136.7" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="9" cx="97.3" cy="132.9" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="10" cx="126.3" cy="130.2" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="11" cx="161.9" cy="129.0" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="12" cx="198.7" cy="129.5" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="13" cx="231.2" cy="131.6" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="14" cx="254.3" cy="134.9" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="15" cx="264.7" cy="139.1" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="16" cx="260.5" cy="143.3" r="3.4" /><ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="1" cx="210.8" cy="148.0" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="2" cx="142.2" cy="148.6" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="3" cx="89.8" cy="144.1" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="4" cx="84.4" cy="137.2" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="5" cx="129.2" cy="132.0" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="6" cx="197.8" cy="131.4" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="7" cx="250.2" cy="135.9" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="8" cx="255.6" cy="142.8" rx="4" ry="1.6" />
+              </g>
+              <path class="pan-rim" d="M30 92 H310" />
+              <path class="pan-wall" d="M30 92 L58 160 H282 L310 92" />
+              <rect class="pan-handle" x="308" y="86" width="28" height="10" rx="5" />
+            </svg>
+          </div>
+          <div>
+            <svg class="drawing pan-drawing pan-top" viewBox="0 0 340 190" role="img" aria-labelledby="p1t-title" data-reads="panView panCm oilMl slabMarks sliceMarks chiliTotal hasChili">
+              <title id="p1t-title">The pan from above, with the tempeh, the aromatics and the chilli the page counts from above</title>
+              <circle class="pan-oil-wash" cx="95" cy="95" r="62" /><rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="1" x="124.2" y="101.6" width="18" height="8" rx="2" transform="rotate(-35 133.2 105.6)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="2" x="115.3" y="115.5" width="18" height="8" rx="2" transform="rotate(-12 124.3 119.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="3" x="100.6" y="124.5" width="18" height="8" rx="2" transform="rotate(11 109.6 128.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="4" x="83.0" y="126.9" width="18" height="8" rx="2" transform="rotate(34 92.0 130.9)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="5" x="66.0" y="122.2" width="18" height="8" rx="2" transform="rotate(-13 75.0 126.2)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="6" x="52.9" y="111.3" width="18" height="8" rx="2" transform="rotate(10 61.9 115.3)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="7" x="46.4" y="96.3" width="18" height="8" rx="2" transform="rotate(33 55.4 100.3)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="8" x="47.8" y="80.4" width="18" height="8" rx="2" transform="rotate(-14 56.8 84.4)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="9" x="56.7" y="66.5" width="18" height="8" rx="2" transform="rotate(9 65.7 70.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="10" x="71.4" y="57.5" width="18" height="8" rx="2" transform="rotate(32 80.4 61.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="11" x="89.0" y="55.1" width="18" height="8" rx="2" transform="rotate(-15 98.0 59.1)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="12" x="106.0" y="59.8" width="18" height="8" rx="2" transform="rotate(8 115.0 63.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="13" x="119.1" y="70.7" width="18" height="8" rx="2" transform="rotate(31 128.1 74.7)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="14" x="125.6" y="85.7" width="18" height="8" rx="2" transform="rotate(-16 134.6 89.7)" /><circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="1" cx="128.7" cy="120.8" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="2" cx="115.2" cy="130.5" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="3" cx="98.8" cy="134.9" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="4" cx="81.7" cy="133.1" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="5" cx="66.7" cy="125.6" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="6" cx="55.9" cy="113.4" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="7" cx="51.2" cy="98.4" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="8" cx="53.1" cy="82.9" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="9" cx="61.3" cy="69.2" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="10" cx="74.8" cy="59.5" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="11" cx="91.2" cy="55.1" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="12" cx="108.3" cy="56.9" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="13" cx="123.3" cy="64.4" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="14" cx="134.1" cy="76.6" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="15" cx="138.8" cy="91.6" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="16" cx="136.9" cy="107.1" r="3.4" /><ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="1" cx="114.1" cy="128.9" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="2" cx="82.0" cy="131.1" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="3" cx="57.6" cy="112.2" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="4" cx="55.1" cy="83.2" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="5" cx="75.9" cy="61.1" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="6" cx="108.0" cy="58.9" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="7" cx="132.4" cy="77.8" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="8" cx="134.9" cy="106.8" rx="4" ry="1.6" />
+              <rect class="pan-handle" x="155" y="89" width="30" height="12" rx="6" />
+              <circle class="pan-rim-ring" cx="95" cy="95" r="62" />
+            </svg>
+          </div>
+        </div>
+        <ul class="pan-legend">
+          <li>
+            <svg class="legend-swatch pan-drawing pan-top" viewBox="0 0 18 12" aria-hidden="true" focusable="false">
+              <rect class="pan-oil" x="1" y="4" width="16" height="4" rx="2" />
+            </svg>
+            <span data-var="oilMl" data-format="%d"></span> ml oil
+          </li>
+          <li>
+            <svg class="legend-swatch pan-drawing pan-top" viewBox="0 0 18 12" aria-hidden="true" focusable="false">
+              <rect class="pan-garlic" x="3" y="3" width="12" height="6" rx="2" />
+            </svg>
+            the tempeh, sliced
+          </li>
+          <li class="TKIf" data-var="hasChili">
+            <svg class="legend-swatch pan-drawing pan-top" viewBox="0 0 18 12" aria-hidden="true" focusable="false">
+              <ellipse class="pan-chili" cx="9" cy="6" rx="7" ry="2.4" />
+            </svg>
+            <span data-var="chiliText"></span> of chilli
+          </li>
+        </ul>
+        <p class="pan-note">
+          The pan is <span data-var="panText"></span> across, the size this page
+          assumes for one portion. The oil is a film in the pan, not a level in
+          it, so the drawing claims no share of the pan: it shows the
+          <span data-var="oilMl" data-format="%d"></span> ml of oil and the
+          tempeh and aromatics the card gives, drawn as a handful of pieces
+          rather than a count.
+        </p>
+      </section>
+
+      <section>
+                <h2 id="the-steps">
+          The steps<button
+            class="permalink"
+            type="button"
+            data-section="the-steps"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p class="method-note">
+          One frame per step, two views each. Step 1 is the bowl, steps 2 to 5
+          the pan, and the last step is the plate. The pieces are a picture of
+          the cut, not a count: the card says how much tempeh and how many
+          shallots.
+        </p>
+        <ol class="pan-steps">
+          <li class="pan-step">
+            <h3 class="step-heading">Step 1 of <span data-var="lastStep" data-format="%d"></span>: the tempeh sliced</h3>
+            <div class="drawing-box step-views">
+              <div class="step-view">
+                <svg class="drawing bowl-drawing" viewBox="86 76 172 92" role="img" aria-labelledby="o1-title" data-reads="slabMarks">
+              <title id="o1-title">The bowl at step 1, with the sliced tempeh</title>
+              <clipPath id="o1-bowl-in"><path d="M104 92 V98 q0 60 66 60 q66 0 66 -60 V92 Z" /></clipPath>
+              <rect x="100" y="92" width="140" height="70" fill="#f6efdd" clip-path="url(#o1-bowl-in)" />
+              <g clip-path="url(#o1-bowl-in)">
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="1" x="259.3" y="139.5" width="22" height="8" rx="2" transform="rotate(-25.0 270.3 143.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="2" x="235.9" y="144.2" width="22" height="8" rx="2" transform="rotate(-8.0 246.9 148.2)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="3" x="197.3" y="147.2" width="22" height="8" rx="2" transform="rotate(9.0 208.3 151.2)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="4" x="151.1" y="148.0" width="22" height="8" rx="2" transform="rotate(-24.0 162.1 152.0)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="5" x="106.4" y="146.4" width="22" height="8" rx="2" transform="rotate(-7.0 117.4 150.4)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="6" x="72.2" y="142.8" width="22" height="8" rx="2" transform="rotate(10.0 83.2 146.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="7" x="55.2" y="137.8" width="22" height="8" rx="2" transform="rotate(-23.0 66.2 141.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="8" x="58.7" y="132.5" width="22" height="8" rx="2" transform="rotate(-6.0 69.7 136.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="9" x="82.1" y="127.8" width="22" height="8" rx="2" transform="rotate(11.0 93.1 131.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="10" x="120.7" y="124.8" width="22" height="8" rx="2" transform="rotate(-22.0 131.7 128.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="11" x="166.9" y="124.0" width="22" height="8" rx="2" transform="rotate(-5.0 177.9 128.0)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="12" x="211.6" y="125.6" width="22" height="8" rx="2" transform="rotate(12.0 222.6 129.6)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="13" x="245.8" y="129.2" width="22" height="8" rx="2" transform="rotate(-21.0 256.8 133.2)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="14" x="262.8" y="134.2" width="22" height="8" rx="2" transform="rotate(-4.0 273.8 138.2)" />
+              </g>
+              <path class="bowl-body" d="M104 92 V98 q0 60 66 60 q66 0 66 -60 V92" />
+              <path class="bowl-rim" d="M96 92 H248" />
+            </svg>
+              </div>
+              <div class="step-view">
+                <svg class="drawing bowl-drawing pan-top" viewBox="86 8 168 176" role="img" aria-labelledby="o1t-title" data-reads="slabMarks">
+              <title id="o1t-title">The bowl at step 1, with the sliced tempeh from above</title>
+              <clipPath id="o1-bowl-top-in"><circle cx="170" cy="95" r="72" /></clipPath>
+              <circle class="bowl-rim" cx="170" cy="95" r="72" />
+              <circle cx="170" cy="95" r="64" fill="#f6efdd" />
+              <g clip-path="url(#o1-bowl-top-in)">
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="1" x="124.2" y="101.6" width="18" height="8" rx="2" transform="rotate(-35 133.2 105.6)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="2" x="115.3" y="115.5" width="18" height="8" rx="2" transform="rotate(-12 124.3 119.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="3" x="100.6" y="124.5" width="18" height="8" rx="2" transform="rotate(11 109.6 128.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="4" x="83.0" y="126.9" width="18" height="8" rx="2" transform="rotate(34 92.0 130.9)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="5" x="66.0" y="122.2" width="18" height="8" rx="2" transform="rotate(-13 75.0 126.2)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="6" x="52.9" y="111.3" width="18" height="8" rx="2" transform="rotate(10 61.9 115.3)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="7" x="46.4" y="96.3" width="18" height="8" rx="2" transform="rotate(33 55.4 100.3)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="8" x="47.8" y="80.4" width="18" height="8" rx="2" transform="rotate(-14 56.8 84.4)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="9" x="56.7" y="66.5" width="18" height="8" rx="2" transform="rotate(9 65.7 70.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="10" x="71.4" y="57.5" width="18" height="8" rx="2" transform="rotate(32 80.4 61.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="11" x="89.0" y="55.1" width="18" height="8" rx="2" transform="rotate(-15 98.0 59.1)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="12" x="106.0" y="59.8" width="18" height="8" rx="2" transform="rotate(8 115.0 63.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="13" x="119.1" y="70.7" width="18" height="8" rx="2" transform="rotate(31 128.1 74.7)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="14" x="125.6" y="85.7" width="18" height="8" rx="2" transform="rotate(-16 134.6 89.7)" />
+              </g>
+            </svg>
+              </div>
+            </div>
+          </li>
+          <li class="pan-step">
+            <h3 class="step-heading">Step 2 of <span data-var="lastStep" data-format="%d"></span>: the tempeh fried golden</h3>
+            <div class="drawing-box step-views">
+              <div class="step-view">
+                <svg class="drawing pan-drawing" viewBox="0 0 340 190" role="img" aria-labelledby="o2-title" data-reads="oilMl slabMarks">
+              <title id="o2-title">The pan at step 2, the tempeh in the oil</title>
+              <clipPath id="o2-in"><path d="M30 92 H310 L282 160 H58 Z" /></clipPath>
+              <g clip-path="url(#o2-in)">
+                <rect class="pan-oil" x="0" y="150" width="340" height="8" /><rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="1" x="259.3" y="139.5" width="22" height="8" rx="2" transform="rotate(-25.0 270.3 143.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="2" x="235.9" y="144.2" width="22" height="8" rx="2" transform="rotate(-8.0 246.9 148.2)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="3" x="197.3" y="147.2" width="22" height="8" rx="2" transform="rotate(9.0 208.3 151.2)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="4" x="151.1" y="148.0" width="22" height="8" rx="2" transform="rotate(-24.0 162.1 152.0)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="5" x="106.4" y="146.4" width="22" height="8" rx="2" transform="rotate(-7.0 117.4 150.4)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="6" x="72.2" y="142.8" width="22" height="8" rx="2" transform="rotate(10.0 83.2 146.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="7" x="55.2" y="137.8" width="22" height="8" rx="2" transform="rotate(-23.0 66.2 141.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="8" x="58.7" y="132.5" width="22" height="8" rx="2" transform="rotate(-6.0 69.7 136.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="9" x="82.1" y="127.8" width="22" height="8" rx="2" transform="rotate(11.0 93.1 131.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="10" x="120.7" y="124.8" width="22" height="8" rx="2" transform="rotate(-22.0 131.7 128.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="11" x="166.9" y="124.0" width="22" height="8" rx="2" transform="rotate(-5.0 177.9 128.0)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="12" x="211.6" y="125.6" width="22" height="8" rx="2" transform="rotate(12.0 222.6 129.6)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="13" x="245.8" y="129.2" width="22" height="8" rx="2" transform="rotate(-21.0 256.8 133.2)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="14" x="262.8" y="134.2" width="22" height="8" rx="2" transform="rotate(-4.0 273.8 138.2)" />
+              </g>
+              <path class="pan-rim" d="M30 92 H310" />
+              <path class="pan-wall" d="M30 92 L58 160 H282 L310 92" />
+              <rect class="pan-handle" x="308" y="86" width="28" height="10" rx="5" />
+            </svg>
+              </div>
+              <div class="step-view">
+                <svg class="drawing pan-drawing pan-top" viewBox="0 0 340 190" role="img" aria-labelledby="o2t-title" data-reads="oilMl slabMarks">
+              <title id="o2t-title">The pan at step 2, the tempeh in the oil from above</title>
+              <circle class="pan-oil-wash" cx="95" cy="95" r="62" /><rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="1" x="124.2" y="101.6" width="18" height="8" rx="2" transform="rotate(-35 133.2 105.6)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="2" x="115.3" y="115.5" width="18" height="8" rx="2" transform="rotate(-12 124.3 119.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="3" x="100.6" y="124.5" width="18" height="8" rx="2" transform="rotate(11 109.6 128.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="4" x="83.0" y="126.9" width="18" height="8" rx="2" transform="rotate(34 92.0 130.9)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="5" x="66.0" y="122.2" width="18" height="8" rx="2" transform="rotate(-13 75.0 126.2)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="6" x="52.9" y="111.3" width="18" height="8" rx="2" transform="rotate(10 61.9 115.3)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="7" x="46.4" y="96.3" width="18" height="8" rx="2" transform="rotate(33 55.4 100.3)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="8" x="47.8" y="80.4" width="18" height="8" rx="2" transform="rotate(-14 56.8 84.4)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="9" x="56.7" y="66.5" width="18" height="8" rx="2" transform="rotate(9 65.7 70.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="10" x="71.4" y="57.5" width="18" height="8" rx="2" transform="rotate(32 80.4 61.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="11" x="89.0" y="55.1" width="18" height="8" rx="2" transform="rotate(-15 98.0 59.1)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="12" x="106.0" y="59.8" width="18" height="8" rx="2" transform="rotate(8 115.0 63.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="13" x="119.1" y="70.7" width="18" height="8" rx="2" transform="rotate(31 128.1 74.7)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="14" x="125.6" y="85.7" width="18" height="8" rx="2" transform="rotate(-16 134.6 89.7)" />
+              <rect class="pan-handle" x="155" y="89" width="30" height="12" rx="6" />
+              <circle class="pan-rim-ring" cx="95" cy="95" r="62" />
+            </svg>
+              </div>
+            </div>
+          </li>
+          <li class="pan-step">
+            <h3 class="step-heading">Step 3 of <span data-var="lastStep" data-format="%d"></span>: the aromatics in</h3>
+            <div class="drawing-box step-views">
+              <div class="step-view">
+                <svg class="drawing pan-drawing" viewBox="0 0 340 190" role="img" aria-labelledby="o3-title" data-reads="oilMl slabMarks sliceMarks chiliTotal hasChili">
+              <title id="o3-title">The pan at step 3, the aromatics in</title>
+              <clipPath id="o3-in"><path d="M30 92 H310 L282 160 H58 Z" /></clipPath>
+              <g clip-path="url(#o3-in)">
+                <rect class="pan-oil" x="0" y="150" width="340" height="8" /><rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="1" x="259.3" y="139.5" width="22" height="8" rx="2" transform="rotate(-25.0 270.3 143.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="2" x="235.9" y="144.2" width="22" height="8" rx="2" transform="rotate(-8.0 246.9 148.2)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="3" x="197.3" y="147.2" width="22" height="8" rx="2" transform="rotate(9.0 208.3 151.2)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="4" x="151.1" y="148.0" width="22" height="8" rx="2" transform="rotate(-24.0 162.1 152.0)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="5" x="106.4" y="146.4" width="22" height="8" rx="2" transform="rotate(-7.0 117.4 150.4)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="6" x="72.2" y="142.8" width="22" height="8" rx="2" transform="rotate(10.0 83.2 146.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="7" x="55.2" y="137.8" width="22" height="8" rx="2" transform="rotate(-23.0 66.2 141.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="8" x="58.7" y="132.5" width="22" height="8" rx="2" transform="rotate(-6.0 69.7 136.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="9" x="82.1" y="127.8" width="22" height="8" rx="2" transform="rotate(11.0 93.1 131.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="10" x="120.7" y="124.8" width="22" height="8" rx="2" transform="rotate(-22.0 131.7 128.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="11" x="166.9" y="124.0" width="22" height="8" rx="2" transform="rotate(-5.0 177.9 128.0)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="12" x="211.6" y="125.6" width="22" height="8" rx="2" transform="rotate(12.0 222.6 129.6)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="13" x="245.8" y="129.2" width="22" height="8" rx="2" transform="rotate(-21.0 256.8 133.2)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="14" x="262.8" y="134.2" width="22" height="8" rx="2" transform="rotate(-4.0 273.8 138.2)" /><circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="1" cx="242.7" cy="147.1" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="2" cx="213.7" cy="149.8" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="3" cx="178.1" cy="151.0" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="4" cx="141.3" cy="150.5" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="5" cx="108.8" cy="148.4" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="6" cx="85.7" cy="145.1" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="7" cx="75.3" cy="140.9" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="8" cx="79.5" cy="136.7" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="9" cx="97.3" cy="132.9" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="10" cx="126.3" cy="130.2" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="11" cx="161.9" cy="129.0" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="12" cx="198.7" cy="129.5" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="13" cx="231.2" cy="131.6" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="14" cx="254.3" cy="134.9" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="15" cx="264.7" cy="139.1" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="16" cx="260.5" cy="143.3" r="3.4" /><ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="1" cx="210.8" cy="148.0" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="2" cx="142.2" cy="148.6" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="3" cx="89.8" cy="144.1" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="4" cx="84.4" cy="137.2" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="5" cx="129.2" cy="132.0" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="6" cx="197.8" cy="131.4" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="7" cx="250.2" cy="135.9" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="8" cx="255.6" cy="142.8" rx="4" ry="1.6" />
+              </g>
+              <path class="pan-rim" d="M30 92 H310" />
+              <path class="pan-wall" d="M30 92 L58 160 H282 L310 92" />
+              <rect class="pan-handle" x="308" y="86" width="28" height="10" rx="5" />
+            </svg>
+              </div>
+              <div class="step-view">
+                <svg class="drawing pan-drawing pan-top" viewBox="0 0 340 190" role="img" aria-labelledby="o3t-title" data-reads="oilMl slabMarks sliceMarks chiliTotal hasChili">
+              <title id="o3t-title">The pan at step 3, the aromatics in from above</title>
+              <circle class="pan-oil-wash" cx="95" cy="95" r="62" /><rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="1" x="124.2" y="101.6" width="18" height="8" rx="2" transform="rotate(-35 133.2 105.6)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="2" x="115.3" y="115.5" width="18" height="8" rx="2" transform="rotate(-12 124.3 119.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="3" x="100.6" y="124.5" width="18" height="8" rx="2" transform="rotate(11 109.6 128.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="4" x="83.0" y="126.9" width="18" height="8" rx="2" transform="rotate(34 92.0 130.9)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="5" x="66.0" y="122.2" width="18" height="8" rx="2" transform="rotate(-13 75.0 126.2)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="6" x="52.9" y="111.3" width="18" height="8" rx="2" transform="rotate(10 61.9 115.3)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="7" x="46.4" y="96.3" width="18" height="8" rx="2" transform="rotate(33 55.4 100.3)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="8" x="47.8" y="80.4" width="18" height="8" rx="2" transform="rotate(-14 56.8 84.4)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="9" x="56.7" y="66.5" width="18" height="8" rx="2" transform="rotate(9 65.7 70.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="10" x="71.4" y="57.5" width="18" height="8" rx="2" transform="rotate(32 80.4 61.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="11" x="89.0" y="55.1" width="18" height="8" rx="2" transform="rotate(-15 98.0 59.1)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="12" x="106.0" y="59.8" width="18" height="8" rx="2" transform="rotate(8 115.0 63.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="13" x="119.1" y="70.7" width="18" height="8" rx="2" transform="rotate(31 128.1 74.7)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="14" x="125.6" y="85.7" width="18" height="8" rx="2" transform="rotate(-16 134.6 89.7)" /><circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="1" cx="128.7" cy="120.8" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="2" cx="115.2" cy="130.5" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="3" cx="98.8" cy="134.9" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="4" cx="81.7" cy="133.1" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="5" cx="66.7" cy="125.6" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="6" cx="55.9" cy="113.4" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="7" cx="51.2" cy="98.4" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="8" cx="53.1" cy="82.9" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="9" cx="61.3" cy="69.2" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="10" cx="74.8" cy="59.5" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="11" cx="91.2" cy="55.1" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="12" cx="108.3" cy="56.9" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="13" cx="123.3" cy="64.4" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="14" cx="134.1" cy="76.6" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="15" cx="138.8" cy="91.6" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="16" cx="136.9" cy="107.1" r="3.4" /><ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="1" cx="114.1" cy="128.9" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="2" cx="82.0" cy="131.1" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="3" cx="57.6" cy="112.2" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="4" cx="55.1" cy="83.2" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="5" cx="75.9" cy="61.1" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="6" cx="108.0" cy="58.9" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="7" cx="132.4" cy="77.8" rx="4" ry="1.6" />
+                <ellipse class="pan-chili TKSvgCount" data-var="chiliTotal" data-index="8" cx="134.9" cy="106.8" rx="4" ry="1.6" />
+              <rect class="pan-handle" x="155" y="89" width="30" height="12" rx="6" />
+              <circle class="pan-rim-ring" cx="95" cy="95" r="62" />
+            </svg>
+              </div>
+            </div>
+          </li>
+          <li class="pan-step">
+            <h3 class="step-heading">Step 4 of <span data-var="lastStep" data-format="%d"></span>: the kecap and a splash of water</h3>
+            <div class="drawing-box step-views">
+              <div class="step-view">
+                <svg class="drawing pan-drawing" viewBox="0 0 340 190" role="img" aria-labelledby="o4-title" data-reads="oilMl kecapTbsp slabMarks sliceMarks">
+              <title id="o4-title">The pan at step 4, the kecap in</title>
+              <clipPath id="o4-in"><path d="M30 92 H310 L282 160 H58 Z" /></clipPath>
+              <g clip-path="url(#o4-in)">
+                <rect class="pan-oil" x="0" y="150" width="340" height="8" /><rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="1" x="259.3" y="139.5" width="22" height="8" rx="2" transform="rotate(-25.0 270.3 143.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="2" x="235.9" y="144.2" width="22" height="8" rx="2" transform="rotate(-8.0 246.9 148.2)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="3" x="197.3" y="147.2" width="22" height="8" rx="2" transform="rotate(9.0 208.3 151.2)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="4" x="151.1" y="148.0" width="22" height="8" rx="2" transform="rotate(-24.0 162.1 152.0)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="5" x="106.4" y="146.4" width="22" height="8" rx="2" transform="rotate(-7.0 117.4 150.4)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="6" x="72.2" y="142.8" width="22" height="8" rx="2" transform="rotate(10.0 83.2 146.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="7" x="55.2" y="137.8" width="22" height="8" rx="2" transform="rotate(-23.0 66.2 141.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="8" x="58.7" y="132.5" width="22" height="8" rx="2" transform="rotate(-6.0 69.7 136.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="9" x="82.1" y="127.8" width="22" height="8" rx="2" transform="rotate(11.0 93.1 131.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="10" x="120.7" y="124.8" width="22" height="8" rx="2" transform="rotate(-22.0 131.7 128.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="11" x="166.9" y="124.0" width="22" height="8" rx="2" transform="rotate(-5.0 177.9 128.0)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="12" x="211.6" y="125.6" width="22" height="8" rx="2" transform="rotate(12.0 222.6 129.6)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="13" x="245.8" y="129.2" width="22" height="8" rx="2" transform="rotate(-21.0 256.8 133.2)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="14" x="262.8" y="134.2" width="22" height="8" rx="2" transform="rotate(-4.0 273.8 138.2)" /><circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="1" cx="242.7" cy="147.1" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="2" cx="213.7" cy="149.8" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="3" cx="178.1" cy="151.0" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="4" cx="141.3" cy="150.5" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="5" cx="108.8" cy="148.4" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="6" cx="85.7" cy="145.1" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="7" cx="75.3" cy="140.9" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="8" cx="79.5" cy="136.7" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="9" cx="97.3" cy="132.9" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="10" cx="126.3" cy="130.2" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="11" cx="161.9" cy="129.0" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="12" cx="198.7" cy="129.5" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="13" cx="231.2" cy="131.6" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="14" cx="254.3" cy="134.9" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="15" cx="264.7" cy="139.1" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="16" cx="260.5" cy="143.3" r="3.4" />
+              </g>
+              <path class="pan-rim" d="M30 92 H310" />
+              <path class="pan-wall" d="M30 92 L58 160 H282 L310 92" />
+              <rect class="pan-handle" x="308" y="86" width="28" height="10" rx="5" />
+            </svg>
+              </div>
+              <div class="step-view">
+                <svg class="drawing pan-drawing pan-top" viewBox="0 0 340 190" role="img" aria-labelledby="o4t-title" data-reads="oilMl kecapTbsp slabMarks sliceMarks">
+              <title id="o4t-title">The pan at step 4, the kecap in from above</title>
+              <circle class="pan-oil-wash" cx="95" cy="95" r="62" /><rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="1" x="124.2" y="101.6" width="18" height="8" rx="2" transform="rotate(-35 133.2 105.6)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="2" x="115.3" y="115.5" width="18" height="8" rx="2" transform="rotate(-12 124.3 119.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="3" x="100.6" y="124.5" width="18" height="8" rx="2" transform="rotate(11 109.6 128.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="4" x="83.0" y="126.9" width="18" height="8" rx="2" transform="rotate(34 92.0 130.9)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="5" x="66.0" y="122.2" width="18" height="8" rx="2" transform="rotate(-13 75.0 126.2)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="6" x="52.9" y="111.3" width="18" height="8" rx="2" transform="rotate(10 61.9 115.3)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="7" x="46.4" y="96.3" width="18" height="8" rx="2" transform="rotate(33 55.4 100.3)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="8" x="47.8" y="80.4" width="18" height="8" rx="2" transform="rotate(-14 56.8 84.4)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="9" x="56.7" y="66.5" width="18" height="8" rx="2" transform="rotate(9 65.7 70.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="10" x="71.4" y="57.5" width="18" height="8" rx="2" transform="rotate(32 80.4 61.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="11" x="89.0" y="55.1" width="18" height="8" rx="2" transform="rotate(-15 98.0 59.1)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="12" x="106.0" y="59.8" width="18" height="8" rx="2" transform="rotate(8 115.0 63.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="13" x="119.1" y="70.7" width="18" height="8" rx="2" transform="rotate(31 128.1 74.7)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="14" x="125.6" y="85.7" width="18" height="8" rx="2" transform="rotate(-16 134.6 89.7)" /><circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="1" cx="128.7" cy="120.8" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="2" cx="115.2" cy="130.5" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="3" cx="98.8" cy="134.9" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="4" cx="81.7" cy="133.1" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="5" cx="66.7" cy="125.6" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="6" cx="55.9" cy="113.4" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="7" cx="51.2" cy="98.4" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="8" cx="53.1" cy="82.9" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="9" cx="61.3" cy="69.2" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="10" cx="74.8" cy="59.5" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="11" cx="91.2" cy="55.1" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="12" cx="108.3" cy="56.9" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="13" cx="123.3" cy="64.4" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="14" cx="134.1" cy="76.6" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="15" cx="138.8" cy="91.6" r="3.4" />
+                <circle class="pan-garlic TKSvgCount" data-var="sliceMarks" data-index="16" cx="136.9" cy="107.1" r="3.4" />
+              <rect class="pan-handle" x="155" y="89" width="30" height="12" rx="6" />
+              <circle class="pan-rim-ring" cx="95" cy="95" r="62" />
+            </svg>
+              </div>
+            </div>
+          </li>
+          <li class="pan-step">
+            <h3 class="step-heading">Step 5 of <span data-var="lastStep" data-format="%d"></span>: tossed until glazed</h3>
+            <div class="drawing-box step-views">
+              <div class="step-view">
+                <svg class="drawing pan-drawing" viewBox="0 0 340 190" role="img" aria-labelledby="o5-title" data-reads="oilMl slabMarks">
+              <title id="o5-title">The pan at step 5, tossed until glazed</title>
+              <clipPath id="o5-in"><path d="M30 92 H310 L282 160 H58 Z" /></clipPath>
+              <g clip-path="url(#o5-in)">
+                <rect class="pan-oil" x="0" y="150" width="340" height="8" /><rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="1" x="259.3" y="139.5" width="22" height="8" rx="2" transform="rotate(-25.0 270.3 143.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="2" x="235.9" y="144.2" width="22" height="8" rx="2" transform="rotate(-8.0 246.9 148.2)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="3" x="197.3" y="147.2" width="22" height="8" rx="2" transform="rotate(9.0 208.3 151.2)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="4" x="151.1" y="148.0" width="22" height="8" rx="2" transform="rotate(-24.0 162.1 152.0)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="5" x="106.4" y="146.4" width="22" height="8" rx="2" transform="rotate(-7.0 117.4 150.4)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="6" x="72.2" y="142.8" width="22" height="8" rx="2" transform="rotate(10.0 83.2 146.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="7" x="55.2" y="137.8" width="22" height="8" rx="2" transform="rotate(-23.0 66.2 141.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="8" x="58.7" y="132.5" width="22" height="8" rx="2" transform="rotate(-6.0 69.7 136.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="9" x="82.1" y="127.8" width="22" height="8" rx="2" transform="rotate(11.0 93.1 131.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="10" x="120.7" y="124.8" width="22" height="8" rx="2" transform="rotate(-22.0 131.7 128.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="11" x="166.9" y="124.0" width="22" height="8" rx="2" transform="rotate(-5.0 177.9 128.0)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="12" x="211.6" y="125.6" width="22" height="8" rx="2" transform="rotate(12.0 222.6 129.6)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="13" x="245.8" y="129.2" width="22" height="8" rx="2" transform="rotate(-21.0 256.8 133.2)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="14" x="262.8" y="134.2" width="22" height="8" rx="2" transform="rotate(-4.0 273.8 138.2)" />
+              </g>
+              <path class="pan-rim" d="M30 92 H310" />
+              <path class="pan-wall" d="M30 92 L58 160 H282 L310 92" />
+              <rect class="pan-handle" x="308" y="86" width="28" height="10" rx="5" />
+            </svg>
+              </div>
+              <div class="step-view">
+                <svg class="drawing pan-drawing pan-top" viewBox="0 0 340 190" role="img" aria-labelledby="o5t-title" data-reads="oilMl slabMarks">
+              <title id="o5t-title">The pan at step 5, tossed until glazed from above</title>
+              <circle class="pan-oil-wash" cx="95" cy="95" r="62" /><rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="1" x="124.2" y="101.6" width="18" height="8" rx="2" transform="rotate(-35 133.2 105.6)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="2" x="115.3" y="115.5" width="18" height="8" rx="2" transform="rotate(-12 124.3 119.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="3" x="100.6" y="124.5" width="18" height="8" rx="2" transform="rotate(11 109.6 128.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="4" x="83.0" y="126.9" width="18" height="8" rx="2" transform="rotate(34 92.0 130.9)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="5" x="66.0" y="122.2" width="18" height="8" rx="2" transform="rotate(-13 75.0 126.2)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="6" x="52.9" y="111.3" width="18" height="8" rx="2" transform="rotate(10 61.9 115.3)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="7" x="46.4" y="96.3" width="18" height="8" rx="2" transform="rotate(33 55.4 100.3)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="8" x="47.8" y="80.4" width="18" height="8" rx="2" transform="rotate(-14 56.8 84.4)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="9" x="56.7" y="66.5" width="18" height="8" rx="2" transform="rotate(9 65.7 70.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="10" x="71.4" y="57.5" width="18" height="8" rx="2" transform="rotate(32 80.4 61.5)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="11" x="89.0" y="55.1" width="18" height="8" rx="2" transform="rotate(-15 98.0 59.1)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="12" x="106.0" y="59.8" width="18" height="8" rx="2" transform="rotate(8 115.0 63.8)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="13" x="119.1" y="70.7" width="18" height="8" rx="2" transform="rotate(31 128.1 74.7)" />
+                <rect class="pan-garlic TKSvgCount" data-var="slabMarks" data-index="14" x="125.6" y="85.7" width="18" height="8" rx="2" transform="rotate(-16 134.6 89.7)" />
+              <rect class="pan-handle" x="155" y="89" width="30" height="12" rx="6" />
+              <circle class="pan-rim-ring" cx="95" cy="95" r="62" />
+            </svg>
+              </div>
+            </div>
+          </li>
+          <li class="pan-step">
+            <h3 class="step-heading">Step 6 of <span data-var="lastStep" data-format="%d"></span>: onto the plate, with rice</h3>
+            <div class="drawing-box step-views">
+              <div class="step-view">
+                <svg class="drawing plate-drawing" viewBox="0 0 340 190" role="img" aria-labelledby="o6-title" data-reads="plateShare">
+              <title id="o6-title">The plate at step 6, the tempeh on it</title>
+              <ellipse class="plate-rim" cx="170" cy="140" rx="98" ry="20" />
+              <ellipse class="plate-well" cx="170" cy="138" rx="86" ry="14" />
+              <ellipse class="pan-garlic" cx="170" cy="136" rx="62" ry="7" />
+              <path class="plate-front" d="M72 140 Q170 166 268 140" />
+            </svg>
+              </div>
+              <div class="step-view">
+                <svg class="drawing plate-drawing plate-top" viewBox="0 0 340 190" role="img" aria-labelledby="o6t-title" data-reads="plateShare">
+              <title id="o6t-title">The plate at step 6, the tempeh on it from above</title>
+              <circle class="plate-rim" cx="170" cy="95" r="78" />
+              <circle class="plate-well" cx="170" cy="95" r="66" />
+              <circle class="pan-garlic" cx="170" cy="95" r="44" />
+            </svg>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section>
+                <h2 id="what-is-in-the-pan">
+          What is in the pan<button
+            class="permalink"
+            type="button"
+            data-section="what-is-in-the-pan"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <table class="pan-states">
+          <caption>What is in the pan after each step, at the portions and flags above</caption>
+          <thead>
+            <tr><th scope="col">Step</th><th scope="col">In the pan</th></tr>
+          </thead>
+          <tbody>
+            <tr data-step="0"><th scope="row">0</th><td>nothing yet</td></tr>
+            <tr data-step="1"><th scope="row">1</th><td>nothing: the tempeh is sliced in the bowl</td></tr>
+            <tr data-step="2"><th scope="row">2</th><td><span data-var="oilTbsp" data-format="%d"></span> tbsp oil and <span data-var="tempehG" data-format="%d"></span> g of tempeh</td></tr>
+            <tr data-step="3"><th scope="row">3</th><td>the tempeh, plus <span data-var="shallots" data-format="%d"></span> shallots, <span data-var="garlic" data-format="%d"></span> garlic cloves and <span data-var="chiliTotal" data-format="%d"></span> chilies</td></tr>
+            <tr data-step="4"><th scope="row">4</th><td>the same, with <span data-var="kecapTbsp" data-format="%d"></span> tbsp kecap manis and a splash of water</td></tr>
+            <tr data-step="5"><th scope="row">5</th><td>the same, glazed and glossy</td></tr>
+            <tr data-step="6"><th scope="row">6</th><td>nothing: it is on the plate</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+                <h2 id="notes">
+          Notes<button
+            class="permalink"
+            type="button"
+            data-section="notes"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <dl class="output">
+          <dt>Estimated time</dt>
+          <dd>about <span data-var="cookMin" data-format="%d"></span> minutes, plus the rice.</dd>
+          <dt>Output</dt>
+          <dd><span data-var="portions" data-format="%d"></span> <span class="TKSingularPlural" data-var="portions"><span>portion</span><span>portions</span></span>.</dd>
+          <dt>Critical path</dt>
+          <dd>the kecap at the end, and the rice, which needs the longest start.</dd>
+        </dl>
+        <aside aria-label="Tempeh" class="note">
+          <h3>Tempeh</h3>
+          <p>
+            Tempeh is soybean pressed and fermented with a mould, sold as a firm
+            block. It is a protein food like meat: cook it through, keep it cold
+            until you do, and treat what is left over like any cooked protein.
+            White mould on the block is the culture; green or black patches and a
+            sour smell mean it has gone off.
+          </p>
+        </aside>
+        <aside aria-label="Heat" class="note">
+          <h3>Heat</h3>
+          <p>
+            The tempeh needs a hot pan to brown, and the kecap needs a cooler one
+            not to burn. Pull the pan off the heat before the kecap goes in, and
+            put it back only to glaze. These recipes are not kitchen-tested, and a
+            heat setting is exactly what a test would settle.
+          </p>
+        </aside>
+        <aside aria-label="Leftovers" class="note">
+          <h3>Leftovers</h3>
+          <p>
+            It goes into the refrigerator within 2 hours, keeps 3 to 4 days, and
+            is reheated to 165&deg;F. The numbers and the rest of the rules are in
+            <a href="../leftovers/">the leftovers reference</a>.
+          </p>
+        </aside>
+        <aside aria-label="Allergens" class="note">
+          <h3>Allergens</h3>
+          <p>
+            Soy, in the tempeh and the kecap. Kecap manis often contains wheat,
+            so check the label if gluten matters to you.
+          </p>
+        </aside>
+      </section>
+
+      <footer>
+        <p>
+          Ratios (150 g tempeh, 3 shallots, 1 tbsp kecap and 1 tbsp oil per
+          portion) are a starting point from common home versions of oseng tempe,
+          not a tested lab spec: taste, adjust, and use your own judgement. Kept
+          cold and reheated hot follows the same USDA guidance as
+          <a href="../leftovers/">the leftovers reference</a>. Built with
+          <a href="https://github.com/worrydream/Tangle">Tangle</a> by Bret Victor
+          (MIT), vendored under <code>indomie/tangle/lib/</code>. Nothing is
+          cooked from this page.
+        </p>
+      </footer>
+    </main>
+
+    <script src="../indomie/tangle/lib/mootools.js"></script>
+    <script src="../indomie/tangle/lib/sprintf.js"></script>
+    <script src="../indomie/tangle/lib/BVTouchable.js"></script>
+    <script src="../indomie/tangle/lib/Tangle.js"></script>
+    <script src="../indomie/tangle/lib/TangleKit.js"></script>
+    <script src="../cook.js?v=1e7a0183ff"></script>
+    <script>
+      var tangle = new Tangle(document.getElementById("recipe-box"), {
+        initialize: function () {
+          this.panView = 1;
+          this.view = 1;
+          this.portions = 1;
+          this.chili = 1;
+          this.kecapTbsp = 1;
+          this.withRice = 1;
+        },
+        update: function () {
+          this.panCm = 26;
+          this.panText = "26 cm";
+          this.panSide = this.panView === 1 ? 1 : 0;
+          this.panTop = this.panView === 2 ? 1 : 0;
+          this.tempehG = this.portions * 150;
+          this.shallots = this.portions * 3;
+          this.garlic = this.portions * 2;
+          this.hasChili = this.chili > 0 ? 1 : 0;
+          this.chiliTotal = this.chili * this.portions;
+          var c = ["no chili", "a light pinch", "a pinch", "a good pinch"];
+          this.chiliText = c[this.chili];
+          this.oilTbsp = this.portions;
+          this.oilMl = this.oilTbsp * 15;
+          this.kecapTotal = this.kecapTbsp * this.portions;
+          this.slabMarks = Math.min(14, this.portions * 4);
+          this.sliceMarks = Math.min(16, this.shallots + this.garlic);
+          this.riceG = this.portions * 80;
+          this.cookMin = 8 + this.portions * 2;
+          this.lastStep = 6;
+          this.plateShare = Math.min(1, 0.4 + 0.15 * this.portions);
+        },
+      });
+    </script>
+    <footer>
+    <p class="ai-disclosure" style="font: 12px/1.5 system-ui, sans-serif; text-align: center; padding: 12px 16px; margin: 20px auto; max-width: 70ch;">
+      Built with AI assistance (Instinct and others). Not everything has been
+      reviewed by Irvan.
+    </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url = location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
