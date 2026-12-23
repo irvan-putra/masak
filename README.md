@@ -9,7 +9,7 @@ The recipes are not kitchen-tested. Quantities are starting points; each page ca
 ## What is here
 
 - The collection index at the root, which lists every dish.
-- Eight dishes: nasi goreng, spaghetti aglio e olio, tumis kangkung, harira, minestrone, tom yum, pho and vichyssoise.
+- Nine dishes: nasi goreng, spaghetti aglio e olio, tumis kangkung, telur dadar, harira, minestrone, tom yum, pho and vichyssoise.
 - `indomie/`, the Indomie Mi Goreng box (Tangle edition) and `indomie/instinct/`, the older 400 ml engineering spec. They are deliberately separate versions with different water, draining and spice defaults; do not read them as one reconciled recipe.
 - `chocolate-chart/`, a reference note rather than a dish: Sam Wilson's chocolate bar where each row has a different cocoa mass concentration, measured and modelled so the colour steps evenly. Source note in `docs/chocolate-chart.md`.
 - `leftovers/`, a reference note rather than a dish: the USDA FSIS rules for cooling, storing, thawing and reheating leftovers, in the source's own numbers and Fahrenheit, cross-linked to the Sanggup cooking stage that practises them.
