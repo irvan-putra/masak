@@ -48,6 +48,6 @@ Open:
 
 ## Licence
 
-GPL-3.0. See [LICENSE](LICENSE).
+AGPL-3.0. See [LICENSE](LICENSE).
 
 Built with AI assistance; see [AI-DECLARATION.md](AI-DECLARATION.md).
