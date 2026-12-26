@@ -45,6 +45,7 @@ Open:
 - Scrub the steps: the scrubber is on nasi goreng and tumis kangkung, each with its table of what is in the pan after each step; the rest still need theirs. [#4](https://github.com/irvan-putra/masak/issues/4)
 - Drag the heat: the instruction rewrites itself on nasi goreng and tumis kangkung; the rest still need theirs. [#5](https://github.com/irvan-putra/masak/issues/5)
 - A chocolate bar entry, as a dish rather than a reference: the row concentrations come from the published model, and it needs its own photographs and one kitchen test first. [#1](https://github.com/irvan-putra/masak/issues/1)
+- The pages' own scripts are measured in a browser: `tools/coverage.mjs` loads the index and two recipe pages in headless Chrome and prints the ranges they actually run (cook.js 31 of 64, the index 2 of 5, minestrone 4 of 8, tumis-kangkung 4 of 16 today). The rest of the recipe pages and the pot-size branches are still unmeasured. [#6](https://github.com/irvan-putra/masak/issues/6)
 
 ## Licence
 
