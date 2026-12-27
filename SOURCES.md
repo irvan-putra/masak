@@ -13,6 +13,7 @@ was fetched once on 21 December 2026.
 ## Sources
 
 - 18 December 2026: <https://samwilson.site/projects/chocolate-chart> - Chocolate Chart — Sam Wilson. Used in `chocolate-chart/index.html`, `docs/chocolate-chart.md`.
+- 27 December 2026: <https://youtube.com/shorts/2YC_5UveB6c> - Air fryer apple strudel, @annetta_cook: a 53-second Short with music only, its description carrying the amounts. Used in `apple-strudel/index.html`.
 
 ## Own pages and artifacts
 

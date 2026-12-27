@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Apple strudel: the customizable recipe box</title>
+    <link rel="stylesheet" href="../indomie/tangle/lib/TangleKit.css" />
+    <link rel="stylesheet" href="../style.css?v=eeb5a807f6" />
+  </head>
+  <body>
+    <main id="recipe-box">
+      <p class="crumbs"><a href="../">&larr; All recipe boxes</a></p>
+      <header>
+        <p class="eyebrow">tangle edition &middot; drag the blue numbers</p>
+        <h1>Apple strudel: the customizable recipe box</h1>
+        <p class="lede">
+          Air-fryer apple strudel: apples diced and cooked down in butter with
+          sugar and cinnamon, thickened with a cornstarch slurry, cooled, rolled
+          in thin pastry, brushed with egg and milk, and air fried until the
+          pastry crisps. The amounts come from a 53-second video whose
+          description lists them; where the video gives no number, this page
+          says so instead of filling the gap. Drag any blue number left or
+          right, or tap a blue flag to flip it, and the card rewrites itself.
+          Read left to right: the filling and the pastry are two threads that
+          meet at the roll.
+        </p>
+      </header>
+
+      <section class="config">
+        <h2 id="configuration">
+          Configuration<button
+            class="permalink"
+            type="button"
+            data-section="configuration"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p class="sentence">
+          Making
+          <span class="TKAdjustableNumber" data-var="rolls" data-min="1" data-max="3" data-step="1" data-format="%d"></span>
+          <span class="TKSingularPlural" data-var="rolls"><span>roll</span><span>rolls</span></span>
+          of apple strudel (<span data-var="apples" data-format="%d"></span> apples,
+          <span data-var="sugarG" data-format="%d"></span>&nbsp;g sugar, a pinch of
+          cinnamon per roll,
+          <span data-var="starchTbsp" data-format="%d"></span>&nbsp;tbsp cornstarch in
+          <span data-var="waterTbsp" data-format="%d"></span>&nbsp;tbsp water), with
+          sliced almonds on top:
+          <span class="TKFlag" data-var="withAlmonds"></span>.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="the-card">
+          The card<button
+            class="permalink"
+            type="button"
+            data-section="the-card"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <section class="recipe-scroll">
+          <table class="card" aria-label="Apple strudel parallel-thread recipe box">
+            <colgroup>
+              <col class="ingredient-column" />
+              <col class="action-column" />
+              <col class="action-column" />
+              <col class="mix-column" />
+              <col class="plate-column" />
+              <col class="serve-column" />
+            </colgroup>
+            <tbody>
+              <tr class="card-title">
+                <td colspan="6">
+                  Apple strudel<span class="TKIf" data-var="withAlmonds"> with almonds</span>
+                  (<span data-var="rolls" data-format="%d"></span>
+                  <span class="TKSingularPlural" data-var="rolls"><span>roll</span><span>rolls</span></span>)
+                </td>
+              </tr>
+              <tr class="card-lede">
+                <td colspan="6">
+                  One pan of filling and one board of pastry, and they meet at
+                  the roll. Dice the apples small enough to soften in ten
+                  minutes. The filling has to be cold before it touches the
+                  pastry, so the cooling is part of the recipe, not a pause in
+                  it.
+                </td>
+              </tr>
+              <tr>
+                <td><span data-var="apples" data-format="%d"></span> apples</td>
+                <td>peel, core and dice</td>
+                <td>into the pan with a knob of butter</td>
+                <td rowspan="3">
+                  cook 10 min on medium, stirring now and then, until the pieces
+                  soften and start to colour
+                </td>
+                <td class="plate-cell TKDynamicRowspan" data-var="threadRows" rowspan="6">
+                  spread the cold filling on a pastry sheet, roll it up, brush
+                  with egg and milk<span class="TKIf" data-var="withAlmonds">, almonds on top</span>
+                </td>
+                <td class="serve-cell TKDynamicRowspan" data-var="threadRows" rowspan="6">
+                  air fry 170&nbsp;&deg;C (340&nbsp;&deg;F) for 30 min, until
+                  golden; dust with powdered sugar and slice
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-var="sugarG" data-format="%d"></span>&nbsp;g sugar +
+                  a pinch of cinnamon
+                </td>
+                <td>stir in</td>
+                <td>when the apples start to colour, then let the sugar caramelize</td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-var="starchTbsp" data-format="%d"></span>&nbsp;tbsp
+                  cornstarch +
+                  <span data-var="waterTbsp" data-format="%d"></span>&nbsp;tbsp
+                  water
+                </td>
+                <td>mix to a slurry</td>
+                <td>stir in, 5 min, until it holds a trail behind the spoon</td>
+              </tr>
+              <tr>
+                <td>strudel pastry (phyllo or yufka)</td>
+                <td>one sheet on the board</td>
+                <td colspan="2">
+                  the video gives no sheet count: lay on enough to wrap the
+                  filling in a single layer
+                </td>
+              </tr>
+              <tr>
+                <td>the cooled filling</td>
+                <td>down the middle of the sheet</td>
+                <td colspan="2">fold the sheet over and roll it tight</td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-var="eggs" data-format="%d"></span> egg + a splash of
+                  milk
+                </td>
+                <td>beat together</td>
+                <td>brush over the roll</td>
+                <td>
+                  sliced almonds, a small handful, on top
+                </td>
+              </tr>
+              <tr class="card-foot">
+                <td colspan="6">
+                  Critical path: the filling cooling to cold, and then the air
+                  fryer. Warm filling steams the pastry from inside and it tears
+                  as it rolls.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+
+      <section>
+        <h2 id="the-steps">
+          The steps<button
+            class="permalink"
+            type="button"
+            data-section="the-steps"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <p class="method-note">
+          One frame per step, two views each, at the same scale: the board, the
+          pan, the basket and the plate from the side and from above. The diced
+          apples and the rolls are the page's own count, so dragging the rolls
+          moves them; the almonds follow the flag. Nothing in a drawing carries
+          a number the card does not give.
+        </p>
+        <ol class="pan-steps">
+          <li class="pan-step">
+            <h3 class="step-heading">Step 1 of 8: the apples peeled, cored and diced</h3>
+            <div class="drawing-box step-views">
+              <div class="step-view">
+                <svg class="drawing strudel-drawing" viewBox="0 0 340 190" role="img" aria-labelledby="s1-title" data-reads="appleMarks"><title id="s1-title">A board from the side with five apples on it, diced pieces beside them and a knife</title><rect x="40" y="126" width="260" height="20" rx="6" fill="#c89b6a" stroke="#8a6a3c" stroke-width="2"/><rect x="44" y="116" width="252" height="12" rx="5" fill="#d8ae7d" stroke="#8a6a3c" stroke-width="1.5"/><circle cx="78" cy="96" r="14" fill="#c0392b" stroke="#8a2b20" stroke-width="2"/><ellipse cx="78" cy="84" rx="2.6" ry="4.6" fill="#5b4a3a"/><circle cx="106" cy="92" r="14" fill="#c0392b" stroke="#8a2b20" stroke-width="2"/><ellipse cx="106" cy="80" rx="2.6" ry="4.6" fill="#5b4a3a"/><circle cx="134" cy="96" r="14" fill="#c0392b" stroke="#8a2b20" stroke-width="2"/><ellipse cx="134" cy="84" rx="2.6" ry="4.6" fill="#5b4a3a"/><circle cx="162" cy="92" r="14" fill="#c0392b" stroke="#8a2b20" stroke-width="2"/><ellipse cx="162" cy="80" rx="2.6" ry="4.6" fill="#5b4a3a"/><circle cx="190" cy="96" r="14" fill="#c0392b" stroke="#8a2b20" stroke-width="2"/><ellipse cx="190" cy="84" rx="2.6" ry="4.6" fill="#5b4a3a"/><rect class="TKSvgCount" data-var="appleMarks" data-index="1" x="216" y="100" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="2" x="232" y="96" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="3" x="248" y="104" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="4" x="264" y="98" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="5" x="280" y="106" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="6" x="220" y="112" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="7" x="240" y="112" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="8" x="260" y="112" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="9" x="280" y="112" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="10" x="234" y="88" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/></svg>
+              </div>
+              <div class="step-view">
+                <svg class="drawing strudel-drawing" viewBox="0 0 340 190" role="img" aria-labelledby="s1t-title" data-reads="appleMarks"><title id="s1t-title">The board from above with the apples and the diced pieces on it</title><rect x="52" y="20" width="236" height="150" rx="12" fill="#c89b6a" stroke="#8a6a3c" stroke-width="2"/><circle cx="86" cy="50" r="18" fill="#c0392b" stroke="#8a2b20" stroke-width="2"/><ellipse cx="86" cy="35" rx="3" ry="5" fill="#5b4a3a"/><circle cx="130" cy="46" r="18" fill="#c0392b" stroke="#8a2b20" stroke-width="2"/><ellipse cx="130" cy="31" rx="3" ry="5" fill="#5b4a3a"/><circle cx="174" cy="50" r="18" fill="#c0392b" stroke="#8a2b20" stroke-width="2"/><ellipse cx="174" cy="35" rx="3" ry="5" fill="#5b4a3a"/><circle cx="218" cy="46" r="18" fill="#c0392b" stroke="#8a2b20" stroke-width="2"/><ellipse cx="218" cy="31" rx="3" ry="5" fill="#5b4a3a"/><circle cx="258" cy="50" r="18" fill="#c0392b" stroke="#8a2b20" stroke-width="2"/><ellipse cx="258" cy="35" rx="3" ry="5" fill="#5b4a3a"/><rect class="TKSvgCount" data-var="appleMarks" data-index="1" x="128" y="92" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="2" x="150" y="88" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="3" x="172" y="96" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="4" x="194" y="90" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="5" x="216" y="98" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="6" x="238" y="92" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="7" x="140" y="110" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="8" x="162" y="106" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="9" x="184" y="114" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="10" x="206" y="108" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="11" x="228" y="116" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="12" x="250" y="110" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="13" x="152" y="128" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="14" x="174" y="124" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="15" x="196" y="132" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="16" x="218" y="128" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="17" x="240" y="134" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="18" x="130" y="134" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="19" x="206" y="84" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="20" x="250" y="92" width="11" height="11" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/></svg>
+              </div>
+            </div>
+          </li>
+          <li class="pan-step">
+            <h3 class="step-heading">Step 2 of 8: butter melted, the apples in, 10 minutes on medium</h3>
+            <div class="drawing-box step-views">
+              <div class="step-view">
+                <svg class="drawing strudel-drawing" viewBox="0 0 340 190" role="img" aria-labelledby="s2-title" data-reads="fillingShare appleMarks"><title id="s2-title">The pan from the side with the diced apples softening in a layer of butter and a spatula in it</title><defs><clipPath id="s2-inside"><path d="M40 92 L68 160 H272 L300 92 Z"/></clipPath></defs><g clip-path="url(#s2-inside)"><rect class="TKFillHeight" data-var="fillingShare" data-depth="46" data-bottom="160" x="52" y="160" width="236" height="0" fill="#e3b23c"/><rect class="TKSvgCount" data-var="appleMarks" data-index="1" x="104" y="150" width="12" height="12" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="2" x="122" y="144" width="12" height="12" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="3" x="140" y="151" width="12" height="12" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="4" x="158" y="145" width="12" height="12" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="5" x="176" y="152" width="12" height="12" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="6" x="194" y="145" width="12" height="12" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="7" x="212" y="151" width="12" height="12" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="8" x="230" y="146" width="12" height="12" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="9" x="96" y="142" width="12" height="12" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="10" x="114" y="136" width="12" height="12" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="11" x="146" y="137" width="12" height="12" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="12" x="178" y="139" width="12" height="12" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="13" x="206" y="137" width="12" height="12" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="14" x="234" y="140" width="12" height="12" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="15" x="160" y="130" width="12" height="12" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="16" x="192" y="131" width="12" height="12" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="17" x="128" y="128" width="12" height="12" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="18" x="216" y="130" width="12" height="12" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="19" x="248" y="145" width="12" height="12" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="20" x="86" y="150" width="12" height="12" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/></g><path class="pan-wall" d="M40 92 L68 160 H272 L300 92" fill="none" stroke="#3c4a3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path class="pan-rim" d="M40 92 H300" fill="none" stroke="#3c4a3c" stroke-width="3" stroke-linecap="round"/><rect class="pan-handle" x="300" y="86" width="26" height="10" rx="5" fill="#3c4a3c"/><g class="mix-tool"><g transform="translate(232 148) rotate(30)"><rect x="-3.5" y="-84" width="7" height="78" rx="3" fill="#b98a4e"/><path d="M-20 -4 L14 -8 L19 0 L13 8 L-19 5 Z" fill="#d8b47a" stroke="#8a6a3c" stroke-width="1.2"/></g></g></svg>
+              </div>
+              <div class="step-view">
+                <svg class="drawing strudel-drawing" viewBox="0 0 340 190" role="img" aria-labelledby="s2t-title" data-reads="fillingShare appleMarks"><title id="s2t-title">The pan from above with the butter spread across it and the diced apples in it</title><circle class="pan-rim" cx="170" cy="95" r="88" fill="#efece1" stroke="#3c4a3c" stroke-width="3"/><circle class="TKSvgRadius" data-var="fillingShare" data-max-r="82" data-min-r="40" cx="170" cy="95" r="82" fill="#e3b23c"/><rect class="TKSvgCount" data-var="appleMarks" data-index="1" x="150" y="62" width="13" height="13" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="2" x="176" y="58" width="13" height="13" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="3" x="200" y="68" width="13" height="13" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="4" x="222" y="82" width="13" height="13" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="5" x="140" y="82" width="13" height="13" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="6" x="164" y="76" width="13" height="13" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="7" x="188" y="80" width="13" height="13" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="8" x="212" y="98" width="13" height="13" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="9" x="132" y="98" width="13" height="13" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="10" x="158" y="94" width="13" height="13" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="11" x="182" y="96" width="13" height="13" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="12" x="206" y="112" width="13" height="13" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="13" x="126" y="112" width="13" height="13" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="14" x="152" y="108" width="13" height="13" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="15" x="176" y="110" width="13" height="13" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="16" x="200" y="124" width="13" height="13" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="17" x="146" y="126" width="13" height="13" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="18" x="172" y="130" width="13" height="13" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="19" x="196" y="136" width="13" height="13" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="20" x="122" y="74" width="13" height="13" rx="3" fill="#efd79a" stroke="#8a6a3c" stroke-width="1"/><g class="mix-tool"><g transform="translate(232 120) rotate(34)"><rect x="-3" y="-70" width="6" height="64" rx="3" fill="#b98a4e"/><path d="M-19 -4 L13 -7 L18 0 L12 7 L-18 4 Z" fill="#d8b47a" stroke="#8a6a3c" stroke-width="1.2"/></g></g></svg>
+              </div>
+            </div>
+          </li>
+          <li class="pan-step">
+            <h3 class="step-heading">Step 3 of 8: sugar and cinnamon in, left to caramelize</h3>
+            <div class="drawing-box step-views">
+              <div class="step-view">
+                <svg class="drawing strudel-drawing" viewBox="0 0 340 190" role="img" aria-labelledby="s3-title" data-reads="fillingShare appleMarks"><title id="s3-title">The pan from the side with the apples turning amber as the sugar caramelizes</title><defs><clipPath id="s3-inside"><path d="M40 92 L68 160 H272 L300 92 Z"/></clipPath></defs><g clip-path="url(#s3-inside)"><rect class="TKFillHeight" data-var="fillingShare" data-depth="46" data-bottom="160" x="52" y="160" width="236" height="0" fill="#b5761f"/><rect class="TKSvgCount" data-var="appleMarks" data-index="1" x="104" y="150" width="12" height="12" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="2" x="122" y="144" width="12" height="12" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="3" x="140" y="151" width="12" height="12" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="4" x="158" y="145" width="12" height="12" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="5" x="176" y="152" width="12" height="12" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="6" x="194" y="145" width="12" height="12" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="7" x="212" y="151" width="12" height="12" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="8" x="230" y="146" width="12" height="12" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="9" x="96" y="142" width="12" height="12" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="10" x="114" y="136" width="12" height="12" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="11" x="146" y="137" width="12" height="12" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="12" x="178" y="139" width="12" height="12" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="13" x="206" y="137" width="12" height="12" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="14" x="234" y="140" width="12" height="12" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="15" x="160" y="130" width="12" height="12" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="16" x="192" y="131" width="12" height="12" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="17" x="128" y="128" width="12" height="12" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="18" x="216" y="130" width="12" height="12" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="19" x="248" y="145" width="12" height="12" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="20" x="86" y="150" width="12" height="12" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><circle cx="110" cy="140" r="2.6" fill="#fbf6e6"/><circle cx="146" cy="134" r="2.6" fill="#fbf6e6"/><circle cx="180" cy="138" r="2.6" fill="#fbf6e6"/><circle cx="214" cy="142" r="2.6" fill="#fbf6e6"/><circle cx="166" cy="128" r="2.6" fill="#fbf6e6"/></g><path class="pan-wall" d="M40 92 L68 160 H272 L300 92" fill="none" stroke="#3c4a3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path class="pan-rim" d="M40 92 H300" fill="none" stroke="#3c4a3c" stroke-width="3" stroke-linecap="round"/><rect class="pan-handle" x="300" y="86" width="26" height="10" rx="5" fill="#3c4a3c"/><g class="mix-tool"><g transform="translate(232 148) rotate(30)"><rect x="-3.5" y="-84" width="7" height="78" rx="3" fill="#b98a4e"/><path d="M-20 -4 L14 -8 L19 0 L13 8 L-19 5 Z" fill="#d8b47a" stroke="#8a6a3c" stroke-width="1.2"/></g></g></svg>
+              </div>
+              <div class="step-view">
+                <svg class="drawing strudel-drawing" viewBox="0 0 340 190" role="img" aria-labelledby="s3t-title" data-reads="fillingShare appleMarks"><title id="s3t-title">The pan from above with the apples amber under the sugar</title><circle class="pan-rim" cx="170" cy="95" r="88" fill="#efece1" stroke="#3c4a3c" stroke-width="3"/><circle class="TKSvgRadius" data-var="fillingShare" data-max-r="82" data-min-r="40" cx="170" cy="95" r="82" fill="#b5761f"/><rect class="TKSvgCount" data-var="appleMarks" data-index="1" x="150" y="62" width="13" height="13" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="2" x="176" y="58" width="13" height="13" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="3" x="200" y="68" width="13" height="13" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="4" x="222" y="82" width="13" height="13" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="5" x="140" y="82" width="13" height="13" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="6" x="164" y="76" width="13" height="13" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="7" x="188" y="80" width="13" height="13" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="8" x="212" y="98" width="13" height="13" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="9" x="132" y="98" width="13" height="13" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="10" x="158" y="94" width="13" height="13" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="11" x="182" y="96" width="13" height="13" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="12" x="206" y="112" width="13" height="13" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="13" x="126" y="112" width="13" height="13" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="14" x="152" y="108" width="13" height="13" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="15" x="176" y="110" width="13" height="13" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="16" x="200" y="124" width="13" height="13" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="17" x="146" y="126" width="13" height="13" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="18" x="172" y="130" width="13" height="13" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="19" x="196" y="136" width="13" height="13" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="20" x="122" y="74" width="13" height="13" rx="3" fill="#c98a2a" stroke="#8a6a3c" stroke-width="1"/><circle cx="150" cy="70" r="2.8" fill="#fbf6e6"/><circle cx="182" cy="74" r="2.8" fill="#fbf6e6"/><circle cx="200" cy="100" r="2.8" fill="#fbf6e6"/><circle cx="140" cy="104" r="2.8" fill="#fbf6e6"/><g class="mix-tool"><g transform="translate(232 120) rotate(34)"><rect x="-3" y="-70" width="6" height="64" rx="3" fill="#b98a4e"/><path d="M-19 -4 L13 -7 L18 0 L12 7 L-18 4 Z" fill="#d8b47a" stroke="#8a6a3c" stroke-width="1.2"/></g></g></svg>
+              </div>
+            </div>
+          </li>
+          <li class="pan-step">
+            <h3 class="step-heading">Step 4 of 8: the cornstarch slurry in, 5 minutes until it thickens</h3>
+            <div class="drawing-box step-views">
+              <div class="step-view">
+                <svg class="drawing strudel-drawing" viewBox="0 0 340 190" role="img" aria-labelledby="s4-title" data-reads="fillingShare appleMarks"><title id="s4-title">The pan from the side with the thickened filling and the slurry pouring in from a jug</title><defs><clipPath id="s4-inside"><path d="M40 92 L68 160 H272 L300 92 Z"/></clipPath></defs><g clip-path="url(#s4-inside)"><rect class="TKFillHeight" data-var="fillingShare" data-depth="46" data-bottom="160" x="52" y="160" width="236" height="0" fill="#a9661a"/><rect class="TKSvgCount" data-var="appleMarks" data-index="1" x="104" y="150" width="12" height="12" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="2" x="122" y="144" width="12" height="12" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="3" x="140" y="151" width="12" height="12" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="4" x="158" y="145" width="12" height="12" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="5" x="176" y="152" width="12" height="12" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="6" x="194" y="145" width="12" height="12" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="7" x="212" y="151" width="12" height="12" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="8" x="230" y="146" width="12" height="12" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="9" x="96" y="142" width="12" height="12" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="10" x="114" y="136" width="12" height="12" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="11" x="146" y="137" width="12" height="12" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="12" x="178" y="139" width="12" height="12" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="13" x="206" y="137" width="12" height="12" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="14" x="234" y="140" width="12" height="12" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="15" x="160" y="130" width="12" height="12" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="16" x="192" y="131" width="12" height="12" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="17" x="128" y="128" width="12" height="12" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="18" x="216" y="130" width="12" height="12" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="19" x="248" y="145" width="12" height="12" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="20" x="86" y="150" width="12" height="12" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><ellipse cx="150" cy="150" rx="52" ry="7" fill="#d99b3f" opacity="0.45"/></g><path class="pan-wall" d="M40 92 L68 160 H272 L300 92" fill="none" stroke="#3c4a3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path class="pan-rim" d="M40 92 H300" fill="none" stroke="#3c4a3c" stroke-width="3" stroke-linecap="round"/><rect class="pan-handle" x="300" y="86" width="26" height="10" rx="5" fill="#3c4a3c"/><g><path d="M150 26 H210 L202 62 H158 Z" fill="#dfe6ea" stroke="#8fa0a8" stroke-width="2"/><path d="M210 34 q16 8 0 18" fill="none" stroke="#8fa0a8" stroke-width="2"/><path d="M172 62 q4 26 2 50" fill="none" stroke="#e6d7a8" stroke-width="7" stroke-linecap="round"/></g><g class="mix-tool"><g transform="translate(232 148) rotate(30)"><rect x="-3.5" y="-84" width="7" height="78" rx="3" fill="#b98a4e"/><path d="M-20 -4 L14 -8 L19 0 L13 8 L-19 5 Z" fill="#d8b47a" stroke="#8a6a3c" stroke-width="1.2"/></g></g></svg>
+              </div>
+              <div class="step-view">
+                <svg class="drawing strudel-drawing" viewBox="0 0 340 190" role="img" aria-labelledby="s4t-title" data-reads="fillingShare appleMarks"><title id="s4t-title">The pan from above with the filling glossy and thickened</title><circle class="pan-rim" cx="170" cy="95" r="88" fill="#efece1" stroke="#3c4a3c" stroke-width="3"/><circle class="TKSvgRadius" data-var="fillingShare" data-max-r="82" data-min-r="40" cx="170" cy="95" r="82" fill="#a9661a"/><rect class="TKSvgCount" data-var="appleMarks" data-index="1" x="150" y="62" width="13" height="13" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="2" x="176" y="58" width="13" height="13" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="3" x="200" y="68" width="13" height="13" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="4" x="222" y="82" width="13" height="13" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="5" x="140" y="82" width="13" height="13" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="6" x="164" y="76" width="13" height="13" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="7" x="188" y="80" width="13" height="13" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="8" x="212" y="98" width="13" height="13" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="9" x="132" y="98" width="13" height="13" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="10" x="158" y="94" width="13" height="13" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="11" x="182" y="96" width="13" height="13" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="12" x="206" y="112" width="13" height="13" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="13" x="126" y="112" width="13" height="13" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="14" x="152" y="108" width="13" height="13" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="15" x="176" y="110" width="13" height="13" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="16" x="200" y="124" width="13" height="13" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="17" x="146" y="126" width="13" height="13" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="18" x="172" y="130" width="13" height="13" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="19" x="196" y="136" width="13" height="13" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><rect class="TKSvgCount" data-var="appleMarks" data-index="20" x="122" y="74" width="13" height="13" rx="3" fill="#c07f22" stroke="#8a6a3c" stroke-width="1"/><ellipse cx="170" cy="95" rx="44" ry="20" fill="#e0a24a" opacity="0.3"/><g class="mix-tool"><g transform="translate(232 120) rotate(34)"><rect x="-3" y="-70" width="6" height="64" rx="3" fill="#b98a4e"/><path d="M-19 -4 L13 -7 L18 0 L12 7 L-18 4 Z" fill="#d8b47a" stroke="#8a6a3c" stroke-width="1.2"/></g></g></svg>
+              </div>
+            </div>
+          </li>
+          <li class="pan-step">
+            <h3 class="step-heading">Step 5 of 8: cooled completely, then spread on the pastry sheet</h3>
+            <div class="drawing-box step-views">
+              <div class="step-view">
+                <svg class="drawing strudel-drawing" viewBox="0 0 340 190" role="img" aria-labelledby="s5-title" data-reads="fillingShare"><title id="s5-title">The board from the side with the pastry sheet laid flat and the cooled filling along it</title><rect x="40" y="126" width="260" height="20" rx="6" fill="#c89b6a" stroke="#8a6a3c" stroke-width="2"/><rect x="44" y="116" width="252" height="12" rx="5" fill="#d8ae7d" stroke="#8a6a3c" stroke-width="1.5"/><rect x="70" y="108" width="200" height="9" rx="3" fill="#f1e2c4" stroke="#d9c49a" stroke-width="1.5"/><g class="TKSvgScale" data-var="fillingShare" data-cx="170" data-cy="104" data-min="0.55"><path d="M96 108 Q120 92 170 90 Q220 92 244 108 Z" fill="#a9661a" stroke="#7d4a10" stroke-width="1.5"/></g></svg>
+              </div>
+              <div class="step-view">
+                <svg class="drawing strudel-drawing" viewBox="0 0 340 190" role="img" aria-labelledby="s5t-title" data-reads="fillingShare"><title id="s5t-title">The board from above with the sheet and a band of filling down the middle</title><rect x="52" y="20" width="236" height="150" rx="12" fill="#c89b6a" stroke="#8a6a3c" stroke-width="2"/><rect x="76" y="40" width="188" height="112" rx="6" fill="#f1e2c4" stroke="#d9c49a" stroke-width="2"/><g class="TKSvgScale" data-var="fillingShare" data-cx="170" data-cy="96" data-min="0.55"><rect x="120" y="52" width="100" height="88" rx="10" fill="#a9661a" stroke="#7d4a10" stroke-width="1.5"/></g></svg>
+              </div>
+            </div>
+          </li>
+          <li class="pan-step">
+            <h3 class="step-heading">Step 6 of 8: rolled up tight, ends tucked under</h3>
+            <div class="drawing-box step-views">
+              <div class="step-view">
+                <svg class="drawing strudel-drawing" viewBox="0 0 340 190" role="img" aria-labelledby="s6-title" data-reads="rollMarks"><title id="s6-title">The board from the side with the rolls wrapped in pastry stacked on it</title><rect x="40" y="126" width="260" height="20" rx="6" fill="#c89b6a" stroke="#8a6a3c" stroke-width="2"/><rect x="44" y="116" width="252" height="12" rx="5" fill="#d8ae7d" stroke="#8a6a3c" stroke-width="1.5"/><g class="TKSvgCount" data-var="rollMarks" data-index="1"><rect x="78" y="92" width="184" height="22" rx="11.0" fill="#efe6d0" stroke="#8a6a3c" stroke-width="2"/></g><g class="TKSvgCount" data-var="rollMarks" data-index="2"><rect x="78" y="68" width="184" height="22" rx="11.0" fill="#efe6d0" stroke="#8a6a3c" stroke-width="2"/></g><g class="TKSvgCount" data-var="rollMarks" data-index="3"><rect x="78" y="44" width="184" height="22" rx="11.0" fill="#efe6d0" stroke="#8a6a3c" stroke-width="2"/></g><path d="M100 103 H240" stroke="#d9c49a" stroke-width="1.5" fill="none"/></svg>
+              </div>
+              <div class="step-view">
+                <svg class="drawing strudel-drawing" viewBox="0 0 340 190" role="img" aria-labelledby="s6t-title" data-reads="rollMarks"><title id="s6t-title">The board from above with the rolls lying across it</title><rect x="52" y="20" width="236" height="150" rx="12" fill="#c89b6a" stroke="#8a6a3c" stroke-width="2"/><g class="TKSvgCount" data-var="rollMarks" data-index="1"><rect x="96" y="42" width="148" height="26" rx="13" fill="#efe6d0" stroke="#d9c49a" stroke-width="2"/><path d="M110 55 H230" stroke="#d9c49a" stroke-width="1.5" fill="none"/></g><g class="TKSvgCount" data-var="rollMarks" data-index="2"><rect x="96" y="76" width="148" height="26" rx="13" fill="#efe6d0" stroke="#d9c49a" stroke-width="2"/><path d="M110 89 H230" stroke="#d9c49a" stroke-width="1.5" fill="none"/></g><g class="TKSvgCount" data-var="rollMarks" data-index="3"><rect x="96" y="110" width="148" height="26" rx="13" fill="#efe6d0" stroke="#d9c49a" stroke-width="2"/><path d="M110 123 H230" stroke="#d9c49a" stroke-width="1.5" fill="none"/></g></svg>
+              </div>
+            </div>
+          </li>
+          <li class="pan-step">
+            <h3 class="step-heading">Step 7 of 8: brushed with egg and milk, almonds on, into the basket</h3>
+            <div class="drawing-box step-views">
+              <div class="step-view">
+                <svg class="drawing strudel-drawing" viewBox="0 0 340 190" role="img" aria-labelledby="s7-title" data-reads="almondMarks"><title id="s7-title">The air fryer basket from the side with one brushed roll on its parchment, almonds on top and a brush over it</title><path d="M74 96 L98 162 H242 L266 96 Z" fill="#efece1"/><circle cx="150" cy="128" r="3" fill="#d8d5c8"/><circle cx="182" cy="128" r="3" fill="#d8d5c8"/><circle cx="166" cy="146" r="3" fill="#d8d5c8"/><path class="pan-wall" d="M74 96 L98 162 H242 L266 96" fill="none" stroke="#3c4a3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path class="pan-rim" d="M74 96 H266" fill="none" stroke="#3c4a3c" stroke-width="3" stroke-linecap="round"/><rect class="pan-handle" x="266" y="88" width="30" height="12" rx="6" fill="#3c4a3c"/><path d="M104 152 H236" fill="none" stroke="#c9b79a" stroke-width="2"/><rect x="104" y="146" width="132" height="10" rx="3" fill="#f3e7cf" stroke="#c9b79a" stroke-width="1.5"/><rect x="112" y="122" width="112" height="26" rx="13" fill="#f2c14e" stroke="#c99a2a" stroke-width="2"/><path d="M126 135 H210" stroke="#e0a72f" stroke-width="1.5" fill="none"/><g class="TKSvgCount" data-var="almondMarks" data-index="1" transform="rotate(18 132 126)"><ellipse cx="132" cy="126" rx="7" ry="3.4" fill="#e4cfa5" stroke="#b99a6b" stroke-width="1"/></g><g class="TKSvgCount" data-var="almondMarks" data-index="2" transform="rotate(-10 158 122)"><ellipse cx="158" cy="122" rx="7" ry="3.4" fill="#e4cfa5" stroke="#b99a6b" stroke-width="1"/></g><g class="TKSvgCount" data-var="almondMarks" data-index="3" transform="rotate(10 186 128)"><ellipse cx="186" cy="128" rx="7" ry="3.4" fill="#e4cfa5" stroke="#b99a6b" stroke-width="1"/></g><g class="TKSvgCount" data-var="almondMarks" data-index="4" transform="rotate(-6 208 124)"><ellipse cx="208" cy="124" rx="7" ry="3.4" fill="#e4cfa5" stroke="#b99a6b" stroke-width="1"/></g><g class="TKSvgCount" data-var="almondMarks" data-index="5" transform="rotate(14 146 136)"><ellipse cx="146" cy="136" rx="7" ry="3.4" fill="#e4cfa5" stroke="#b99a6b" stroke-width="1"/></g><g class="TKSvgCount" data-var="almondMarks" data-index="6" transform="rotate(-16 176 138)"><ellipse cx="176" cy="138" rx="7" ry="3.4" fill="#e4cfa5" stroke="#b99a6b" stroke-width="1"/></g><g transform="rotate(24 238 112)"><rect x="234" y="56" width="8" height="48" rx="4" fill="#b98a4e"/><rect x="229" y="102" width="18" height="13" rx="3" fill="#d8b47a" stroke="#8a6a3c" stroke-width="1.2"/><path d="M231 115 h14" fill="none" stroke="#e2c98d" stroke-width="4" stroke-linecap="round"/></g></svg>
+              </div>
+              <div class="step-view">
+                <svg class="drawing strudel-drawing" viewBox="0 0 340 190" role="img" aria-labelledby="s7t-title" data-reads="almondMarks"><title id="s7t-title">The basket from above with the roll across the parchment and the almonds on it</title><rect class="pan-rim" x="84" y="42" width="172" height="112" rx="18" fill="#efece1" stroke="#3c4a3c" stroke-width="3"/><rect x="94" y="52" width="152" height="92" rx="12" fill="#f3e7cf" stroke="#c9b79a" stroke-width="1.5"/><rect x="112" y="84" width="116" height="26" rx="13" fill="#f2c14e" stroke="#c99a2a" stroke-width="2"/><path d="M126 97 H214" stroke="#e0a72f" stroke-width="1.5" fill="none"/><g class="TKSvgCount" data-var="almondMarks" data-index="1" transform="rotate(16 132 88)"><ellipse cx="132" cy="88" rx="7" ry="3.4" fill="#e4cfa5" stroke="#b99a6b" stroke-width="1"/></g><g class="TKSvgCount" data-var="almondMarks" data-index="2" transform="rotate(-8 160 84)"><ellipse cx="160" cy="84" rx="7" ry="3.4" fill="#e4cfa5" stroke="#b99a6b" stroke-width="1"/></g><g class="TKSvgCount" data-var="almondMarks" data-index="3" transform="rotate(12 188 90)"><ellipse cx="188" cy="90" rx="7" ry="3.4" fill="#e4cfa5" stroke="#b99a6b" stroke-width="1"/></g><g class="TKSvgCount" data-var="almondMarks" data-index="4" transform="rotate(-14 204 96)"><ellipse cx="204" cy="96" rx="7" ry="3.4" fill="#e4cfa5" stroke="#b99a6b" stroke-width="1"/></g><g class="TKSvgCount" data-var="almondMarks" data-index="5" transform="rotate(6 148 98)"><ellipse cx="148" cy="98" rx="7" ry="3.4" fill="#e4cfa5" stroke="#b99a6b" stroke-width="1"/></g><g class="TKSvgCount" data-var="almondMarks" data-index="6" transform="rotate(-4 176 100)"><ellipse cx="176" cy="100" rx="7" ry="3.4" fill="#e4cfa5" stroke="#b99a6b" stroke-width="1"/></g></svg>
+              </div>
+            </div>
+          </li>
+          <li class="pan-step">
+            <h3 class="step-heading">Step 8 of 8: 30 minutes at 170 °C, then dusted with powdered sugar and sliced</h3>
+            <div class="drawing-box step-views">
+              <div class="step-view">
+                <svg class="drawing strudel-drawing" viewBox="0 0 340 190" role="img" aria-labelledby="s8-title" data-reads="almondMarks"><title id="s8-title">A plate from the side with the golden strudel on it, almonds on top and icing sugar dusted over</title><ellipse class="plate-rim" cx="170" cy="140" rx="126" ry="17" fill="#f4f1e8" stroke="#9aa39a" stroke-width="3"/><ellipse cx="170" cy="140" rx="94" ry="11" fill="#fbfaf4" stroke="#dcd9cc" stroke-width="1.5"/><rect x="108" y="112" width="124" height="28" rx="14" fill="#c98a3f" stroke="#8a5314" stroke-width="2"/><g class="TKSvgCount" data-var="almondMarks" data-index="1" transform="rotate(18 132 116)"><ellipse cx="132" cy="116" rx="7" ry="3.4" fill="#e4cfa5" stroke="#b99a6b" stroke-width="1"/></g><g class="TKSvgCount" data-var="almondMarks" data-index="2" transform="rotate(-12 158 112)"><ellipse cx="158" cy="112" rx="7" ry="3.4" fill="#e4cfa5" stroke="#b99a6b" stroke-width="1"/></g><g class="TKSvgCount" data-var="almondMarks" data-index="3" transform="rotate(10 186 118)"><ellipse cx="186" cy="118" rx="7" ry="3.4" fill="#e4cfa5" stroke="#b99a6b" stroke-width="1"/></g><g class="TKSvgCount" data-var="almondMarks" data-index="4" transform="rotate(-6 208 114)"><ellipse cx="208" cy="114" rx="7" ry="3.4" fill="#e4cfa5" stroke="#b99a6b" stroke-width="1"/></g><g class="TKSvgCount" data-var="almondMarks" data-index="5" transform="rotate(14 120 126)"><ellipse cx="120" cy="126" rx="7" ry="3.4" fill="#e4cfa5" stroke="#b99a6b" stroke-width="1"/></g><g class="TKSvgCount" data-var="almondMarks" data-index="6" transform="rotate(-16 172 124)"><ellipse cx="172" cy="124" rx="7" ry="3.4" fill="#e4cfa5" stroke="#b99a6b" stroke-width="1"/></g><circle cx="124" cy="108" r="2.2" fill="#ffffff" opacity="0.95"/><circle cx="146" cy="104" r="2.2" fill="#ffffff" opacity="0.95"/><circle cx="168" cy="106" r="2.2" fill="#ffffff" opacity="0.95"/><circle cx="192" cy="104" r="2.2" fill="#ffffff" opacity="0.95"/><circle cx="212" cy="108" r="2.2" fill="#ffffff" opacity="0.95"/><circle cx="138" cy="128" r="2.2" fill="#ffffff" opacity="0.95"/><circle cx="180" cy="130" r="2.2" fill="#ffffff" opacity="0.95"/></svg>
+              </div>
+              <div class="step-view">
+                <svg class="drawing strudel-drawing" viewBox="0 0 340 190" role="img" aria-labelledby="s8t-title" data-reads="almondMarks"><title id="s8t-title">The plate from above with the strudel cut into slices and dusted</title><circle class="plate-rim" cx="170" cy="95" r="88" fill="#f4f1e8" stroke="#9aa39a" stroke-width="3"/><circle cx="170" cy="95" r="70" fill="#fbfaf4" stroke="#e2dfd2" stroke-width="1.5"/><rect x="100" y="80" width="140" height="30" rx="15" fill="#c98a3f" stroke="#8a5314" stroke-width="2"/><path d="M130 80 V110 M162 80 V110 M194 80 V110 M222 80 V110" stroke="#8a5314" stroke-width="1.5" fill="none"/><g class="TKSvgCount" data-var="almondMarks" data-index="1" transform="rotate(16 116 86)"><ellipse cx="116" cy="86" rx="7" ry="3.4" fill="#e4cfa5" stroke="#b99a6b" stroke-width="1"/></g><g class="TKSvgCount" data-var="almondMarks" data-index="2" transform="rotate(-8 148 82)"><ellipse cx="148" cy="82" rx="7" ry="3.4" fill="#e4cfa5" stroke="#b99a6b" stroke-width="1"/></g><g class="TKSvgCount" data-var="almondMarks" data-index="3" transform="rotate(12 180 88)"><ellipse cx="180" cy="88" rx="7" ry="3.4" fill="#e4cfa5" stroke="#b99a6b" stroke-width="1"/></g><g class="TKSvgCount" data-var="almondMarks" data-index="4" transform="rotate(-14 210 84)"><ellipse cx="210" cy="84" rx="7" ry="3.4" fill="#e4cfa5" stroke="#b99a6b" stroke-width="1"/></g><g class="TKSvgCount" data-var="almondMarks" data-index="5" transform="rotate(6 134 102)"><ellipse cx="134" cy="102" rx="7" ry="3.4" fill="#e4cfa5" stroke="#b99a6b" stroke-width="1"/></g><g class="TKSvgCount" data-var="almondMarks" data-index="6" transform="rotate(-4 196 104)"><ellipse cx="196" cy="104" rx="7" ry="3.4" fill="#e4cfa5" stroke="#b99a6b" stroke-width="1"/></g><circle cx="108" cy="96" r="2" fill="#ffffff" opacity="0.9"/><circle cx="140" cy="92" r="2" fill="#ffffff" opacity="0.9"/><circle cx="172" cy="98" r="2" fill="#ffffff" opacity="0.9"/><circle cx="204" cy="94" r="2" fill="#ffffff" opacity="0.9"/><circle cx="156" cy="114" r="2" fill="#ffffff" opacity="0.9"/><circle cx="220" cy="106" r="2" fill="#ffffff" opacity="0.9"/></svg>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 id="notes">
+          Notes<button
+            class="permalink"
+            type="button"
+            data-section="notes"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <dl class="output">
+          <dt>Estimated time</dt>
+          <dd>
+            About <span data-var="totalMin" data-format="%d"></span> min: 10 and
+            5 min at the pan, 30 min in the air fryer, and the rest prep and
+            cooling. The video times only the pan and the fryer; the prep and
+            the cooling are this page's estimates.
+          </dd>
+          <dt>Critical path</dt>
+          <dd>
+            The filling, which has to be completely cold before it meets the
+            pastry. Then the air fryer, 30 min with nothing to do.
+          </dd>
+          <dt>Output</dt>
+          <dd>
+            <span data-var="rolls" data-format="%d"></span>
+            <span class="TKSingularPlural" data-var="rolls"><span>roll</span><span>rolls</span></span>,
+            cut into thick slices, about
+            <span data-var="slices" data-format="%d"></span> slices. The video
+            does not say how many people it serves.
+          </dd>
+        </dl>
+        <aside aria-label="Where the video is vague" class="note">
+          <h3>Where the video is vague</h3>
+          <p>
+            It is a 53-second Short, not a written recipe page. The ingredient
+            amounts are in its description; the method is only shown. What it
+            does not give:
+          </p>
+          <ul>
+            <li>Butter: no amount. A knob that coats the pan is the picture.</li>
+            <li>
+              Pastry: no sheet count, no size, no brand. Phyllo and yufka both
+              come in different sheet sizes, so count sheets to cover the
+              filling, not to match a number here.
+            </li>
+            <li>Milk, sliced almonds, powdered sugar (icing sugar): no amounts.</li>
+            <li>
+              No heat for the pan. Medium is this page's reading: the apples
+              colour in ten minutes without catching.
+            </li>
+            <li>
+              No cooling time. The page allows about 20 min; the cue is that the
+              filling is cold to the touch, not lukewarm.
+            </li>
+            <li>
+              No preheat, and no shake or turn in the air fryer. The roll goes in
+              cold and comes out after 30 min. Air fryers differ, so look at it
+              at 20 min the first time.
+            </li>
+            <li>No serving count, and no slice count beyond what is on screen.</li>
+          </ul>
+        </aside>
+        <aside aria-label="Buying it in Jakarta" class="note">
+          <h3>Buying it in Jakarta</h3>
+          <p>
+            The pastry is the hard item: look for frozen phyllo (sometimes
+            labelled filo) in the freezer of the larger supermarkets, and yufka
+            from a Turkish grocer is the same family. Puff pastry is what is
+            usually on the shelf instead, and it is a different bake: it puffs
+            into layers and the roll opens, so if you use it, seal the seams
+            well. For the apples, the local Malang apple is crisp and tart
+            enough; Fuji is everywhere and sweeter, so cut the sugar back.
+          </p>
+        </aside>
+        <aside aria-label="Allergens" class="note">
+          <h3>Allergens</h3>
+          <p>
+            Gluten from the pastry, milk from the butter and the wash, egg in
+            the wash, and tree nuts from the almonds. Leaving the almonds off
+            and brushing with milk alone keeps it nut-free and egg-free.
+          </p>
+        </aside>
+        <aside aria-label="Storage" class="note">
+          <h3>Storage</h3>
+          <p>
+            Cool it within two hours, keep it in the fridge three days, and
+            reheat it in the air fryer at 160&nbsp;&deg;C for a few minutes to
+            bring the pastry back. It will not be as crisp as the first day.
+            The rules behind those numbers are on
+            <a href="../leftovers/">the leftovers page</a>.
+          </p>
+        </aside>
+      </section>
+
+      <section>
+        <h2 id="sources">
+          Sources<button
+            class="permalink"
+            type="button"
+            data-section="sources"
+            aria-label="Copy link to this section"
+            title="Copy link to this section"
+          >
+            #
+          </button>
+        </h2>
+        <ul>
+          <li>
+            <a href="https://youtube.com/shorts/2YC_5UveB6c"
+              >I Can't Stop Making This Crispy Apple Strudel! | Air Fryer
+              Recipe</a
+            >, @annetta_cook, 14 July 2026, 0:53. A YouTube Short, not a full
+            recipe page: no narration, no on-screen text, music only. Its
+            description carries the ingredient list and the method summarised
+            here, and that description is the source for every amount on this
+            page.
+          </li>
+        </ul>
+      </section>
+
+      <footer>
+        <p>
+          Food-safety advice follows
+          <a
+            href="https://www.emro.who.int/health-topics/food-safety/questions-and-answers.html"
+            >WHO</a
+          >. Quantities are a starting point, not a tested lab spec: taste,
+          adjust, and use your own judgement. Built with
+          <a href="https://github.com/worrydream/Tangle">Tangle</a> by Bret
+          Victor (MIT), vendored under <code>indomie/tangle/lib/</code>. Nothing
+          is cooked from this page.
+        </p>
+      </footer>
+    </main>
+
+    <script src="../indomie/tangle/lib/mootools.js"></script>
+    <script src="../indomie/tangle/lib/sprintf.js"></script>
+    <script src="../indomie/tangle/lib/BVTouchable.js"></script>
+    <script src="../indomie/tangle/lib/Tangle.js"></script>
+    <script src="../indomie/tangle/lib/TangleKit.js"></script>
+    <script src="../cook.js?v=1e7a0183ff"></script>
+    <script>
+      var tangle = new Tangle(document.getElementById("recipe-box"), {
+        initialize: function () {
+          this.rolls = 1;
+          this.withAlmonds = 1;
+        },
+        update: function () {
+          this.apples = this.rolls * 5;
+          this.sugarG = this.rolls * 50;
+          this.starchTbsp = this.rolls;
+          this.waterTbsp = this.rolls * 2;
+          this.eggs = this.rolls;
+          this.slices = this.rolls * 4;
+          this.cookMin = 10;
+          this.thickenMin = 5;
+          this.fryMin = 30;
+          this.fryC = 170;
+          this.fryF = 340;
+          this.prepMin = 15;
+          this.coolMin = 20;
+          this.totalMin =
+            this.prepMin + this.cookMin + this.thickenMin + this.coolMin + this.fryMin;
+          this.threadRows = 6;
+          this.appleMarks = Math.min(20, this.apples * 3);
+          this.fillingShare = Math.min(1, this.apples / 10);
+          this.rollMarks = this.rolls;
+          this.almondMarks = this.withAlmonds ? 6 : 0;
+        },
+      });
+    </script>
+    <footer>
+      <p
+        class="ai-disclosure"
+        style="
+          font:
+            12px/1.5 system-ui,
+            sans-serif;
+          text-align: center;
+          padding: 12px 16px;
+          margin: 20px auto;
+          max-width: 70ch;
+        "
+      >
+        Built with AI assistance (Instinct and others). Not everything has been
+        reviewed by Irvan.
+      </p>
+    </footer>
+    <script>
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".permalink");
+        if (!button) return;
+        const original = button.textContent;
+        const url =
+          location.origin + location.pathname + "#" + button.dataset.section;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
