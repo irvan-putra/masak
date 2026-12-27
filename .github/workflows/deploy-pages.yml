@@ -31,8 +31,10 @@ jobs:
         run: |
           mkdir -p public
           cp -R ./*.html ./*.css ./*.js ./images ./indomie ./docs ./assets public/ 2>/dev/null || true
-          for d in aglio-e-olio harira minestrone nasi-goreng pho tom-yum tumis-kangkung vichyssoise chocolate-chart leftovers telur-dadar oseng-tempe ayam-kecap-sayur-bayam; do
-            cp -R "./$d" public/
+          # Every directory that carries a page, derived rather than listed: a list drifts the
+          # moment a dish is added, and the symptom is a 404 on a page that was committed.
+          for d in */; do
+            if [ -f "$d/index.html" ]; then cp -R "./$d" public/; fi
           done
       - name: Upload the site
         uses: actions/upload-pages-artifact@v4
