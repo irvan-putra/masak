@@ -130,7 +130,7 @@ def test_matching_sections_and_permalinks_pass():
 
 def test_main_passes_on_a_tree_that_is_in_order(tmp_path, monkeypatch, capsys):
     make_page(tmp_path, "index.html")
-    make_deploy(tmp_path, LISTED)
+    make_deploy(tmp_path, DERIVED)
     monkeypatch.setattr(pc, "ROOT", tmp_path)
     assert pc.main() == 0
     assert "PASS: 1 pages" in capsys.readouterr().out
@@ -410,10 +410,21 @@ def make_deploy(root, block):
 
 
 LISTED = """mkdir -p public
-cp -R ./*.html ./*.css ./images public/
-for d in nasi-goreng pho; do
+cp -R ./*.html ./*.css ./images public/ 2>/dev/null || true
+for d in pho; do
   cp -R "./$d" public/
 done"""
+
+DERIVED = """mkdir -p public
+cp -R ./*.html ./*.css ./images public/ 2>/dev/null || true
+for d in */; do
+  if [ "$d" = "public/" ]; then continue; fi
+  if [ -f "$d/index.html" ]; then cp -R "./$d" public/; fi
+done"""
+
+DERIVED_WITHOUT_THE_SKIP = DERIVED.replace(
+    '  if [ "$d" = "public/" ]; then continue; fi\n', ""
+)
 
 
 def test_a_page_the_deploy_list_never_stages_is_named(tmp_path):
@@ -423,7 +434,7 @@ def test_a_page_the_deploy_list_never_stages_is_named(tmp_path):
     make_deploy(tmp_path, LISTED)
     problems = pc.check_deployed(tmp_path)
     assert problems == [
-        "apple-strudel/index.html is committed and the deploy workflow never stages apple-strudel/"
+        "apple-strudel/ holds pages and the deploy workflow never stages apple-strudel/"
     ]
 
 
@@ -437,11 +448,17 @@ def test_a_list_that_names_every_page_is_accepted(tmp_path):
 def test_a_stage_step_that_derives_the_directories_stages_them_all(tmp_path):
     make_page(tmp_path, "index.html")
     make_page(tmp_path, "apple-strudel/index.html")
-    make_deploy(
-        tmp_path,
-        'mkdir -p public\nfor d in */; do\n  if [ -f "$d/index.html" ]; then cp -R "./$d" public/; fi\ndone',
-    )
+    make_deploy(tmp_path, DERIVED)
     assert pc.check_deployed(tmp_path) == []
+
+
+def test_a_derived_stage_step_that_copies_the_directory_it_fills_is_caught(tmp_path):
+    make_page(tmp_path, "index.html")
+    make_page(tmp_path, "apple-strudel/index.html")
+    make_deploy(tmp_path, DERIVED_WITHOUT_THE_SKIP)
+    problems = pc.check_deployed(tmp_path)
+    assert any("stage step failed" in problem for problem in problems), problems
+    assert any("public" in problem for problem in problems), problems
 
 
 def test_a_workflow_with_no_stage_step_cannot_be_trusted(tmp_path):
@@ -463,3 +480,15 @@ def test_a_missing_workflow_is_a_problem(tmp_path):
 
 def test_the_real_repository_stages_every_page_it_commits():
     assert pc.check_deployed(Path(ROOT)) == []
+
+
+def test_a_root_page_the_deploy_never_stages_is_named(tmp_path):
+    make_page(tmp_path, "index.html")
+    make_page(tmp_path, "pho/index.html")
+    make_deploy(
+        tmp_path,
+        'mkdir -p public\nfor d in pho; do\n  cp -R "./$d" public/\ndone',
+    )
+    assert pc.check_deployed(tmp_path) == [
+        "index.html is committed and the deploy workflow never stages it"
+    ]

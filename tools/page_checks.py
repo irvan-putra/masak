@@ -8,7 +8,10 @@ link to another site is counted, never fetched.
 from __future__ import annotations
 
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 from assets import restamp
@@ -288,23 +291,47 @@ def check_assets(page: Path, text: str) -> list[str]:
     return problems
 
 
-def staged(block: str) -> tuple[set[str], bool]:
-    """The top-level directories the deploy workflow copies, and whether it derives them."""
-    if FOR_DERIVED_RE.search(block):
-        return set(), True
-    names: set[str] = set()
-    listed = FOR_LIST_RE.search(block)
-    if listed:
-        names |= {token.strip("\"'").rstrip("/") for token in listed.group(1).split()}
-    for line in COPY_RE.findall(block):
-        for token in line.split():
-            if token.startswith("./") and not any(ch in token for ch in "*?["):
-                names.add(token[2:].rstrip("/"))
-    return names, False
+STAGE_IGNORE = (
+    ".git",
+    "node_modules",
+    "public",
+    "__pycache__",
+    ".venv",
+    ".pytest_cache",
+)
+
+
+def stage(block: str, root: Path) -> tuple[set[str], bool, str]:
+    """Run the deploy workflow's own stage command in a scratch copy of the tree.
+
+    Running it, rather than reading it, is the point: a loop that derives its own
+    directories can still be wrong - one that matches the directory it is filling
+    copies it into itself - and only the command knows what it does. Returns the
+    top-level directories that hold a page in the staged site, whether the root page landed,
+    and the reason the step failed when it did.
+    """
+    with tempfile.TemporaryDirectory() as scratch:
+        work = Path(scratch) / "repo"
+        shutil.copytree(
+            root, work, ignore=shutil.ignore_patterns(*STAGE_IGNORE), symlinks=True
+        )
+        done = subprocess.run(
+            ["sh", "-e", "-c", block], cwd=work, capture_output=True, text=True
+        )
+        if done.returncode != 0:
+            said = (done.stderr.strip().splitlines() or ["it printed nothing"])[-1]
+            return set(), False, f"the deploy workflow's stage step failed: {said}"
+        public = work / "public"
+        landed = {
+            page.relative_to(public).parts[0]
+            for page in public.glob("**/*.html")
+            if len(page.relative_to(public).parts) > 1
+        }
+        return landed, (public / "index.html").is_file(), ""
 
 
 def check_deployed(root: Path) -> list[str]:
-    """Every directory holding a page is one the deploy workflow stages.
+    """Every page the repository commits is one the deploy workflow actually stages.
 
     A hand-kept list drifts the moment a dish is added, and the symptom is not a
     failed build: the page is committed, the index links to it, and it 404s.
@@ -315,18 +342,24 @@ def check_deployed(root: Path) -> list[str]:
     match = STAGE_STEP_RE.search(workflow.read_text(encoding="utf-8"))
     if not match:
         return [f"{DEPLOY_WORKFLOW}: no 'Stage the pages' step to read"]
-    names, derived = staged(match.group(1))
-    if derived:
-        return []
+    landed, root_page, failure = stage(match.group(1), root)
+    if failure:
+        return [failure]
+    problems = []
+    if (root / "index.html").is_file() and not root_page:
+        problems.append(
+            "index.html is committed and the deploy workflow never stages it"
+        )
     held = {
         page.relative_to(root).parts[0]
         for page in pages(root)
         if len(page.relative_to(root).parts) > 1
     }
-    return [
-        f"{name}/index.html is committed and the deploy workflow never stages {name}/"
-        for name in sorted(held - names)
+    problems += [
+        f"{name}/ holds pages and the deploy workflow never stages {name}/"
+        for name in sorted(held - landed)
     ]
+    return problems
 
 
 def main() -> int:
