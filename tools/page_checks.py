@@ -49,6 +49,13 @@ STYLESHEET_RE = re.compile(r'<link[^>]+href="([^"]+\.css)(?:\?[^"]*)?"')
 REDUCED_RE = re.compile(
     r"@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{(.*?)\n\}", re.S
 )
+DEPLOY_WORKFLOW = Path(".github/workflows/deploy-pages.yml")
+STAGE_STEP_RE = re.compile(
+    r"- name: Stage the pages\n\s+run: \|\n((?:\s+.*\n)+?)(?=\s+- name:|\Z)"
+)
+FOR_DERIVED_RE = re.compile(r"for d in \*/; do")
+FOR_LIST_RE = re.compile(r"for d in ([^;\n]+); do")
+COPY_RE = re.compile(r"cp -R ([^\n]+)")
 
 
 def pages(root: Path) -> list[Path]:
@@ -281,6 +288,47 @@ def check_assets(page: Path, text: str) -> list[str]:
     return problems
 
 
+def staged(block: str) -> tuple[set[str], bool]:
+    """The top-level directories the deploy workflow copies, and whether it derives them."""
+    if FOR_DERIVED_RE.search(block):
+        return set(), True
+    names: set[str] = set()
+    listed = FOR_LIST_RE.search(block)
+    if listed:
+        names |= {token.strip("\"'").rstrip("/") for token in listed.group(1).split()}
+    for line in COPY_RE.findall(block):
+        for token in line.split():
+            if token.startswith("./") and not any(ch in token for ch in "*?["):
+                names.add(token[2:].rstrip("/"))
+    return names, False
+
+
+def check_deployed(root: Path) -> list[str]:
+    """Every directory holding a page is one the deploy workflow stages.
+
+    A hand-kept list drifts the moment a dish is added, and the symptom is not a
+    failed build: the page is committed, the index links to it, and it 404s.
+    """
+    workflow = root / DEPLOY_WORKFLOW
+    if not workflow.is_file():
+        return [f"{DEPLOY_WORKFLOW} is missing, so no page can be staged"]
+    match = STAGE_STEP_RE.search(workflow.read_text(encoding="utf-8"))
+    if not match:
+        return [f"{DEPLOY_WORKFLOW}: no 'Stage the pages' step to read"]
+    names, derived = staged(match.group(1))
+    if derived:
+        return []
+    held = {
+        page.relative_to(root).parts[0]
+        for page in pages(root)
+        if len(page.relative_to(root).parts) > 1
+    }
+    return [
+        f"{name}/index.html is committed and the deploy workflow never stages {name}/"
+        for name in sorted(held - names)
+    ]
+
+
 def main() -> int:
     root = ROOT
     problems: list[str] = []
@@ -297,6 +345,7 @@ def main() -> int:
         problems += check_plated(page, text)
         problems += check_motion(page, text)
         problems += check_assets(page, text)
+    problems += check_deployed(root)
     for problem in problems:
         print(f"FAIL: {problem}", file=sys.stderr)
     if problems:
@@ -304,7 +353,8 @@ def main() -> int:
     print(
         f"PASS: {len(found)} pages have a title, working links, kept permalinks, "
         f"honest drawings, a serving vessel at the last step, a still frame behind every loop, "
-        f"and asset URLs that carry the version of the file they name"
+        f"asset URLs that carry the version of the file they name, "
+        f"and every one of them staged by the deploy workflow"
     )
     return 0
 

@@ -130,6 +130,7 @@ def test_matching_sections_and_permalinks_pass():
 
 def test_main_passes_on_a_tree_that_is_in_order(tmp_path, monkeypatch, capsys):
     make_page(tmp_path, "index.html")
+    make_deploy(tmp_path, LISTED)
     monkeypatch.setattr(pc, "ROOT", tmp_path)
     assert pc.main() == 0
     assert "PASS: 1 pages" in capsys.readouterr().out
@@ -393,3 +394,72 @@ def test_a_vessel_with_no_pan_of_its_own_has_nothing_to_compare():
         '<g class="second-pan" data-wok-cm="28" data-second-pan-cm="20"></g></svg>'
     )
     assert pc.check_drawings(Path("p"), lone + "28 cm 20 cm") == []
+
+
+def make_deploy(root, block):
+    path = root / ".github" / "workflows" / "deploy-pages.yml"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        "jobs:\n  deploy:\n    steps:\n"
+        "      - name: Stage the pages\n        run: |\n"
+        + "".join(f"          {line}\n" for line in block.splitlines())
+        + "      - name: Upload the site\n        run: echo upload\n",
+        encoding="utf-8",
+    )
+    return path
+
+
+LISTED = """mkdir -p public
+cp -R ./*.html ./*.css ./images public/
+for d in nasi-goreng pho; do
+  cp -R "./$d" public/
+done"""
+
+
+def test_a_page_the_deploy_list_never_stages_is_named(tmp_path):
+    make_page(tmp_path, "index.html")
+    make_page(tmp_path, "pho/index.html")
+    make_page(tmp_path, "apple-strudel/index.html")
+    make_deploy(tmp_path, LISTED)
+    problems = pc.check_deployed(tmp_path)
+    assert problems == [
+        "apple-strudel/index.html is committed and the deploy workflow never stages apple-strudel/"
+    ]
+
+
+def test_a_list_that_names_every_page_is_accepted(tmp_path):
+    make_page(tmp_path, "index.html")
+    make_page(tmp_path, "pho/index.html")
+    make_deploy(tmp_path, LISTED)
+    assert pc.check_deployed(tmp_path) == []
+
+
+def test_a_stage_step_that_derives_the_directories_stages_them_all(tmp_path):
+    make_page(tmp_path, "index.html")
+    make_page(tmp_path, "apple-strudel/index.html")
+    make_deploy(
+        tmp_path,
+        'mkdir -p public\nfor d in */; do\n  if [ -f "$d/index.html" ]; then cp -R "./$d" public/; fi\ndone',
+    )
+    assert pc.check_deployed(tmp_path) == []
+
+
+def test_a_workflow_with_no_stage_step_cannot_be_trusted(tmp_path):
+    make_page(tmp_path, "index.html")
+    path = make_deploy(tmp_path, "mkdir -p public")
+    path.write_text(
+        "jobs:\n  deploy:\n    steps:\n      - name: Upload\n", encoding="utf-8"
+    )
+    assert any(
+        "no 'Stage the pages' step" in problem
+        for problem in pc.check_deployed(tmp_path)
+    )
+
+
+def test_a_missing_workflow_is_a_problem(tmp_path):
+    make_page(tmp_path, "index.html")
+    assert any("is missing" in problem for problem in pc.check_deployed(tmp_path))
+
+
+def test_the_real_repository_stages_every_page_it_commits():
+    assert pc.check_deployed(Path(ROOT)) == []
