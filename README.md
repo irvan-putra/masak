@@ -2,8 +2,6 @@
 
 Recipe boxes you can retune. Every dish is one page: cooking threads that run in parallel and merge as steps come together, with the portions and the options as numbers you drag, and the card rewriting itself around them.
 
-Live: <https://vanipy.com/masak/>
-
 The recipes are not kitchen-tested. Quantities are starting points; each page carries its own food-safety notes and its sources. Photographs are freely licensed, credited with author and licence beside the picture.
 
 ## What is here
